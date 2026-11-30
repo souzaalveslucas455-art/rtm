@@ -634,7 +634,7 @@ body.teste .cab{top:0}
    o que protege os dados é o login do coordenador e as regras do banco.
    Tudo o que este painel guarda no navegador usa chaves com o prefixo rtm_painel_.
    ============================================================================ */
-const VERSAO='1.10.0';
+const VERSAO='1.11.0';
 const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
 const K_SESSAO='rtm_painel_sessao',K_EMAIL='rtm_painel_email';
 /* Portal de teste: o mesmo painel aberto com "?teste" no endereço. Lê e grava na pasta "rtm_teste"
@@ -3118,21 +3118,34 @@ function pqCartaoPerg(q,rs){
     ops.map(o=>{const n=c.n[o[0]]||0;return lbar(esc(o[1]),n,mx,PQ_COR[o[2]||''],n+' · '+fpct(pct(n,c.base)))}).join('')+
     (outros.length?'<details><summary>Ver o que escreveram em "outro" ('+outros.length+')</summary><ul>'+outros.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></details>':'')+'</div></div>';
 }
+/* O consultor de vendas de uma rota muda com o tempo, e a pesquisa guarda o nome de quando ela foi publicada.
+   Por isso: o que é POR ROTA mostra quem está na rota hoje, pela base em uso (muda sozinho a cada base nova);
+   o que é POR CONSULTOR fica pelo nome guardado na pesquisa, para a nota continuar com a pessoa avaliada. */
+function pqConsRota(rota){const m=D.base&&D.base.D&&D.base.D.meta&&D.base.D.meta[rota],c=m&&m.cons?String(m.cons).trim():'';return /^ROTA SEM VENDEDOR$/i.test(c)?'sem consultor hoje':c}
+/* em que rotas a pessoa é o consultor hoje (null = a base ainda não abriu) */
+function pqRotasDe(nome){
+  const mt=D.base&&D.base.D&&D.base.D.meta;if(!mt)return null;
+  const n=acSemEsp(nome);if(!n)return [];
+  return Object.keys(mt).filter(r=>acSemEsp(mt[r].cons)===n&&(+mt[r].n||0)>0).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
+}
 function pqPorConsultor(cl){
   const g={},abertos={};pqAcs().filter(pqAberto).forEach(a=>abertos[a.cod]=(abertos[a.cod]||0)+1);
   cl.forEach(c=>{const k=c.consultor||'(sem consultor)';(g[k]=g[k]||{k,rotas:{},cl:[]}).cl.push(c);g[k].rotas[c.rota]=1});
   const L=Object.values(g).map(x=>{
     const rs=x.cl.map(c=>PQD.resp[c.cod]).filter(r=>r&&r.situacao==='falou');
     const f=pqConta(rs,'vend_freq'),cu=pqConta(rs,'vend_cumpre'),bc=cu.base-(cu.n.nunca_prometeu||0);
-    return {k:x.k,rotas:Object.keys(x.rotas).sort().join(', '),n:x.cl.length,resp:rs.length,
+    const naPesq=Object.keys(x.rotas).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})),hoje=pqRotasDe(x.k);
+    const onde=hoje===null||hoje.join(',')===naPesq.join(',')?'rota '+naPesq.join(', ')
+      :'na pesquisa: rota '+naPesq.join(', ')+' · hoje: '+(hoje.length?'rota '+hoje.join(', '):'sem rota de consultor');
+    return {k:x.k,rotas:onde,mudou:hoje!==null&&hoje.join(',')!==naPesq.join(','),n:x.cl.length,resp:rs.length,
       some:f.base?pct((f.n.quase_nunca||0)+(f.n.nao_conhece||0),f.base):null,
       falha:bc?pct((cu.n.raramente||0)+(cu.n.as_vezes||0),bc):null,
       nota:pqMedia(pqNums(rs,'vend_nota')),nps:pqNps(pqNums(rs,'nps')),ab:x.cl.reduce((s,c)=>s+(abertos[c.cod]||0),0)};
   }).sort((a,b)=>(a.nota==null)-(b.nota==null)||a.nota-b.nota||b.n-a.n);
   const ruim=(v,lim)=>v!=null&&v>=lim?' style="color:var(--verm-esc);font-weight:700"':'';
-  return '<div class="cartao"><div class="tt"><h2>Por consultor de vendas</h2><span>da pior nota para a melhor · só de quem falou com o desenvolvedor</span></div>'+
+  return '<div class="cartao"><div class="tt"><h2>Por consultor de vendas</h2><span>pelo nome de quem atendia o cliente na pesquisa: a nota fica com a pessoa, mesmo que ela troque de rota · da pior nota para a melhor</span></div>'+
     '<div class="rolagem" style="max-height:420px"><table class="tab"><thead><tr><th>Consultor de vendas</th><th class="num">Clientes</th><th class="num">Responderam</th><th class="num">Quase nunca aparece</th><th class="num">Promete e nem sempre volta</th><th class="num">Nota média</th><th class="num">NPS</th><th class="num">Acomp. abertos</th></tr></thead><tbody>'+
-    L.map(x=>'<tr class="clic" data-cons="'+esc(x.k)+'"><td><b>'+esc(x.k)+'</b><small>rota '+esc(x.rotas)+'</small></td><td class="num">'+fmt(x.n)+'</td><td class="num">'+fmt(x.resp)+'</td>'+
+    L.map(x=>'<tr class="clic" data-cons="'+esc(x.k)+'"><td><b>'+esc(x.k)+'</b><small'+(x.mudou?' style="color:var(--amb)"':'')+'>'+esc(x.rotas)+'</small></td><td class="num">'+fmt(x.n)+'</td><td class="num">'+fmt(x.resp)+'</td>'+
       '<td class="num"'+ruim(x.some,25)+'>'+(x.some==null?'—':fpct(x.some))+'</td><td class="num"'+ruim(x.falha,30)+'>'+(x.falha==null?'—':fpct(x.falha))+'</td>'+
       '<td class="num"'+(x.nota!=null&&x.nota<6?' style="color:var(--verm-esc);font-weight:700"':'')+'>'+(x.nota==null?'—':fmt1(x.nota))+'</td>'+
       '<td class="num">'+(x.nps==null?'—':(x.nps>0?'+':'')+x.nps)+'</td><td class="num"'+ruim(x.ab,1)+'>'+fmt(x.ab)+'</td></tr>').join('')+
@@ -3197,8 +3210,8 @@ function pqResTab(){
     return Object.values(g).sort((a,b)=>String(a.k).localeCompare(String(b.k),'pt-BR',{numeric:true})).map(x=>pqBarra2(esc(nome(x)),esc(sub(x)),x.f,x.v,x.n)).join('')};
   h+='<div class="grade2c"><div class="cartao"><div class="tt"><h2>Andamento por desenvolvedor</h2><span><span style="color:#16A34A">●</span> respondidas &nbsp; <span style="color:#F5A524">●</span> para voltar</span></div><div class="cc">'+
       grupo('dev',x=>pqNomeDev(x.k),x=>x.f+' de '+x.n+(x.v?' · '+x.v+' para voltar':''))+'</div></div>'+
-    '<div class="cartao"><div class="tt"><h2>Andamento por rota</h2></div><div class="cc">'+
-      grupo('rota',x=>'Rota '+(x.k||'—'),x=>(x.c.consultor?x.c.consultor+' · ':'')+x.f+' de '+x.n)+'</div></div></div>';
+    '<div class="cartao"><div class="tt"><h2>Andamento por rota</h2><span>com o consultor que está na rota hoje, pela base em uso</span></div><div class="cc">'+
+      grupo('rota',x=>'Rota '+(x.k||'—'),x=>{const hj=pqConsRota(x.k)||x.c.consultor||'';return (hj?hj+' · ':'')+x.f+' de '+x.n})+'</div></div></div>';
   if(fal.length)h+='<h3 class="pqh">Consultores de vendas</h3>'+pqPorConsultor(cl);
   /* pergunta a pergunta, em blocos por assunto: os cartões de cada bloco ficam lado a lado, com a mesma altura */
   const feito={},doId=id=>{const q=pqQ(id);if(!q)return '';feito[id]=1;
@@ -3873,9 +3886,9 @@ function frNoAr(f){
     const rotas=Object.values(g).sort((a,b)=>a.fora-b.fora||String(a.rota).localeCompare(String(b.rota),'pt-BR',{numeric:true}));
     const semDev=PQD.cli.filter(c=>!c.dev).length,nFora=rotas.filter(x=>x.fora).length;
     h+=(semDev?'<div class="aviso" style="margin-top:10px">'+fmt(semDev)+' clientes estão sem desenvolvedor: não aparecem em nenhum app.</div>':'')+
-      '<table class="tab"><thead><tr><th>Rota</th><th>Consultor de vendas</th><th class="num">Clientes</th><th class="num">Visitados</th><th class="num">Para voltar</th><th>Quem visita</th></tr></thead><tbody>'+
+      '<table class="tab"><thead><tr><th>Rota</th><th>Consultor de vendas (hoje)</th><th class="num">Clientes</th><th class="num">Visitados</th><th class="num">Para voltar</th><th>Quem visita</th></tr></thead><tbody>'+
       rotas.map(x=>{const dev=Object.keys(x.devs).sort((a,b)=>x.devs[b]-x.devs[a])[0]||'';
-        return '<tr><td><b>'+esc(x.rota||'—')+'</b>'+(x.fora?'<small>fora do escopo ('+esc(x.sv||'—')+')</small>':'')+'</td><td>'+esc(x.cons||'—')+'</td><td class="num">'+fmt(x.n)+'</td><td class="num">'+fmt(x.f)+'</td><td class="num">'+fmt(x.v)+'</td><td>'+
+        return '<tr><td><b>'+esc(x.rota||'—')+'</b>'+(x.fora?'<small>fora do escopo ('+esc(x.sv||'—')+')</small>':'')+'</td><td>'+esc(pqConsRota(x.rota)||x.cons||'—')+'</td><td class="num">'+fmt(x.n)+'</td><td class="num">'+fmt(x.f)+'</td><td class="num">'+fmt(x.v)+'</td><td>'+
           pqSelDev('data-rdev="'+esc(x.rota)+'" data-era="'+esc(dev)+'"',dev)+'</td></tr>'}).join('')+'</tbody></table>'+
       '<div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="bt escuro peq" data-frdist="'+esc(f.id)+'">Salvar quem visita</button>'+
         '<span style="color:var(--ink2);font-size:12.5px">Trocar o desenvolvedor de uma rota muda a lista no app dele na próxima sincronização. As respostas já dadas ficam.'+
