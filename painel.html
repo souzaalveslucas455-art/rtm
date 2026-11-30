@@ -440,6 +440,10 @@ svg.chegada .hj{fill:#1A1D21;font-weight:800}
 .cartao.fr.pros{border-left-color:var(--verm)}
 .cartao.fr.pesq{border-left-color:var(--azul)}
 .cartao.fr>.tt{flex-wrap:wrap}
+.frnoar{border-top:1px dashed var(--linha);margin-top:14px;padding-top:12px}
+.frnoart{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
+.frnoart b{color:var(--ink);font-size:14px}.frnoart .acoes{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.frnoar .tab{margin-top:10px}
 .cartao.fr .frn{width:26px;height:26px;border-radius:50%;background:#EEF0F3;color:var(--ink2);font-weight:800;font-size:13px;
  display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .cartao.fr.foco .frn{background:var(--ink);color:#fff}
@@ -630,7 +634,7 @@ body.teste .cab{top:0}
    o que protege os dados é o login do coordenador e as regras do banco.
    Tudo o que este painel guarda no navegador usa chaves com o prefixo rtm_painel_.
    ============================================================================ */
-const VERSAO='1.8.0';
+const VERSAO='1.9.0';
 const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
 const K_SESSAO='rtm_painel_sessao',K_EMAIL='rtm_painel_email';
 /* Portal de teste: o mesmo painel aberto com "?teste" no endereço. Lê e grava na pasta "rtm_teste"
@@ -857,7 +861,7 @@ async function carregaBase(forcar){
     D.baseEstado='erro';D.baseErro=e.message;
   }
   pintaLado();pintaMainSe('base');pintaMainSe('dash');
-  if(MOD==='pesquisa'&&FPQ.aba==='camp')pintaMain();   /* a montagem da pesquisa usa a base */
+  if(MOD==='frentes'&&FRD.nova)pintaMain();   /* a montagem da frente nova usa a base */
   /* a "Nova frente" também: aberta antes de a base terminar de abrir, ela ficava parada em
      "Abrindo a base de clientes…" para sempre */
   if(MOD==='frentes'&&FRD.nova)pintaMain();
@@ -1009,7 +1013,7 @@ function salaDoMod(){
 }
 function salaAbas(f){
   return f.tipo==='pros'?[['sala','Resumo'],['funil','Funil de conversão'],['conc','Concorrência e horários'],['visitas','Visitas']]
-    :[['sala','Resumo'],['pesquisa:res','Resultados'],['pesquisa:ac','Acompanhamentos'],['pesquisa:resp','Respostas'],['pesquisa:camp','Campanha']];
+    :[['sala','Resumo'],['pesquisa:res','Resultados'],['pesquisa:ac','Acompanhamentos'],['pesquisa:resp','Respostas']];
 }
 /* abre a sala de uma frente; se for uma pesquisa que não está carregada, carrega antes */
 async function irSala(id,aba){
@@ -1180,7 +1184,7 @@ liga.sala=()=>{
    clientes BAND) e cada pesquisa ativa (clientes BAND). Aqui o coordenador põe as frentes em
    ordem e dá prazo. A PRIMEIRA da lista é o foco: o app mostra ela em destaque na tela inicial.
    O banco guarda só a ordem e as datas; o avanço sai do que o painel já lê. */
-const FRD={cfg:{},estado:'',erro:'',lendo:null,salvando:false,nova:false};
+const FRD={rotas:'',cfg:{},estado:'',erro:'',lendo:null,salvando:false,nova:false};
 function carregaFrentes(){
   if(FRD.lendo)return FRD.lendo;
   FRD.lendo=(async()=>{
@@ -1250,12 +1254,13 @@ function mFrentes(){
           return N.ritmo?'<div class="frquem">Ritmo: <b>'+fmt1(N.ritmo)+' por dia</b>'+(N.fim?' · no ritmo de agora termina em <b>'+salaDmy(N.fim)+'</b>'+
             (N.atraso>0?' <span style="color:var(--verm-esc);font-weight:700">('+N.atraso+(N.atraso===1?' dia':' dias')+' depois do prazo)</span>':N.atraso<0?' <span style="color:var(--verde);font-weight:700">('+(-N.atraso)+(N.atraso===-1?' dia':' dias')+' antes do prazo)</span>':''):'')+'</div>':''})()+
         (f.quem.length?'<div class="frquem">Quem faz: '+esc(f.quem.join(', '))+'</div>':'')+
+        (f.tipo==='pesq'?frNoAr(f):'')+
       '</div></div>';
   }).join('');
   /* as pesquisas encerradas continuam com a sala delas, para consulta */
   const enc=salaLista().filter(x=>x.encerrada);
   const encerradas=enc.length?'<div class="cartao"><div class="tt"><h2>Frentes encerradas</h2><span>para consulta</span></div><table class="tab"><tbody>'+
-    enc.map(x=>'<tr><td><b>'+esc(x.nome)+'</b><small>'+fmt(x.feitos)+' visitados de '+fmt(x.total)+' clientes</small></td><td style="text-align:right"><button class="bt peq" data-frsala="'+esc(x.id)+'">Abrir a sala</button></td></tr>').join('')+'</tbody></table></div>':'';
+    enc.map(x=>'<tr><td><b>'+esc(x.nome)+'</b><small>'+fmt(x.feitos)+' visitados de '+fmt(x.total)+' clientes</small></td><td style="text-align:right;white-space:nowrap"><button class="bt peq" data-frsala="'+esc(x.id)+'">Abrir a sala</button> <button class="bt peq" data-frreat="'+esc(x.id)+'">Reativar</button></td></tr>').join('')+'</tbody></table></div>':'';
   return cab('Central de frentes',sub)+'<div class="corpo">'+aviso+
     '<div class="info">A primeira frente da lista é o <b>foco agora</b>: ela aparece em destaque na tela inicial do app de todo o time, com o prazo. '+
       'As outras aparecem logo abaixo, nesta ordem. O que você mudar aqui chega ao app na sincronização seguinte.</div>'+
@@ -1298,10 +1303,10 @@ liga.frentes=()=>{
   m.querySelectorAll('[data-frfoco]').forEach(b=>b.onclick=()=>move(b.dataset.frfoco,0));
   m.querySelectorAll('[data-frsobe]').forEach(b=>b.onclick=()=>move(b.dataset.frsobe,acha(b.dataset.frsobe)-1));
   m.querySelectorAll('[data-frdesce]').forEach(b=>b.onclick=()=>move(b.dataset.frdesce,acha(b.dataset.frdesce)+1));
-  m.querySelectorAll('[data-frabre]').forEach(b=>b.onclick=e=>{e.preventDefault();if(b.dataset.frabre==='pesquisa'&&b.tagName==='A')FPQ.aba='camp';ir(b.dataset.frabre)});
+  m.querySelectorAll('[data-frabre]').forEach(b=>b.onclick=e=>{e.preventDefault();ir(b.dataset.frabre)});
   if($('frnova'))$('frnova').onclick=()=>{FRD.nova=true;NB.inicio=pqHoje();NB.prazo='';NB.foco=false;pintaMain();
     const c=$('frnovacartao');if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'})};
-  nbLiga();
+  nbLiga();frNoArLiga(m);
   const data=(el,campo)=>{el.onchange=()=>{const l=frLista(),f=l.find(x=>x.id===(el.dataset.frini||el.dataset.frfim));if(!f)return;
     f[campo]=el.value||'';
     if(f.inicio&&f.prazo&&f.prazo<f.inicio){toast('O prazo final não pode ser antes do começo');return pintaMain()}
@@ -2656,7 +2661,17 @@ const pqNps=v=>v.length?Math.round((v.filter(x=>x>=9).length-v.filter(x=>x<=6).l
 const pqNums=(rs,k)=>rs.map(r=>r.r&&r.r[k]).filter(v=>typeof v==='number');
 /* quantos marcaram cada opção de uma pergunta; base = quantos responderam a pergunta */
 function pqConta(rs,id){const n={};let base=0;rs.forEach(r=>{const v=r.r&&r.r[id];if(!pqTemV(v))return;base++;(Array.isArray(v)?v:[v]).forEach(x=>n[x]=(n[x]||0)+1)});return {n,base}}
-function pqCliF(){return PQD.cli.filter(c=>(!FPQ.rota||c.rota===FPQ.rota)&&(!FPQ.cons||c.consultor===FPQ.cons)&&(!FPQ.seg||c.seg===FPQ.seg)&&(!FPQ.dev||c.dev===FPQ.dev))}
+/* o escopo da frente: a gerência e a supervisão para as quais a pesquisa foi publicada ("GC. G3 / SV.G3.1").
+   Cliente que mudou para uma rota de fora continua na pesquisa e no app, mas sai dos números da tela
+   (a não ser que o coordenador peça "Mostrar também"). Escopo que não casa com nenhum cliente não filtra. */
+function pqEscopo(){
+  const e=String((PQD.p&&PQD.p.escopo)||'').split('/').map(acSemEsp),gc=e[0]||'',sv=e[1]||'';
+  if(!gc)return null;
+  const dentro=c=>acSemEsp(c.gc)===gc&&(!sv||acSemEsp(c.sv)===sv);
+  return PQD.cli.some(dentro)?{gc,sv,dentro,txt:String(PQD.p.escopo).trim()}:null;
+}
+function pqNoEscopo(){const e=FPQ.fora?null:pqEscopo();return e?PQD.cli.filter(e.dentro):PQD.cli}
+function pqCliF(){return pqNoEscopo().filter(c=>(!FPQ.rota||c.rota===FPQ.rota)&&(!FPQ.cons||c.consultor===FPQ.cons)&&(!FPQ.seg||c.seg===FPQ.seg)&&(!FPQ.dev||c.dev===FPQ.dev))}
 
 /* Lê a pesquisa do servidor. Na primeira vez vem tudo; depois, só o que chegou ou mudou.
    Nunca derruba o resto do painel: o erro fica guardado e aparece só na tela da Pesquisa. */
@@ -2695,17 +2710,28 @@ function pqRecarrega(tudo){return carregaPesquisa(tudo).then(()=>{pintaLado();pi
 
 const pqKpi=(v,t,c)=>'<div class="kpi '+(c||'')+'"><b>'+v+'</b><span>'+t+'</span></div>';
 function pqOps(lista,sel,todos){return '<option value="">'+todos+'</option>'+lista.map(x=>'<option value="'+esc(x[0])+'"'+(sel===x[0]?' selected':'')+'>'+esc(x[1])+'</option>').join('')}
-function pqUnicos(k){const s={};PQD.cli.forEach(c=>{if(c[k])s[c[k]]=1});return Object.keys(s).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}))}
+function pqUnicos(k){const s={};pqNoEscopo().forEach(c=>{if(c[k])s[c[k]]=1});return Object.keys(s).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}))}
 function mPesquisa(){
   if(!PQD.estado){pqRecarrega();return cab('Pesquisa','Carregando…')+'<div class="corpo"><div class="carregando">Buscando a pesquisa</div></div>'}
   if(PQD.estado==='sembanco')return cab('Pesquisa','Perguntas de negócio para quem já é cliente BAND')+'<div class="corpo"><div class="aviso"><b>Falta um passo no banco.</b> '+
     'A Pesquisa precisa do arquivo <b>sql/r05-pesquisa.sql</b> rodado no SQL Editor do Supabase. Depois de rodar, clique em Atualizar.</div></div>';
   if(PQD.estado==='erro')return cab('Pesquisa','Perguntas de negócio para quem já é cliente BAND')+'<div class="corpo"><div class="aviso">Não consegui ler a pesquisa: '+esc(PQD.erro)+'</div></div>';
-  const p=PQD.p;if(!p)FPQ.aba='camp';
+  const p=PQD.p;
+  /* sem pesquisa nenhuma: a campanha é montada na Central de frentes, em "Nova frente" */
+  if(!p)return cab('Pesquisa','Perguntas de negócio para quem já é cliente BAND')+'<div class="corpo"><div class="info" style="display:flex;gap:12px;align-items:center"><span style="flex:1"><b>Nenhuma pesquisa no ar.</b> '+
+    'Para criar uma, com os clientes, quem visita e o prazo, use a Central de frentes, em "Nova frente".</span><button class="bt escuro peq" data-acabre="frentes">Abrir a Central de frentes</button></div></div>';
+  if(FPQ.aba==='camp')FPQ.aba='res';
   const abertos=pqAcs().filter(pqAberto).length;
-  const abas=[['res','Resultados'],['ac','Acompanhamentos'+(abertos?' · '+abertos:'')],['resp','Respostas'],['camp','Campanha']];
+  const abas=[['res','Resultados'],['ac','Acompanhamentos'+(abertos?' · '+abertos:'')],['resp','Respostas']];
+  /* só o escopo da frente: quem mudou para uma rota de fora sai dos números (e continua no app) */
+  const esc0=pqEscopo(),fora=esc0?PQD.cli.filter(c=>!esc0.dentro(c)):[];
+  const avisoEsc=fora.length?'<div class="info" style="display:flex;gap:12px;align-items:center"><span style="flex:1">'+
+      (FPQ.fora?'Mostrando <b>também</b> '+(fora.length===1?'o cliente que mudou':'os '+fmt(fora.length)+' clientes que mudaram')+' para rotas de fora da frente ('+esc(esc0.txt)+').'
+        :'Mostrando só o escopo da frente: <b>'+esc(esc0.txt)+'</b>. '+(fora.length===1?'<b>1 cliente</b> mudou':'<b>'+fmt(fora.length)+' clientes</b> mudaram')+' para rotas de fora ('+
+          esc([...new Set(fora.map(c=>c.rota).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true})).join(', '))+') e não '+(fora.length===1?'entra':'entram')+' nestes números. Continuam na lista do app.')+
+      '</span><button class="bt peq" id="pqfora">'+(FPQ.fora?'Só o escopo da frente':'Mostrar também')+'</button></div>':'';
   let filtros='';
-  if(p&&FPQ.aba!=='camp'){
+  if(p){
     filtros='<label>Rota<select data-f="rota">'+pqOps(pqUnicos('rota').map(r=>[r,r]),FPQ.rota,'Todas')+'</select></label>'+
       '<label>Consultor de vendas<select data-f="cons">'+pqOps(pqUnicos('consultor').map(r=>[r,r]),FPQ.cons,'Todos')+'</select></label>'+
       '<label>Segmento<select data-f="seg">'+pqOps(pqUnicos('seg').map(r=>[r,r]),FPQ.seg,'Todos')+'</select></label>'+
@@ -2721,17 +2747,17 @@ function mPesquisa(){
   }
   const ativa=PQD.lista.find(x=>x.status==='ativa');
   /* dentro da sala da frente, as abas e a escolha da pesquisa são as da sala */
-  if(NA_SALA)return (filtros?'<div class="filtros">'+filtros+'</div>':'')+'<div class="corpo">'+
-    ({res:pqResTab,ac:pqAcTab,resp:pqRespTab,camp:pqCampTab}[FPQ.aba]||pqResTab)()+'</div>';
+  if(NA_SALA)return (filtros?'<div class="filtros">'+filtros+'</div>':'')+'<div class="corpo">'+avisoEsc+
+    ({res:pqResTab,ac:pqAcTab,resp:pqRespTab}[FPQ.aba]||pqResTab)()+'</div>';
   return cab('Pesquisa',p?esc(p.nome)+' · '+fmt(PQD.cli.length)+' clientes'+(p.status==='encerrada'?' · encerrada':''):'Perguntas de negócio para quem já é cliente BAND')+
-    '<div class="filtros"><div class="abas" role="tablist">'+abas.map(a=>'<button role="tab" data-aba="'+a[0]+'" aria-selected="'+(FPQ.aba===a[0])+'"'+(!p&&a[0]!=='camp'?' disabled':'')+'>'+a[1]+'</button>').join('')+'</div>'+
+    '<div class="filtros"><div class="abas" role="tablist">'+abas.map(a=>'<button role="tab" data-aba="'+a[0]+'" aria-selected="'+(FPQ.aba===a[0])+'">'+a[1]+'</button>').join('')+'</div>'+
       /* com mais de uma pesquisa (ativa ou encerrada), a escolha de qual ver fica aqui em cima */
       (PQD.lista.length>1&&p?'<label style="margin-left:auto">Pesquisa na tela<select id="pqqual">'+PQD.lista.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===p.id?' selected':'')+'>'+esc(x.nome)+(x.status==='ativa'?' · ativa':' · encerrada')+'</option>').join('')+'</select></label>':'')+'</div>'+
     (filtros?'<div class="filtros">'+filtros+'</div>':'')+
     '<div class="corpo">'+
     (p&&p.status==='encerrada'?'<div class="aviso" style="display:flex;gap:12px;align-items:center"><span style="flex:1">Você está vendo uma pesquisa <b>encerrada</b>. Ela não aparece mais no app dos desenvolvedores.</span>'+
        (ativa&&ativa.id!==p.id?'<button class="bt peq" id="pqvolta">Ver a pesquisa ativa</button>':'')+'</div>':'')+
-    ({res:pqResTab,ac:pqAcTab,resp:pqRespTab,camp:pqCampTab}[FPQ.aba]||pqResTab)()+'</div>';
+    avisoEsc+({res:pqResTab,ac:pqAcTab,resp:pqRespTab}[FPQ.aba]||pqResTab)()+'</div>';
 }
 
 /* ---------- Resultados ---------- */
@@ -3510,35 +3536,60 @@ function nbClientes(){
   return out;
 }
 const pqSelDev=(attr,sel)=>'<select '+attr+'><option value="">Sem desenvolvedor</option>'+D.devs.filter(d=>d.ativo||d.login===sel).map(d=>'<option value="'+esc(d.login)+'"'+(sel===d.login?' selected':'')+'>'+esc(d.nome)+'</option>').join('')+'</select>';
-function pqCampTab(){
-  const p=PQD.p;let h='';
-  if(p){
-    const g={};PQD.cli.forEach(c=>{const x=g[c.rota]=g[c.rota]||{rota:c.rota,cons:c.consultor,n:0,f:0,v:0,devs:{}};x.n++;x.devs[c.dev||'']=(x.devs[c.dev||'']||0)+1;
+/* O que está no ar numa frente de pesquisa (fica no cartão dela, na Central de frentes): o escopo, quando foi
+   publicada, as rotas com quem visita cada uma e o botão de encerrar. Veio da antiga aba Campanha da Pesquisa.
+   As rotas só existem para a pesquisa que está aberta no painel (PQD.p); para as outras, um botão carrega. */
+function frNoAr(f){
+  const p=(PQD.lista||[]).find(x=>x.id===f.id);if(!p)return '';
+  const aqui=PQD.p&&PQD.p.id===f.id,aberta=aqui&&FRD.rotas===f.id;
+  let h='<div class="frnoar"><div class="frnoart"><span class="selo v">No ar</span><b>'+esc(p.escopo||'sem escopo guardado')+'</b>'+
+    '<span>publicada em '+new Date(p.criadaEm).toLocaleDateString('pt-BR')+' · '+fmt(p.clientes)+' clientes</span>'+
+    '<span class="acoes"><button class="bt peq" data-frrotas="'+esc(f.id)+'" aria-expanded="'+!!aberta+'">'+(aberta?'Fechar as rotas':'Rotas e quem visita')+'</button>'+
+    '<button class="bt peq" data-frenc="'+esc(f.id)+'">Encerrar</button></span></div>';
+  if(aberta){
+    const e=pqEscopo(),g={};
+    PQD.cli.forEach(c=>{const x=g[c.rota]=g[c.rota]||{rota:c.rota,cons:c.consultor,sv:c.sv,n:0,f:0,v:0,devs:{},fora:e?!e.dentro(c):false};x.n++;x.devs[c.dev||'']=(x.devs[c.dev||'']||0)+1;
       const r=PQD.resp[c.cod];if(r){if(PQ_VOLTAR.includes(r.situacao))x.v++;else x.f++}});
-    const rotas=Object.values(g).sort((a,b)=>String(a.rota).localeCompare(String(b.rota),'pt-BR',{numeric:true}));
-    const semDev=PQD.cli.filter(c=>!c.dev).length,ativa=p.status==='ativa';
-    h+='<div class="cartao"><div class="tt"><h2>'+esc(p.nome)+'</h2><span class="selo '+(ativa?'v':'c')+'">'+(ativa?'Ativa':'Encerrada')+'</span>'+
-      '<div class="acoes">'+(ativa?'<button class="bt peq" id="pqenc">Encerrar pesquisa</button>':'<button class="bt peq" id="pqreat">Reativar esta pesquisa</button>')+'</div></div>'+
-      '<div class="cc"><p style="margin:0 0 12px;color:var(--ink2)">Publicada em '+new Date(p.criadaEm).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+
-        (p.escopo?' · '+esc(p.escopo):'')+(p.baseVersao?' · base '+esc(p.baseVersao):'')+' · '+fmt(PQD.cli.length)+' clientes em '+rotas.length+' rotas</p>'+
-      (semDev?'<div class="aviso" style="margin-bottom:12px">'+fmt(semDev)+' clientes estão sem desenvolvedor: não aparecem em nenhum app.</div>':'')+
-      '<table class="tab"><thead><tr><th>Rota</th><th>Consultor de vendas</th><th class="num">Clientes</th><th class="num">Respondidas</th><th class="num">Para voltar</th><th>Quem visita</th></tr></thead><tbody>'+
+    const rotas=Object.values(g).sort((a,b)=>a.fora-b.fora||String(a.rota).localeCompare(String(b.rota),'pt-BR',{numeric:true}));
+    const semDev=PQD.cli.filter(c=>!c.dev).length,nFora=rotas.filter(x=>x.fora).length;
+    h+=(semDev?'<div class="aviso" style="margin-top:10px">'+fmt(semDev)+' clientes estão sem desenvolvedor: não aparecem em nenhum app.</div>':'')+
+      '<table class="tab"><thead><tr><th>Rota</th><th>Consultor de vendas</th><th class="num">Clientes</th><th class="num">Visitados</th><th class="num">Para voltar</th><th>Quem visita</th></tr></thead><tbody>'+
       rotas.map(x=>{const dev=Object.keys(x.devs).sort((a,b)=>x.devs[b]-x.devs[a])[0]||'';
-        return '<tr><td><b>'+esc(x.rota||'—')+'</b></td><td>'+esc(x.cons||'—')+'</td><td class="num">'+fmt(x.n)+'</td><td class="num">'+fmt(x.f)+'</td><td class="num">'+fmt(x.v)+'</td><td>'+
-          (ativa?pqSelDev('data-rdev="'+esc(x.rota)+'" data-era="'+esc(dev)+'"',dev):esc(pqNomeDev(dev)))+'</td></tr>'}).join('')+'</tbody></table>'+
-      (ativa?'<div style="display:flex;gap:12px;align-items:center;margin-top:14px"><button class="bt escuro" id="pqdist">Salvar quem visita</button>'+
-        '<span style="color:var(--ink2);font-size:13px">Trocar o desenvolvedor de uma rota muda a lista no app dele na próxima sincronização. As respostas já dadas ficam.</span></div>':'')+'</div></div>';
+        return '<tr><td><b>'+esc(x.rota||'—')+'</b>'+(x.fora?'<small>fora do escopo ('+esc(x.sv||'—')+')</small>':'')+'</td><td>'+esc(x.cons||'—')+'</td><td class="num">'+fmt(x.n)+'</td><td class="num">'+fmt(x.f)+'</td><td class="num">'+fmt(x.v)+'</td><td>'+
+          pqSelDev('data-rdev="'+esc(x.rota)+'" data-era="'+esc(dev)+'"',dev)+'</td></tr>'}).join('')+'</tbody></table>'+
+      '<div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap"><button class="bt escuro peq" data-frdist="'+esc(f.id)+'">Salvar quem visita</button>'+
+        '<span style="color:var(--ink2);font-size:12.5px">Trocar o desenvolvedor de uma rota muda a lista no app dele na próxima sincronização. As respostas já dadas ficam.'+
+        (nFora?' As '+nFora+' rotas "fora do escopo" são de clientes que mudaram de rota depois da publicação.':'')+'</span></div>';
   }
-  /* montar */
-  h+='<div class="cartao"><div class="tt"><h2>'+(p?'Montar outra pesquisa ou acrescentar rotas':'Montar a pesquisa')+'</h2><span>gerência, supervisão e quem visita cada rota</span></div><div class="cc">'+
-    nbCorpo(p,false)+'</div></div>';
-  if(PQD.lista.length>1||(PQD.lista.length&&!p))h+='<div class="cartao"><div class="tt"><h2>Todas as pesquisas</h2></div><table class="tab"><thead><tr><th>Pesquisa</th><th>Publicada</th><th>Situação</th><th class="num">Clientes</th><th class="num">Respostas</th><th class="num">Acomp. abertos</th><th></th></tr></thead><tbody>'+
-    PQD.lista.map(x=>'<tr><td><b>'+esc(x.nome)+'</b><small>'+esc(x.escopo)+'</small></td><td>'+new Date(x.criadaEm).toLocaleDateString('pt-BR')+'</td><td><span class="selo '+(x.status==='ativa'?'v':'c')+'">'+(x.status==='ativa'?'Ativa':'Encerrada')+'</span></td>'+
-      '<td class="num">'+fmt(x.clientes)+'</td><td class="num">'+fmt(x.respostas)+'</td><td class="num">'+fmt(x.acompanhamentos)+'</td><td>'+(p&&p.id===x.id?'<span style="color:var(--ink2)">na tela</span>':'<button class="bt peq" data-ver="'+esc(x.id)+'">Ver</button>')+'</td></tr>').join('')+'</tbody></table></div>';
-  return h;
+  return h+'</div>';
 }
-/* O miolo de montar uma pesquisa: perguntas, clientes e quem visita. Serve à aba Campanha da Pesquisa
-   e ao "Nova frente" das Frentes de trabalho, que acrescenta o prazo e publica tudo de uma vez. */
+/* os botões do quadro "No ar" e das frentes encerradas */
+function frNoArLiga(m){
+  const ajusta=async(id,mudanca,feito)=>{
+    try{await rpc('pesquisa_ajustar',{p_id:id,p_mudanca:mudanca});PQD.sel=null;await carregaPesquisa(true);pintaLado();pintaMainSe('frentes');toast(feito)}
+    catch(e){if(e.semSessao)return sessaoCaiu();toast('Não consegui salvar: '+e.message)}};
+  m.querySelectorAll('[data-frrotas]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.frrotas;
+    if(FRD.rotas===id){FRD.rotas='';return pintaMain()}
+    FRD.rotas=id;
+    if(!(PQD.p&&PQD.p.id===id)){b.disabled=true;b.textContent='Buscando as rotas…';
+      const at=PQD.lista.find(x=>x.status==='ativa');PQD.sel=at&&at.id===id?null:id;
+      try{await carregaPesquisa(true)}catch(e){if(e.semSessao)return sessaoCaiu()}
+      pintaLado()}
+    pintaMainSe('frentes')});
+  m.querySelectorAll('[data-frenc]').forEach(b=>b.onclick=()=>{
+    const p=PQD.lista.find(x=>x.id===b.dataset.frenc);if(!p)return;
+    if(confirm('Encerrar a pesquisa "'+p.nome+'"?\n\nEla some do app dos desenvolvedores. As respostas e os acompanhamentos ficam guardados aqui, em Frentes encerradas.'))ajusta(p.id,{status:'encerrada'},'Pesquisa encerrada')});
+  m.querySelectorAll('[data-frreat]').forEach(b=>b.onclick=()=>{
+    const p=PQD.lista.find(x=>x.id===b.dataset.frreat),at=PQD.lista.find(x=>x.status==='ativa');if(!p)return;
+    if(confirm('Reativar a pesquisa "'+p.nome+'"?\n\nEla volta para o app dos desenvolvedores.'+(at?'\n\nA pesquisa "'+at.nome+'" será encerrada.':'')))ajusta(p.id,{status:'ativa'},'Pesquisa reativada')});
+  m.querySelectorAll('[data-frdist]').forEach(b=>b.onclick=()=>{
+    const rotas={};m.querySelectorAll('select[data-rdev]').forEach(s=>{if(s.value!==s.dataset.era)rotas[s.dataset.rdev]=s.value});
+    const n=Object.keys(rotas).length;if(!n)return toast('Nenhuma rota mudou de desenvolvedor');
+    if(confirm('Trocar o desenvolvedor de '+n+(n===1?' rota':' rotas')+'?'))ajusta(b.dataset.frdist,{rotas},'Quem visita foi guardado')});
+}
+/* O miolo de montar uma pesquisa: perguntas, clientes e quem visita. Serve ao "Nova frente" da Central de
+   frentes, que acrescenta o prazo e publica tudo de uma vez (até o portal 1.8.0 servia também à aba Campanha). */
 function nbCorpo(p,naFrente){
   let h='';
   if(D.baseEstado!=='ok')h+=(D.baseEstado==='carregando'||!D.baseEstado?'<div class="carregando">Abrindo a base de clientes… <span class="passobase">'+esc(D.basePasso||'')+'</span></div>'
@@ -3576,8 +3627,8 @@ function nbCorpo(p,naFrente){
           (PQD.lista.some(x=>x.status==='ativa')?'<div class="ajustes" style="margin-top:4px"><label class="marca-cx" style="flex-direction:row;align-items:center"><input type="checkbox" id="nbmanter"'+(NB.manter?' checked':'')+
             '> Manter ativas as pesquisas que já estão em campo (desmarcado, elas são encerradas ao publicar)</label></div>':''):'')+
       '<div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="bt verm" id="nbpub"'+(tot?'':' disabled')+'>'+(naFrente?'Publicar a frente':'Publicar pesquisa nova')+'</button>'+
-      (naFrente?'<button class="bt" id="nbcancela">Cancelar</button>'
-        :(p&&p.status==='ativa'&&!PQD.sel?'<button class="bt" id="nbadd"'+(tot?'':' disabled')+'>Acrescentar estas rotas à pesquisa ativa</button>':''))+'</div>';
+      (p&&p.status==='ativa'?'<button class="bt" id="nbadd"'+(tot?'':' disabled')+' title="Não cria frente nova: os clientes destas rotas entram na pesquisa que já está no ar">Acrescentar estas rotas a "'+esc(p.nome)+'"</button>':'')+
+      (naFrente?'<button class="bt" id="nbcancela">Cancelar</button>':'')+'</div>';
   }
   return h;
 }
@@ -3621,7 +3672,7 @@ async function nbPublica(acrescenta){
         return frSalva(l,'Frente "'+nome+'" publicada');
       }
     }
-    PQD.sel=null;FPQ.aba='camp';await pqRecarrega(true);$('main').scrollTop=0;
+    PQD.sel=null;FPQ.aba='res';if(MOD==='frentes')FRD.nova=false;await pqRecarrega(true);pintaMainSe('frentes');$('main').scrollTop=0;
     toast(acrescenta?'Clientes acrescentados à pesquisa':'Pesquisa publicada');
   }catch(e){if(e.semSessao)return sessaoCaiu();toast('Não consegui publicar: '+e.message);pintaMainSe('pesquisa');pintaMainSe('frentes')}
 }
@@ -3645,6 +3696,7 @@ liga.pesquisa=()=>{
   m.querySelectorAll('tr[data-ack] [data-acenv]').forEach(b=>b.onclick=()=>acEnvia(b.closest('tr').dataset.ack,b.dataset.acenv));
   if($('pqcsvresp'))$('pqcsvresp').onclick=pqBaixaRespostas;
   if($('pqcsvac'))$('pqcsvac').onclick=pqBaixaAcomp;
+  if($('pqfora'))$('pqfora').onclick=()=>{FPQ.fora=!FPQ.fora;FPQ.rota=FPQ.cons='';pintaMain()};
   if($('pqvolta'))$('pqvolta').onclick=()=>{PQD.sel=null;FPQ.aba='res';pqRecarrega(true)};
   m.querySelectorAll('[data-ver]').forEach(b=>b.onclick=()=>{const at=PQD.lista.find(x=>x.status==='ativa');
     PQD.sel=at&&at.id===b.dataset.ver?null:b.dataset.ver;FPQ.aba='res';FPQ.rota=FPQ.cons=FPQ.seg=FPQ.dev='';pqRecarrega(true);m.scrollTop=0});
