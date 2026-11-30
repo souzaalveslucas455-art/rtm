@@ -280,6 +280,50 @@ svg.chegada .hj{fill:#1A1D21;font-weight:800}
 .hora i.pouco{color:var(--ink3);font-weight:500}
 .horafr{margin:12px 0 0;font-size:13.5px;font-weight:600}
 /* ---------- Desempenho do time ---------- */
+.dzlista{display:grid}
+.dzr{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr) 78px;gap:14px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--linha);padding:13px 18px;cursor:pointer;font:inherit;color:inherit;width:100%}
+.dzr:first-child{border-top:0}.dzr:hover,.dzr[aria-pressed=true]{background:rgba(127,127,127,.08)}
+.dzr .nm b{display:block;font-size:14.5px}.dzr small{color:var(--ink2);font-size:12px}
+.dzr .md{display:grid;gap:7px;min-width:0}
+.dztr{display:block;position:relative;height:14px;border-radius:5px;background:rgba(127,127,127,.16)}
+.dztr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--azul)}
+.dztr u{position:absolute;top:-4px;bottom:-4px;width:2px;background:currentColor;border-radius:1px}
+.dzr .chs{display:flex;gap:5px;flex-wrap:wrap}
+.dzr .vl{text-align:right}.dzr .vl b{display:block;font-size:22px;line-height:1.1}
+.colsdia{padding:6px 18px 14px}
+.colsdia .ar{position:relative;display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:20px;border-bottom:1px solid var(--linha)}
+.colsdia .ar>div{flex:1;min-width:0;max-width:72px;position:relative;background:var(--azul);border-radius:4px 4px 0 0;min-height:1px}
+.colsdia .ar>div b{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.colsdia .ar>div i{position:absolute;left:0;right:0;bottom:0;background:#0B3A7A}
+.colsdia .ln{display:block;position:absolute;left:0;right:0;border-top:2px dashed var(--verm);z-index:1}
+.colsdia .ln em{font-style:normal;position:absolute;right:0;top:-18px;font-size:11.5px;font-weight:700;color:var(--verm-esc);background:var(--papel);padding:0 4px;border-radius:4px}
+.colsdia .dt{display:flex;gap:6px;margin-top:4px}
+.colsdia .dt span{flex:1;min-width:0;max-width:72px;text-align:center;font-size:10.5px;color:var(--ink2);white-space:nowrap;overflow:hidden}
+.colsdia .nota{font-size:12px;color:var(--ink2);margin-top:8px}
+.chg{padding:4px 18px 6px}
+.chgtop{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.chgtop b.n{font-size:34px;line-height:1}.chgtop>span{color:var(--ink2);font-size:13.5px}.chgtop .selo{margin-left:auto}
+.chgbar{position:relative;height:24px;border-radius:7px;background:rgba(127,127,127,.16)}
+.chgbar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--azul)}
+.chgbar u{position:absolute;top:-5px;bottom:-5px;width:3px;background:currentColor;border-radius:2px}
+.chgleg{position:relative;height:20px;font-size:12px;color:var(--ink2)}
+.chgleg span{position:absolute;top:3px;white-space:nowrap;transform:translateX(-50%)}
+.chg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.chg3>div{border:1px solid var(--linha);border-radius:10px;padding:10px 12px}
+.chg3 small{display:block;font-size:12px;color:var(--ink2)}.chg3 b{font-size:19px}
+.chg3>div.r{background:var(--verm-bg);border-color:transparent}.chg3>div.r b,.chg3>div.r small{color:var(--verm-esc)}
+.chg3>div.v{background:var(--verde-bg);border-color:transparent}.chg3>div.v b,.chg3>div.v small{color:var(--verde)}
+.chgsub{font-size:13px;font-weight:700;margin:14px 18px 0}
+.accam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.accam button{text-align:left;border:1px solid var(--linha);background:var(--papel);border-radius:12px;padding:11px 13px;cursor:pointer;font:inherit;color:inherit}
+.accam button b{display:block;font-size:24px;line-height:1.1}.accam button span{font-size:12.5px;color:var(--ink2)}
+.accam button small{display:block;font-size:11.5px;color:var(--ink2);margin-top:2px;min-height:14px}
+.accam button[aria-pressed=true]{border-color:var(--azul);box-shadow:inset 0 0 0 2px var(--azul)}
+.accam button.a{background:var(--amb-bg)}.accam button.a b,.accam button.a span{color:var(--amb)}
+.accam button.v{background:var(--verde-bg)}.accam button.v b,.accam button.v span{color:var(--verde)}
+.acprog{display:grid;gap:3px;min-width:110px}.acprog .dztr{height:8px}.acprog .dztr i{background:var(--verde)}
+.acprog small{font-size:11.5px;color:var(--ink2)}
+@media(max-width:900px){.chg3{grid-template-columns:1fr}.dzr{grid-template-columns:1fr}.dzr .vl{text-align:left}.accam{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dzplacar{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .dzc{text-align:left;background:var(--papel);border:1px solid var(--linha);border-top:5px solid var(--cd,var(--ink3));border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:9px;min-width:0}
 .dzc:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
@@ -586,7 +630,7 @@ body.teste .cab{top:0}
    o que protege os dados é o login do coordenador e as regras do banco.
    Tudo o que este painel guarda no navegador usa chaves com o prefixo rtm_painel_.
    ============================================================================ */
-const VERSAO='1.7.0';
+const VERSAO='1.8.0';
 const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
 const K_SESSAO='rtm_painel_sessao',K_EMAIL='rtm_painel_email';
 /* Portal de teste: o mesmo painel aberto com "?teste" no endereço. Lê e grava na pasta "rtm_teste"
@@ -1012,23 +1056,38 @@ function salaNumeros(f,rs){
   return {hoje,porDia,dias,ritmo,feitos,falta,fim,prazo,precisa:prazo&&falta?(uteis?falta/uteis:null):null,
     atraso:fim&&prazo?Math.round((fim-prazo)/86400000):null};
 }
-/* a linha de chegada: o que já foi feito, a projeção no ritmo de agora e o ritmo que o prazo pede */
+/* colunas por dia: itens = [[rótulo, valor, parte em destaque]]; linha = valor de uma linha tracejada (meta) */
+function dzColunas(itens,linha,rotLinha,nota){
+  const mx=Math.max(1,...itens.map(x=>x[1])),cabe=linha!=null&&linha>0&&linha<=mx*2.5,topo=cabe?Math.max(mx,linha):mx;
+  return '<div class="colsdia"><div class="ar">'+(cabe?'<span class="ln" style="bottom:'+(linha/topo*100).toFixed(1)+'%"><em>'+rotLinha+'</em></span>':'')+
+    itens.map(x=>'<div style="height:'+(x[1]/topo*100).toFixed(1)+'%" title="'+esc(x[0])+': '+fmt(x[1])+'">'+(x[1]?'<b>'+fmt(x[1])+'</b>':'')+(x[2]?'<i style="height:'+(x[2]/x[1]*100).toFixed(1)+'%"></i>':'')+'</div>').join('')+'</div>'+
+    '<div class="dt">'+itens.map((x,i)=>'<span>'+(itens.length<=12||i%2===(itens.length-1)%2?esc(x[0]):'')+'</span>').join('')+'</div>'+
+    ((linha!=null&&linha>0&&!cabe)||nota?'<div class="nota">'+(linha!=null&&linha>0&&!cabe?rotLinha+' (fica acima das colunas). ':'')+(nota||'')+'</div>':'')+'</div>';
+}
+/* a linha de chegada: quanto já foi feito, onde devia estar hoje, o ritmo e quando termina */
 function salaChegada(f,N){
   if(!f.total||!N.dias.length)return '<div class="vazio">A linha de chegada aparece com os primeiros registros'+(f.total?'':' e com o total da frente')+'.</div>';
-  const ini=new Date(Math.min(N.dias[0],f.inicio?+new Date(f.inicio+'T00:00:00'):N.dias[0]));
-  const fimX=new Date(Math.max(+N.hoje,N.prazo?+N.prazo:0,N.fim?+N.fim:0)+86400000);
-  const W=640,H=230,ml=44,mr=14,mt=14,mb=26,x=t=>ml+(t-ini)/(fimX-ini)*(W-ml-mr),y=v=>H-mb-v/f.total*(H-mt-mb);
-  let ac=0;const pts=[[+ini,0]];N.dias.forEach(k=>{ac+=N.porDia[k];pts.push([k,Math.min(ac,f.total)])});
-  const feito=Math.min(N.feitos,f.total);if(pts[pts.length-1][0]<+N.hoje)pts.push([+N.hoje,pts[pts.length-1][1]]);
-  const ult=pts[pts.length-1],linha=p=>p.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ');
-  return '<svg class="chegada" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Linha de chegada: feito, projeção e ritmo que o prazo pede">'+
-    [0,.5,1].map(q=>'<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(f.total*q)+'" y2="'+y(f.total*q)+'" class="gr"/><text x="'+(ml-6)+'" y="'+(y(f.total*q)+4)+'" text-anchor="end">'+fmt(f.total*q)+'</text>').join('')+
-    (N.prazo?'<line x1="'+x(+N.prazo)+'" x2="'+x(+N.prazo)+'" y1="'+mt+'" y2="'+(H-mb)+'" class="pz"/><text x="'+x(+N.prazo)+'" y="'+(H-8)+'" text-anchor="middle" class="pzt">prazo '+salaDmy(N.prazo)+'</text>':'')+
-    (N.prazo&&N.prazo>N.hoje?'<line x1="'+x(ult[0])+'" y1="'+y(ult[1])+'" x2="'+x(+N.prazo)+'" y2="'+y(f.total)+'" class="nec"/>':'')+
-    (N.fim?'<line x1="'+x(ult[0])+'" y1="'+y(ult[1])+'" x2="'+x(+N.fim)+'" y2="'+y(f.total)+'" class="prj"/>':'')+
-    '<polyline points="'+linha(pts)+'" class="fei"/><circle cx="'+x(ult[0])+'" cy="'+y(ult[1])+'" r="5" class="pt"/>'+
-    '<text x="'+ml+'" y="'+(H-8)+'">'+salaDmy(ini)+'</text><text x="'+x(+N.hoje)+'" y="'+(y(feito)-10)+'" text-anchor="middle" class="hj">hoje · '+fmt(feito)+'</text></svg>'+
-    '<div class="legch"><span><i class="fei"></i>feito</span><span><i class="prj"></i>projeção no ritmo de agora</span>'+(N.prazo?'<span><i class="nec"></i>ritmo que o prazo pede</span>':'')+'</div>';
+  const feito=Math.min(N.feitos,f.total),pct=Math.round(feito/f.total*100),un=f.unFeito||'feitos';
+  const ini=new Date(Math.min(N.dias[0],f.inicio?+new Date(f.inicio+'T00:00:00'):N.dias[0]));ini.setHours(0,0,0,0);
+  /* onde devia estar hoje: em linha reta do início até o prazo, contando dias de trabalho */
+  let devia=null;
+  if(N.prazo&&N.prazo>ini){const tot=Math.max(1,salaUteisAte(ini,N.prazo)+1),pass=Math.min(tot,salaUteisAte(ini,N.hoje)+1);devia=Math.min(f.total,Math.round(f.total*pass/tot))}
+  const dif=devia==null?null:feito-devia;
+  const sit=N.falta===0?['Concluída','v']:dif==null?null:dif>=0?[dif?fmt(dif)+' à frente do que devia estar hoje':'No ponto certo para o prazo','v']:[fmt(-dif)+' atrás do que devia estar hoje',-dif>f.total*.1?'r':'a'];
+  const dias=n=>n+(n===1?' dia':' dias');
+  const termina=N.falta===0?['Terminou','v']:!N.fim?['Sem ritmo para calcular','']:
+    [salaDmy(N.fim)+(N.atraso==null?'':N.atraso>0?' · '+dias(N.atraso)+' depois':N.atraso<0?' · '+dias(-N.atraso)+' antes':' · no dia do prazo'),N.atraso>0?'r':N.atraso==null?'':'v'];
+  /* as colunas: cada dia de trabalho do início até hoje (os últimos 20) */
+  const col=[];for(let d=new Date(ini);d<=N.hoje;d.setDate(d.getDate()+1)){const k=+d;if((d.getDay()>0&&d.getDay()<6)||N.porDia[k])col.push([salaDmy(d),N.porDia[k]||0])}
+  const pos=devia==null?null:devia/f.total*100;
+  return '<div class="chg"><div class="chgtop"><b class="n">'+fmt(feito)+'</b><span>de '+fmt(f.total)+' '+esc(un)+' · '+pct+'%'+(N.prazo?' · prazo '+salaDmy(N.prazo):'')+'</span>'+(sit?'<span class="selo '+sit[1]+'">'+sit[0]+'</span>':'')+'</div>'+
+    '<div class="chgbar" role="img" aria-label="'+pct+'% feito'+(devia==null?'':'; devia estar em '+fmt(devia))+'"><i style="width:'+pct+'%"></i>'+(pos==null?'':'<u style="left:'+pos.toFixed(1)+'%"></u>')+'</div>'+
+    '<div class="chgleg">'+(pos==null?'':'<span style="left:'+Math.max(14,Math.min(86,pos)).toFixed(1)+'%">devia estar aqui hoje: '+fmt(devia)+'</span>')+'</div>'+
+    '<div class="chg3"><div><small>Ritmo de agora</small><b>'+fmt1(N.ritmo)+' por dia</b><small>média dos últimos 5 dias com registro</small></div>'+
+      '<div><small>Para cumprir o prazo</small><b>'+(N.falta===0?'—':N.precisa!=null?fmt1(N.precisa)+' por dia':N.prazo?'prazo vencido':'sem prazo')+'</b><small>'+(N.falta?'faltam '+fmt(N.falta):'nada falta')+'</small></div>'+
+      '<div class="'+termina[1]+'"><small>Nesse ritmo termina</small><b>'+termina[0]+'</b><small>'+(N.atraso>0?'do prazo':N.atraso<0?'do prazo':'&nbsp;')+'</small></div></div></div>'+
+    '<div class="chgsub">'+esc(un.charAt(0).toUpperCase()+un.slice(1))+' por dia</div>'+
+    dzColunas(col.slice(-20),N.falta&&N.precisa!=null?N.precisa:null,'o prazo pede '+(N.precisa!=null?fmt1(N.precisa):'')+' por dia');
 }
 /* melhor hora para conseguir contato: dia da semana × horário */
 function salaHora(rs){
@@ -1099,7 +1158,7 @@ function mSala(){
       (pesq?k(nps.length?((pqNps(nps)>0?'+':'')+pqNps(nps)):'—',nps.length?'NPS em '+fmt(nps.length)+' notas':'NPS: sem notas nesta pesquisa')
            :k(fmt(rs.filter(r=>r.quer).length),'querem se cadastrar','v'))+
       k(N.fim?salaDmy(N.fim):'—',N.falta?'previsão de término · faltam '+fmt(N.falta):'nada faltando',N.atraso>0?'v':'')+'</div>'+
-    '<div class="cartao"><div class="tt"><h2>Linha de chegada</h2><span>'+frase+'</span></div><div class="cc">'+salaChegada(f,N)+'</div></div>'+
+    '<div class="cartao"><div class="tt"><h2>Linha de chegada</h2><span>a frente termina no prazo?</span></div>'+salaChegada(f,N)+'</div>'+
     '<div class="grade2c"><div class="cartao"><div class="tt"><h2>Melhor hora para conseguir contato</h2><span>% de registros com contato, por dia e horário</span></div><div class="cc">'+hora[0]+
         (hora[1]?'<p class="horafr">'+esc(hora[1])+'</p>':'')+'</div></div>'+
       '<div class="cartao"><div class="tt"><h2>Funil da frente</h2><span>do total até o resultado</span></div><div class="cc">'+funil+'</div></div></div>'+
@@ -1838,7 +1897,7 @@ function dzLinha(d,rs,meta,diasUteis){
   if(comDist.length)q.push(perto/comDist.length*100);
   if(comDur.length)q.push((comDur.length-curtas)/comDur.length*100);
   if(fotos.length)q.push(comFoto/fotos.length*100);
-  const P={ritmo:n?Math.min(100,porDiaM/meta*100):null,aprov:alc?okN/alc*100:null,qual:q.length?dzMedia(q):null,
+  const P={ritmo:n&&meta?Math.min(100,porDiaM/meta*100):null,aprov:alc?okN/alc*100:null,qual:q.length?dzMedia(q):null,
     jornada:n?(diasUteis?Math.min(1,dias.length/diasUteis):1)*50+(jm!=null?Math.min(1,jm/360):0)*50:null};
   const ps=DZ_PIL.map(x=>P[x[0]]).filter(x=>x!=null);
   return {d,n,rs,porDia,dias:dias.length,porDiaM,alc,okN,dur:durs.length?med(durs):null,
@@ -1869,7 +1928,10 @@ function mDesemp(){
   /* a meta por dia: a que o coordenador digitou nesta tela (fica guardada neste navegador) ou a do roteiro em uso */
   const emUso=D.roteiros.find(r=>r.emUso),metaRot=(emUso&&+emUso.porDia)||30;
   if(FDZ.meta===undefined){FDZ.meta=null;try{const g=+localStorage.getItem('rtm_painel_meta_dia');if(g>0)FDZ.meta=g}catch(e){}}
-  const meta=FDZ.meta||metaRot;
+  /* sem meta: o coordenador diz que o que está escolhido em "frente" não tem meta de registros por dia.
+     Fica guardado neste navegador, por frente ('' = todas as frentes). */
+  if(FDZ.sem===undefined){FDZ.sem={};try{(JSON.parse(localStorage.getItem('rtm_painel_sem_meta')||'[]')||[]).forEach(k=>FDZ.sem[k]=1)}catch(e){}}
+  const semMeta=!!FDZ.sem[FDZ.fr||''],meta=semMeta?null:(FDZ.meta||metaRot);
   const todos=dzRegistros(),hoje=new Date();hoje.setHours(0,0,0,0);
   const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
   /* dias de trabalho, do primeiro registro do time no período até hoje: de segunda a sexta, mais
@@ -1879,43 +1941,60 @@ function mDesemp(){
   const diasLista=[];for(let d=new Date(prim);d<=hoje;d.setDate(d.getDate()+1))diasLista.push(new Date(d));
   const diasUteis=Math.max(1,diasLista.filter(d=>(d.getDay()>0&&d.getDay()<6)||temReg[dmy(d)]).length);
   const devs=D.devs.filter(d=>d.ativo||todos.some(r=>r.dev===d.login));
-  const linhas=devs.map(d=>dzLinha(d,todos.filter(r=>r.dev===d.login),meta,diasUteis)).sort((a,b)=>(b.indice==null?-1:b.indice)-(a.indice==null?-1:a.indice));
+  const linhas=devs.map(d=>dzLinha(d,todos.filter(r=>r.dev===d.login),meta,diasUteis)).sort((a,b)=>b.n-a.n||b.porDiaM-a.porDiaM);
   const com=linhas.filter(x=>x.n),time={};
   DZ_PIL.forEach(p=>{const v=com.map(x=>x.P[p[0]]).filter(x=>x!=null);time[p[0]]=v.length?dzMedia(v):null});
   const sel=linhas.find(x=>x.d.login===FDZ.dev)||null;if(!sel)FDZ.dev='';
 
-  /* o placar: um cartão por desenvolvedor */
-  const placar='<div class="dzplacar" role="group" aria-label="Desenvolvedor">'+linhas.map(x=>{
-    const f=dzFrases(x,time,meta,diasUteis);
-    return '<button class="dzc" data-dzdev="'+esc(x.d.login)+'" aria-pressed="'+(sel===x)+'" style="--cd:'+corDev(x.d.login)+'" title="Ver a ficha de '+esc(x.d.nome)+'">'+
-      '<span class="tp"><span><b>'+esc(x.d.nome)+'</b><small>'+(x.n?fmt(x.n)+(x.n===1?' registro':' registros')+' · '+x.dias+(x.dias===1?' dia':' dias')+' em campo':'sem registro no período')+'</small></span>'+
-      '<span class="ix"><b>'+(x.indice==null?'—':x.indice)+'</b><small>índice de campo</small></span></span>'+
-      DZ_PIL.map(p=>{const v=x.P[p[0]];return '<span class="dzp"><span>'+p[1]+'</span><span class="tr"><i style="width:'+(v==null?0:Math.round(v))+'%"></i></span><b>'+(v==null?'—':Math.round(v))+'</b></span>'}).join('')+
-      (x.n?'<span class="dzf"><span class="bom">Forte: '+esc(f[0])+'</span><br><span class="at">Atenção: '+esc(f[1])+'</span></span>':'')+'</button>'}).join('')+'</div>';
+  /* quem está entregando: uma linha por desenvolvedor, com o ritmo contra a meta e os sinais em palavras.
+     A cor não é do desenvolvedor: verde está bem, amarelo pede atenção, vermelho está fora. */
+  const sinal=(v,bom,medio)=>v==null?'c':v>=bom?'v':v>=medio?'a':'r';
+  const escala=Math.max(meta,...com.map(x=>x.porDiaM),1)*1.12;
+  const placar='<div class="cartao"><div class="tt"><h2>Quem está entregando</h2><span>registros por dia em campo · '+(meta?'o risco é a meta de '+fmt(meta):'sem meta')+'</span></div>'+
+    '<div class="dzlista" role="group" aria-label="Desenvolvedor">'+linhas.map(x=>{
+      const ap=x.alc?x.okN/x.alc*100:null,rit=x.n&&meta?x.porDiaM/meta*100:null,pres=x.dias/diasUteis*100;
+      const chips=x.n?[
+        rit==null?null:[rit>=100?'ritmo na meta':'ritmo abaixo da meta',sinal(rit,100,70)],
+        ap==null?null:['contato em '+fpct(Math.round(ap)),sinal(ap,70,50)],
+        x.pertoPct==null?null:[fpct(Math.round(x.pertoPct))+' no endereço',sinal(x.pertoPct,90,75)],
+        ['em campo '+x.dias+' de '+diasUteis+(diasUteis===1?' dia':' dias'),sinal(pres,90,60)],
+        x.curtas?[fmt(x.curtas)+(x.curtas===1?' conversa curta':' conversas curtas'),'a']:null].filter(Boolean):[['sem registro no período','c']];
+      return '<button class="dzr" data-dzdev="'+esc(x.d.login)+'" aria-pressed="'+(sel===x)+'" title="Ver a ficha de '+esc(x.d.nome)+'">'+
+        '<span class="nm"><b>'+esc(x.d.nome)+'</b><small>'+(x.n?fmt(x.n)+(x.n===1?' registro':' registros')+' · '+x.dias+(x.dias===1?' dia':' dias')+' em campo':'sem registro no período')+'</small></span>'+
+        '<span class="md"><span class="dztr"><i style="width:'+(x.n?Math.min(100,x.porDiaM/escala*100).toFixed(1):0)+'%"></i>'+(meta?'<u style="left:'+(meta/escala*100).toFixed(1)+'%"></u>':'')+'</span>'+
+        '<span class="chs">'+chips.map(c=>'<span class="selo '+c[1]+'">'+esc(c[0])+'</span>').join('')+'</span></span>'+
+        '<span class="vl"><b>'+(x.n?fmt1(x.porDiaM):'—')+'</b><small>por dia</small></span></button>'}).join('')+'</div></div>';
+
+  /* o time, dia a dia: os registros de cada dia de trabalho (os últimos 20) e a meta somada do time */
+  const diasG=diasLista.filter(d=>(d.getDay()>0&&d.getDay()<6)||temReg[dmy(d)]).slice(-20);
+  const porDiaT={};todos.forEach(r=>porDiaT[r.data]=(porDiaT[r.data]||0)+1);
+  const metaT=meta?meta*Math.max(1,com.length):null;
+  const diaADia='<div class="cartao"><div class="tt"><h2>O time, dia a dia</h2><span>registros de cada dia de trabalho'+(sel?' · em escuro, '+esc(sel.d.nome):'')+'</span></div>'+
+    (todos.length?dzColunas(diasG.map(d=>{const k=dmy(d);return [k.slice(0,5),porDiaT[k]||0,sel?(sel.porDia[k]||[]).length:0]}),metaT,'meta do time: '+fmt(metaT)+' por dia',
+      com.length+(com.length===1?' desenvolvedor':' desenvolvedores')+' com registro no período.'+(meta?'':' Sem meta nesta visão.')):'<div class="vazio">Sem registros no período.</div>')+'</div>';
 
   /* constância: um quadradinho por dia, mais forte quanto mais registros */
-  const diasCal=diasLista.slice(-35);
+  const diasCal=diasLista.slice(-35),refDia=meta||Math.max(1,...linhas.map(x=>Math.max(0,...Object.values(x.porDia).map(v=>v.length))));
   const cal=linhas.map(x=>'<div class="dzcal"><div><b>'+esc(x.d.nome)+'</b></div><div class="dias">'+diasCal.map(d=>{
       const k=dmy(d),q=(x.porDia[k]||[]).length,fds=d.getDay()===0||d.getDay()===6;
-      return '<i class="'+(fds?'fds':'')+'" title="'+k+': '+q+(q===1?' registro':' registros')+'"'+(q?' style="background:'+corDev(x.d.login)+';opacity:'+(0.25+0.75*Math.min(1,q/meta)).toFixed(2)+'"':'')+'></i>'}).join('')+
+      return '<i class="'+(fds?'fds':'')+'" title="'+k+': '+q+(q===1?' registro':' registros')+'"'+(q?' style="background:var(--azul);opacity:'+(0.3+0.7*Math.min(1,q/refDia)).toFixed(2)+'"':'')+'></i>'}).join('')+
     '</div><div class="vl">'+x.dias+' de '+diasUteis+'</div></div>').join('');
 
   /* o dia típico: do primeiro ao último registro, em média */
   const h0=7*60,h1=19*60,pos=m=>Math.max(0,Math.min(100,(m-h0)/(h1-h0)*100));
   const eixo='<div class="dzeixo"><div class="ex">'+[7,9,11,13,15,17,19].map(h=>'<span style="left:'+pos(h*60)+'%">'+h+'h</span>').join('')+'</div></div>';
   const tip=linhas.map(x=>'<div class="dzdia"><div><b>'+esc(x.d.nome)+'</b></div><div class="pista2">'+
-      (x.ini!=null?'<i style="left:'+pos(x.ini)+'%;width:'+Math.max(1,pos(x.fim)-pos(x.ini))+'%;background:'+corDev(x.d.login)+'"></i>':'')+'</div>'+
+      (x.ini!=null?'<i style="left:'+pos(x.ini)+'%;width:'+Math.max(1,pos(x.fim)-pos(x.ini))+'%;background:var(--azul)"></i>':'')+'</div>'+
     '<div class="vl">'+(x.ini!=null?hmTxt(Math.round(x.ini))+' às '+hmTxt(Math.round(x.fim))+(x.paradas!=null?' · '+fmt1(x.paradas)+' parada longa/dia':''):'sem registro')+'</div></div>').join('');
 
   /* a tabela completa; em verde, o melhor de cada coluna */
   const melhor=(k,maior)=>{const vs=com.filter(x=>x[k]!=null).map(x=>x[k]);return vs.length?(maior?Math.max(...vs):Math.min(...vs)):null};
   const cel=(x,k,maior,t)=>{const b=melhor(k,maior);return '<td class="num"'+(x.n&&x[k]!=null&&x[k]===b&&com.length>1?' style="color:var(--verde);font-weight:800"':'')+'>'+t+'</td>'};
   const aprovDe=x=>x.alc?x.okN/x.alc*100:null;linhas.forEach(x=>x.aprovPct=aprovDe(x));
-  const tabela='<div class="cartao"><div class="tt"><h2>Números do período</h2><span>todas as frentes somadas · em verde, o melhor de cada coluna</span></div><div class="rolagem" style="max-height:none"><table class="tab"><thead><tr><th>Desenvolvedor</th><th class="num">Registros</th><th class="num">Dias em campo</th><th class="num">Por dia</th><th class="num">Contato quando dava</th><th class="num">Conversa (mediana)</th><th class="num">Até 300 m</th><th class="num">Com GPS</th><th class="num">km por dia</th><th class="num">Registros por km</th><th class="num">Conversas de pesquisa</th><th class="num">Querem cadastro</th></tr></thead><tbody>'+
+  const tabela='<div class="cartao"><div class="tt"><h2>Números do período</h2><span>todas as frentes somadas · em verde, o melhor de cada coluna</span></div><div class="rolagem" style="max-height:none"><table class="tab"><thead><tr><th>Desenvolvedor</th><th class="num">Registros</th><th class="num">Dias em campo</th><th class="num">Por dia</th><th class="num">Contato quando dava</th><th class="num">Conversa (mediana)</th><th class="num">Até 300 m</th><th class="num">km por dia</th><th class="num">Resultado</th></tr></thead><tbody>'+
     linhas.map(x=>'<tr><td><b>'+esc(x.d.nome)+'</b><small>'+esc(x.d.login)+(x.d.ativo?'':' · desativado')+'</small></td>'+cel(x,'n',1,fmt(x.n))+cel(x,'dias',1,x.dias)+cel(x,'porDiaM',1,x.n?fmt1(x.porDiaM):'—')+
       cel(x,'aprovPct',1,x.aprovPct==null?'—':fpct(Math.round(x.aprovPct)))+cel(x,'dur',1,x.dur?Math.round(x.dur)+' min':'—')+cel(x,'pertoPct',1,x.pertoPct==null?'—':fpct(Math.round(x.pertoPct)))+
-      cel(x,'gpsPct',1,x.gpsPct==null?'—':fpct(Math.round(x.gpsPct)))+'<td class="num">'+(x.kmDia==null?'—':fmt1(x.kmDia))+'</td>'+cel(x,'porKm',1,x.porKm==null?'—':fmt1(x.porKm))+
-      cel(x,'conversas',1,fmt(x.conversas))+cel(x,'quer',1,fmt(x.quer))+'</tr>').join('')+'</tbody></table></div></div>';
+      '<td class="num">'+(x.kmDia==null?'—':fmt1(x.kmDia))+'</td><td class="num">'+(x.n?[x.conversas?fmt(x.conversas)+(x.conversas===1?' conversa':' conversas'):'',x.quer?fmt(x.quer)+(x.quer===1?' quer cadastro':' querem cadastro'):''].filter(Boolean).join(' · ')||'—':'—')+'</td></tr>').join('')+'</tbody></table></div></div>';
 
   /* para conferir: longe do endereço, sem GPS ou conversa muito curta */
   const base=sel?sel.rs:todos;
@@ -1930,34 +2009,42 @@ function mDesemp(){
   let ficha='';
   if(sel){
     const fr={};sel.rs.forEach(r=>{const k=r.fr==='pros'?'pros':r.pid;(fr[k]=fr[k]||{nome:r.frNome,rs:[]}).rs.push(r)});
+    const fs=dzFrases(sel,time,meta,diasUteis);
     ficha='<div class="cartao"><div class="tt"><h2>Ficha de '+esc(sel.d.nome)+'</h2><span>por frente, no período</span><div class="acoes"><button class="bt peq" data-dzdev="'+esc(sel.d.login)+'">Fechar a ficha</button></div></div>'+
+      (sel.n?'<div class="cc" style="font-size:13px;line-height:1.7"><b>Índice de campo: '+(sel.indice==null?'—':sel.indice)+' de 100</b> · '+DZ_PIL.map(p=>p[1]+' '+(sel.P[p[0]]==null?'—':Math.round(sel.P[p[0]]))).join(' · ')+
+        '<br><span style="color:var(--verde)">Forte: '+esc(fs[0])+'</span> · <span style="color:var(--amb)">Atenção: '+esc(fs[1])+'</span>'+
+        '<br><span style="color:var(--ink2)">Com GPS: '+(sel.gpsPct==null?'—':fpct(Math.round(sel.gpsPct)))+' · registros por km: '+(sel.porKm==null?'—':fmt1(sel.porKm))+'</span></div>':'')+
       '<table class="tab"><thead><tr><th>Frente</th><th class="num">Registros</th><th class="num">Dias</th><th class="num">Contato quando dava</th><th class="num">Conversa (mediana)</th><th class="num">Até 300 m</th><th class="num">Resultado</th></tr></thead><tbody>'+
       Object.keys(fr).map(k=>{const y=dzLinha(sel.d,fr[k].rs,meta,diasUteis);return '<tr><td><b>'+esc(fr[k].nome)+'</b></td><td class="num">'+fmt(y.n)+'</td><td class="num">'+y.dias+'</td><td class="num">'+(y.alc?fpct(Math.round(y.okN/y.alc*100)):'—')+
         '</td><td class="num">'+(y.dur?Math.round(y.dur)+' min':'—')+'</td><td class="num">'+(y.pertoPct==null?'—':fpct(Math.round(y.pertoPct)))+'</td><td class="num">'+(k==='pros'?fmt(y.quer)+' querem cadastro':fmt(y.conversas)+(y.conversas===1?' conversa':' conversas'))+'</td></tr>'}).join('')+
       '</tbody></table></div>';
   }
   const pesqs=(PQD.lista||[]).map(p=>[p.id,'Pesquisa · '+p.nome]);
-  return cab('Desempenho do time','Todas as frentes somadas: o ritmo, o aproveitamento, a qualidade e a jornada de cada desenvolvedor',
-     '<label class="dzmeta" title="Meta de registros por dia usada no pilar Ritmo. Vazio = a do roteiro em uso ('+fmt(metaRot)+').">Meta por dia <input id="dzmeta" type="number" min="1" max="300" inputmode="numeric" value="'+fmt(meta)+'"></label>'+
+  return cab('Desempenho do time','Todas as frentes somadas: quem está entregando, em que ritmo e com que qualidade',
+     '<label class="dzmeta" title="Meta de registros por dia. Vazio = a do roteiro em uso ('+fmt(metaRot)+').">Meta por dia <input id="dzmeta" type="number" min="1" max="300" inputmode="numeric" value="'+(meta?fmt(meta):'')+'"'+(semMeta?' disabled placeholder="—"':'')+'></label>'+
+     '<label class="dzmeta" title="Marque quando o que está escolhido em frente não tem meta de registros por dia. Fica guardado neste navegador."><input id="dzsem" type="checkbox" style="width:auto;margin:0"'+(semMeta?' checked':'')+'> Sem meta</label>'+
      '<select id="dzfr" class="bt" aria-label="Frente">'+[['','Todas as frentes'],['pros','Prospecção']].concat(pesqs).map(([k,t])=>'<option value="'+esc(k)+'"'+(FDZ.fr===k?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'+
      '<select id="dzper" class="bt" aria-label="Período">'+[['7','Últimos 7 dias'],['30','Últimos 30 dias'],['tudo','Tudo']].map(([k,t])=>'<option value="'+k+'"'+(FDZ.per===k?' selected':'')+'>'+t+'</option>').join('')+'</select>')+
    '<div class="corpo">'+(todos.length?'':'<div class="info">Sem registros no período'+(FDZ.fr?' nesta frente':'')+'.</div>')+
    (DSD.erro?'<div class="aviso">Não consegui ler as outras pesquisas: '+esc(DSD.erro)+'. Os números abaixo podem estar incompletos.</div>':'')+
-   placar+ficha+
+   placar+ficha+diaADia+
    '<div class="grade2c"><div class="cartao"><div class="tt"><h2>Constância</h2><span>um quadrado por dia · à direita, dias em campo de '+diasUteis+'</span></div><div class="cc">'+(cal||'<div class="vazio">Nenhum desenvolvedor.</div>')+'</div></div>'+
     '<div class="cartao"><div class="tt"><h2>Dia típico</h2><span>do primeiro ao último registro, em média</span></div><div class="cc">'+eixo+(tip||'<div class="vazio">Nenhum desenvolvedor.</div>')+'</div></div></div>'+
    tabela+confH+
-   '<div class="info"><b>Como a conta é feita.</b> O índice de campo é a média de quatro pilares, de 0 a 100. '+
-    '<b>Ritmo:</b> registros por dia em campo contra a meta de '+fmt(meta)+' por dia ('+(FDZ.meta?'digitada no alto desta tela':'a do roteiro em uso')+'). '+
-    '<b>Aproveitamento:</b> conseguiu contato nas vezes em que dava; cliente fechado, que não existe ou mudou de ramo não entra na conta. '+
-    '<b>Qualidade:</b> média de registros com GPS, a até 300 m do endereço, conversas com 2 minutos ou mais e, na prospecção, com foto. '+
-    '<b>Jornada:</b> metade pelos dias em campo no período ('+diasUteis+(diasUteis===1?' dia de trabalho':' dias de trabalho')+' desde o primeiro registro do time: de segunda a sexta, mais os fins de semana em que alguém registrou) e metade pelas horas entre o primeiro e o último registro do dia, até 6 horas. '+
-    'Resultado de frente (NPS, cadastros) não entra no índice, porque depende da frente e da rota. Os quilômetros são em linha reta entre os registros com GPS.</div></div>';
+   '<div class="info"><b>Como ler as cores.</b> Verde está bem, amarelo pede atenção, vermelho está fora. '+
+    (meta?'<b>Ritmo:</b> registros por dia em campo contra a meta de '+fmt(meta)+' por dia ('+(FDZ.meta?'digitada no alto desta tela':'a do roteiro em uso')+'); amarelo a partir de 70% da meta. ':'<b>Ritmo:</b> sem meta nesta visão (marcado no alto da tela): a barra mostra só os registros por dia, sem cor de bom ou ruim. ')+
+    '<b>Contato:</b> conseguiu contato nas vezes em que dava (cliente fechado, que não existe ou mudou de ramo não entra); verde com 70% ou mais, amarelo a partir de 50%. '+
+    '<b>No endereço:</b> registros a até 300 m do endereço; verde com 90% ou mais, amarelo a partir de 75%. '+
+    '<b>Em campo:</b> dias com registro sobre os '+diasUteis+(diasUteis===1?' dia de trabalho':' dias de trabalho')+' do período (de segunda a sexta, mais os fins de semana em que alguém registrou); verde com 90% ou mais, amarelo a partir de 60%. '+
+    '<b>Conversa curta:</b> menos de 2 minutos. O índice de campo, de 0 a 100, fica na ficha de cada um. Os quilômetros são em linha reta entre os registros com GPS.</div></div>';
 }
 liga.desemp=()=>{
   if(!$('dzper'))return;
   $('dzper').onchange=e=>{FDZ.per=e.target.value;pintaMain()};
   $('dzfr').onchange=e=>{FDZ.fr=e.target.value;pintaMain()};
+  $('dzsem').onchange=e=>{const k=FDZ.fr||'';if(e.target.checked)FDZ.sem[k]=1;else delete FDZ.sem[k];
+    try{localStorage.setItem('rtm_painel_sem_meta',JSON.stringify(Object.keys(FDZ.sem)))}catch(x){}
+    pintaMain()};
   $('dzmeta').onchange=e=>{const v=Math.round(+e.target.value);FDZ.meta=v>0&&v<=300?v:null;
     try{if(FDZ.meta)localStorage.setItem('rtm_painel_meta_dia',String(FDZ.meta));else localStorage.removeItem('rtm_painel_meta_dia')}catch(x){}
     pintaMain()};
@@ -2987,6 +3074,98 @@ function acCopia(texto,aviso,campo){
     const t=campo||document.body.appendChild(Object.assign(document.createElement('textarea'),{value:texto}));t.select();document.execCommand('copy');if(!campo)t.remove();
   }).then(()=>toast(aviso));
 }
+/* ---------- ler uma aba de uma planilha .xlsx no próprio navegador, sem biblioteca ----------
+   O .xlsx é um zip de arquivos XML. Aqui: acha os arquivos pelo índice do zip (que fica no fim),
+   descompacta só os que precisa (a aba pedida e a lista de textos) e devolve as linhas da aba,
+   cada uma como uma lista de textos. Nada sai do computador. */
+async function xlsxAba(arq,nomeAba){
+  const buf=await arq.arrayBuffer(),dv=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();
+  const naoE=()=>new Error('Este arquivo não é uma planilha do Excel (.xlsx).');
+  if(buf.byteLength<100)throw naoE();
+  let p=buf.byteLength-22;const min=Math.max(0,buf.byteLength-66000);
+  while(p>=min&&dv.getUint32(p,true)!==0x06054b50)p--;
+  if(p<min)throw naoE();
+  const n=dv.getUint16(p+10,true),ents={};let o=dv.getUint32(p+16,true);
+  for(let i=0;i<n&&o+46<=buf.byteLength;i++){
+    if(dv.getUint32(o,true)!==0x02014b50)break;
+    const ln=dv.getUint16(o+28,true),le=dv.getUint16(o+30,true),lc=dv.getUint16(o+32,true);
+    ents[td.decode(u8.subarray(o+46,o+46+ln))]={met:dv.getUint16(o+10,true),tc:dv.getUint32(o+20,true),loc:dv.getUint32(o+42,true)};
+    o+=46+ln+le+lc;
+  }
+  const abre=async nome=>{
+    const e=ents[nome];if(!e)return null;
+    const ini=e.loc+30+dv.getUint16(e.loc+26,true)+dv.getUint16(e.loc+28,true),dados=u8.subarray(ini,ini+e.tc);
+    if(e.met===0)return td.decode(dados);
+    if(e.met!==8)throw new Error('Esta planilha foi compactada de um jeito que o portal não lê. Salve de novo pelo Excel e tente outra vez.');
+    return await new Response(new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+  };
+  const xml=s=>new DOMParser().parseFromString(s,'application/xml');
+  const wb=await abre('xl/workbook.xml'),rels=await abre('xl/_rels/workbook.xml.rels');
+  if(!wb||!rels)throw naoE();
+  const folha=[...xml(wb).getElementsByTagName('sheet')].find(s=>(s.getAttribute('name')||'').trim().toLowerCase()===nomeAba.toLowerCase());
+  if(!folha)throw new Error('A planilha não tem a aba "'+nomeAba+'".');
+  const rid=folha.getAttribute('r:id'),rel=[...xml(rels).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
+  if(!rel)throw new Error('Não consegui abrir a aba "'+nomeAba+'".');
+  let cam=rel.getAttribute('Target')||'';cam=cam.charAt(0)==='/'?cam.slice(1):'xl/'+cam;
+  const conteudo=await abre(cam);if(!conteudo)throw new Error('Não consegui abrir a aba "'+nomeAba+'".');
+  const col=ref=>{let c=0;for(let i=0;i<ref.length;i++){const k=ref.charCodeAt(i);if(k<65||k>90)break;c=c*26+k-64}return c-1};
+  const linhas=[],pede=new Set();
+  [...xml(conteudo).getElementsByTagName('row')].forEach(row=>{
+    const l=[];
+    [...row.getElementsByTagName('c')].forEach(c=>{
+      const tp=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],i=col(c.getAttribute('r')||'');let val='';
+      if(tp==='s'&&v){val={s:+v.textContent};pede.add(val.s)}
+      else if(tp==='inlineStr')val=[...c.getElementsByTagName('t')].map(x=>x.textContent).join('');
+      else if(v)val=v.textContent;
+      l[i<0?l.length:i]=val;
+    });
+    linhas.push(l);
+  });
+  /* os textos ficam numa lista à parte (sharedStrings): pega só os que esta aba usa */
+  if(pede.size){
+    const ss=await abre('xl/sharedStrings.xml')||'',tx={};let max=0;pede.forEach(x=>{if(x>max)max=x});
+    const des=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+      .replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,'&');
+    const re=/<si>([\s\S]*?)<\/si>|<si\/>/g;let m,i=0;
+    while(i<=max&&(m=re.exec(ss))){
+      if(pede.has(i)){let s='';(m[1]||'').replace(/<rPh[\s\S]*?<\/rPh>/g,'').replace(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g,(a,b)=>{s+=b;return ''});tx[i]=des(s)}
+      i++;
+    }
+    linhas.forEach(l=>l.forEach((v,k)=>{if(v&&typeof v==='object')l[k]=tx[v.s]==null?'':tx[v.s]}));
+  }
+  return linhas.map(l=>Array.from(l,v=>v==null?'':String(v)));
+}
+/* os contatos da aba "Estrutura Comercial": a mesma conta do programa ferramentas/base/contatos.py.
+   Consultor pela rota, supervisor e gerente pelo código sem espaços. Ficam de fora "ROTA SEM VENDEDOR"
+   e telefone de enfeite (0000000000, 9999999999); quem tem nome e não tem telefone entra só com o nome. */
+function ctDaPlanilha(linhas){
+  const tx=v=>String(v==null?'':v).replace(/\s+/g,' ').trim();
+  const COL=['Rota','Nome Consultor','Tel. Consultor','Supervisor','Nome Supervisor','Telefone Sup.','Gerencia Comercial','Nome G.C','Telefone G.C'];
+  const ci=linhas.slice(0,10).findIndex(l=>l.map(tx).includes('Rota'));
+  if(ci<0)throw new Error('Não achei o cabeçalho (coluna "Rota") na aba Estrutura Comercial.');
+  const cab=linhas[ci].map(tx),falta=COL.filter(c=>!cab.includes(c));
+  if(falta.length)throw new Error('Faltam colunas na aba Estrutura Comercial: '+falta.join(', ')+'.');
+  const ix={};COL.forEach(c=>ix[c]=cab.indexOf(c));
+  const SEM=['ROTA SEM VENDEDOR','SEM VENDEDOR','VAGO','VAGA','-',''];
+  const tel=v=>{let d=String(v==null?'':v).replace(/\D/g,'');if(d.slice(0,2)==='55'&&(d.length===12||d.length===13))d=d.slice(2);
+    if(d.length!==10&&d.length!==11)return '';
+    return new Set(d).size<=2||d.slice(0,2)==='00'||d.slice(0,2)==='99'?'':d};
+  const m=new Map();
+  const poe=(papel,chave,nome,t)=>{
+    nome=tx(nome);if(SEM.includes(nome.toUpperCase()))nome='';const f=tel(t);if(!chave)return;
+    const k=papel+'|'+chave;
+    if(!nome&&!f){if(!m.has(k))m.set(k,null);return}
+    if(m.get(k))return;                                   /* a rota repetida na planilha: fica a primeira linha */
+    m.set(k,Object.assign({papel,chave,nome:nome.slice(0,80)},f?{telefone:f}:{}));
+  };
+  linhas.slice(ci+1).forEach(r=>{
+    const rota=tx(r[ix['Rota']]);if(!rota)return;
+    poe('consultor',rota.toUpperCase(),r[ix['Nome Consultor']],r[ix['Tel. Consultor']]);
+    poe('supervisor',acSemEsp(tx(r[ix['Supervisor']])),r[ix['Nome Supervisor']],r[ix['Telefone Sup.']]);
+    poe('gerente',acSemEsp(tx(r[ix['Gerencia Comercial']])),r[ix['Nome G.C']],r[ix['Telefone G.C']]);
+  });
+  return [...m.values()].filter(Boolean);
+}
 /* ---------- módulo: Contatos do comercial ---------- */
 const FCT={todos:false};
 function ctLinhas(){
@@ -3018,10 +3197,10 @@ function mContatos(){
       '<td class="num">'+(x.abertas?'<b>'+fmt(x.abertas)+'</b>':'—')+'</td><td style="text-align:right"><button class="bt peq" data-ctsalva>Salvar</button></td></tr>'}).join('');
   }).join('');
   return cab('Contatos do comercial',sub)+'<div class="corpo">'+
-    '<div class="info"><b>Consultores, supervisores e gerentes vêm da planilha de clientes</b> (aba Estrutura Comercial): o programa <b>ferramentas/base/contatos.py</b> gera o arquivo e você importa aqui, a cada planilha nova. '+
+    '<div class="info"><b>Consultores, supervisores e gerentes vêm da planilha de clientes</b>: clique em <b>Importar da planilha</b> e escolha o arquivo do Excel (.xlsx), a cada planilha nova. O portal lê a aba Estrutura Comercial aqui mesmo, no seu computador. '+
       'O consultor é achado pela <b>rota</b> do cliente. As <b>áreas de apoio</b> (Logística, Cadastro, Suporte) você preenche à mão e salva na linha. '+
       'Cada pessoa tem um <b>link pessoal</b>: por ele ela vê as tratativas dela e responde com foto, sem usuário e senha. Quem troca de nome ou de telefone na planilha ganha link novo.</div>'+
-    '<div class="acdono"><button class="bt escuro peq" id="ctimp">Importar da planilha</button><input type="file" id="ctarq" accept=".json,application/json" hidden>'+
+    '<div class="acdono"><button class="bt escuro peq" id="ctimp">Importar da planilha</button><input type="file" id="ctarq" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>'+
       '<span style="font-size:13px;color:var(--ink2)">'+(agenda.length?fmt(agenda.length)+' na agenda ('+fmt(daPlan)+' da planilha)':'agenda vazia')+'</span>'+
       '<button class="bt peq" id="cttodos" aria-pressed="'+FCT.todos+'" style="margin-left:auto">'+(FCT.todos?'Só os desta pesquisa':'Mostrar todos ('+fmt(tudo.length)+')')+'</button></div>'+
     '<div class="cartao"><div class="rolagem" style="max-height:none"><table class="tab cttab"><thead><tr><th>De quem é</th><th>Nome da pessoa</th><th>WhatsApp</th><th>E-mail</th><th>Link de resposta</th><th class="num">Tratativas abertas</th><th></th></tr></thead><tbody>'+
@@ -3032,12 +3211,21 @@ liga.contatos=()=>{
   if($('cttodos'))$('cttodos').onclick=()=>{FCT.todos=!FCT.todos;pintaMain()};
   if($('ctimp'))$('ctimp').onclick=()=>$('ctarq').click();
   if($('ctarq'))$('ctarq').onchange=async ev=>{
-    const f=ev.target.files[0];if(!f)return;
+    const f=ev.target.files[0];if(!f)return;ev.target.value='';
     try{
-      const j=JSON.parse(await f.text()),ls=j&&j.linhas;
-      if(!j||j.tipo!=='contatos-rtm'||!Array.isArray(ls)||!ls.length)throw new Error('Este não é o arquivo de contatos gerado pelo programa ferramentas/base/contatos.py.');
-      const n=p=>ls.filter(x=>x.papel===p).length;
-      if(!confirm('Importar os contatos da planilha'+(j.versao?' ('+j.versao+')':'')+'?\n\nRotas com consultor: '+n('consultor')+'\nSupervisões: '+n('supervisor')+'\nGerências: '+n('gerente')+'\n\n'+
+      /* a planilha de clientes do Excel (o portal lê a aba Estrutura Comercial) ou o arquivo já pronto do programa */
+      let ls,de='';
+      if(/\.xlsx$/i.test(f.name)){
+        toast('Lendo a planilha…');
+        ls=ctDaPlanilha(await xlsxAba(f,'Estrutura Comercial'));de=f.name;
+      }else{
+        let j=null;try{j=JSON.parse(await f.text())}catch(e){}
+        ls=j&&j.linhas;de=(j&&j.versao)||'';
+        if(!j||j.tipo!=='contatos-rtm'||!Array.isArray(ls))throw new Error('Escolha a planilha de clientes do Excel (.xlsx) ou o arquivo de contatos gerado pelo programa.');
+      }
+      if(!ls.length)throw new Error('Não achei nenhum contato na aba Estrutura Comercial.');
+      const n=p=>ls.filter(x=>x.papel===p).length,comTel=ls.filter(x=>x.telefone).length;
+      if(!confirm('Importar os contatos da planilha'+(de?' ('+de+')':'')+'?\n\nRotas com consultor: '+n('consultor')+'\nSupervisões: '+n('supervisor')+'\nGerências: '+n('gerente')+'\nCom telefone: '+comTel+' de '+ls.length+'\n\n'+
         'Quem mudou de nome ou de telefone ganha link novo (o antigo para de abrir). Quem saiu da planilha sai da agenda. As áreas de apoio não mudam.'))return;
       const r=await rpc('contatos_importar',{p:{linhas:ls}});
       await carregaContatos();toast('Importado: '+r.novos+' novos, '+r.mudaram+' mudaram, '+r.sairam+' saíram');pintaMain();
@@ -3096,7 +3284,7 @@ function pqCartaoAc(a){
     (a.nota?'<span>'+esc(a.nota.length>90?a.nota.slice(0,90)+'…':a.nota)+'</span>':'')+'</button>';
 }
 function pqAcTab(){
-  const l=pqAcF(),ab=l.filter(pqAberto),venc=ab.filter(pqVencido);
+  const l0=pqAcF(),l=FPQ.etapa?l0.filter(a=>acEtapa(a)===FPQ.etapa):l0,ab=l.filter(pqAberto),venc=ab.filter(pqVencido);
   if(!pqAcs().length)return '<div class="info">Nenhum acompanhamento ainda. Eles nascem sozinhos quando uma resposta pede ação: cliente que quer cancelar, consultor que não aparece, entrega atrasada, pedido para conferir.</div>';
   const peso=a=>AC_GRAV[acGrav(a)][2]*10+(pqVencido(a)?0:1);
   /* cinco colunas: Nova (ninguém recebeu ainda), Enviada, Em tratativa, Respondida (falta conferir a prova) e Resolvida */
@@ -3115,17 +3303,22 @@ function pqAcTab(){
     '<button class="bt peq" id="pqcsvac" style="margin-left:auto">Baixar planilha</button></div>';
   /* para quem enviar: as abertas, juntas por pessoa, com os botões de envio */
   const pode=CTD.estado==='ok',grupos=acPorPessoa(l);
+  /* de tudo o que já foi de cada pessoa (abertas e resolvidas), quanto ela respondeu */
+  const feitoDe={};l0.forEach(a=>{if(a.status==='cancelado'||acGrupo(a)==='dev')return;
+    acDest(a).forEach(d=>{const k=d.papel+'|'+d.chave,x=feitoDe[k]=feitoDe[k]||{n:0,ok:0};x.n++;if(a.status==='resolvido'||acPend(a))x.ok++})});
   const gravesSem=ab.filter(a=>acGrav(a)==='grave'&&acGrupo(a)!=='dev'&&acDest(a).some(d=>!acPes(a,d).enviadoEm)).length;
   const enviar=grupos.length?'<div class="cartao"><div class="tt"><h2>Para quem enviar</h2><span>uma mensagem por pessoa, com o resumo e o link de resposta dela</span>'+
       '<div class="acoes"><button class="bt peq" data-acabre="contatos">Contatos do comercial</button></div></div>'+
       (CTD.estado==='sembanco'?'<div class="cc"><div class="aviso"><b>Falta um passo no banco para enviar.</b> Rode o arquivo <b>sql/r08-contatos-e-envio.sql</b> no SQL Editor do Supabase. Enquanto isso, as tratativas seguem funcionando como antes.</div></div>':'')+
       (pode&&gravesSem?'<div class="cc"><div class="aviso"><b>'+fmt(gravesSem)+(gravesSem===1?' tratativa grave ainda não foi enviada':' tratativas graves ainda não foram enviadas')+'</b> para todos que recebem. Comece pelas linhas com graves.</div></div>':'')+
-      '<div class="rolagem" style="max-height:none"><table class="tab acenv"><thead><tr><th>Quem recebe</th><th class="num">Abertas</th><th class="num">Graves</th><th class="num">Não enviadas</th><th>Abriu o link</th><th class="num">Para conferir</th><th class="num">Vencidas</th><th></th></tr></thead><tbody>'+
+      '<div class="rolagem" style="max-height:none"><table class="tab acenv"><thead><tr><th>Quem recebe</th><th class="num">Abertas</th><th class="num">Não enviadas</th><th>Abriu o link</th><th title="Do que já foi desta pessoa, quanto está resolvido ou respondido">Já tratou</th><th class="num">Para conferir</th><th class="num">Vencidas</th><th></th></tr></thead><tbody>'+
       grupos.map(g=>{const c=acContato(g.d),novas=g.acs.filter(a=>!acPes(a,g.d).enviadoEm).length,gr=g.acs.filter(a=>acGrav(a)==='grave').length,conf=g.acs.filter(acPend).length;
         return '<tr data-ack="'+esc(g.k)+'"><td><b>'+esc(acNomePessoa(g.d))+'</b><small>'+(g.dev?'vê no app, na tela do cliente':esc(acRotulo(g.d))+' · '+(c&&c.telefone?esc(acFoneTxt(c.telefone)):c?'sem WhatsApp':'sem contato na agenda'))+'</small></td>'+
-          '<td class="num">'+fmt(g.acs.length)+'</td><td class="num"'+(gr?' style="color:var(--verm-esc);font-weight:800"':'')+'>'+fmt(gr)+'</td>'+
+          '<td class="num">'+fmt(g.acs.length)+(gr?'<small style="color:var(--verm-esc);font-weight:700">'+fmt(gr)+(gr===1?' grave':' graves')+'</small>':'')+'</td>'+
           '<td class="num"'+(novas&&!g.dev?' style="font-weight:800"':'')+'>'+(g.dev?'—':fmt(novas))+'</td>'+
           '<td><small>'+(g.dev?'—':c&&c.vistoEm?'<b>'+acQd(c.vistoEm)+'</b> · '+fmt(c.aberturas)+'×':novas<g.acs.length?'ainda não abriu':'—')+'</small></td>'+
+          '<td>'+(()=>{const x=feitoDe[g.k];if(g.dev||!x||!x.n)return '<small>—</small>';const p=Math.round(x.ok/x.n*100);
+            return '<span class="acprog"><span class="dztr"><i style="width:'+p+'%"></i></span><small>'+p+'% · '+fmt(x.ok)+' de '+fmt(x.n)+'</small></span>'})()+'</td>'+
           '<td class="num"'+(conf?' style="font-weight:800"':'')+'>'+fmt(conf)+'</td>'+
           '<td class="num"'+(g.acs.some(pqVencido)?' style="color:var(--verm-esc);font-weight:700"':'')+'>'+fmt(g.acs.filter(pqVencido).length)+'</td>'+
           '<td><div class="bts">'+(g.dev?'':
@@ -3133,13 +3326,20 @@ function pqAcTab(){
               (c&&c.email?'<button class="bt peq" data-acenv="email">E-mail</button>':'')+
               '<button class="bt peq" data-acenv="outro" title="Copiar a mensagem e mandar por onde preferir">Outro meio</button>':'<button class="bt peq" data-acenv="planilha">Planilha</button>'))+'</div></td></tr>'}).join('')+
       '</tbody></table></div></div>':'';
-  const conferir=ab.filter(acPend).length,naoEnv=ab.filter(a=>acGrupo(a)!=='dev'&&!a.enviadoEm).length,graves=ab.filter(a=>acGrav(a)==='grave').length;
-  return '<div class="kpis">'+pqKpi(fmt(ab.length),'abertos ou em tratativa')+
-      pqKpi(fmt(graves),'graves',graves?'v':'')+
-      pqKpi(fmt(naoEnv),'do comercial e das áreas, ainda não enviados','a')+
-      pqKpi(fmt(conferir),'respondidos, para você conferir a prova',conferir?'a':'')+
-      pqKpi(fmt(venc.length),'vencidos',venc.length?'v':'g')+
-      pqKpi(fmt(l.filter(a=>a.status==='resolvido').length),'resolvidos','g')+'</div>'+
+  /* o caminho das tratativas: as cinco etapas, do nascimento até a prova conferida; clicar filtra */
+  const nEt=e=>l0.filter(a=>acEtapa(a)===e).length,abriu=l0.filter(a=>acEtapa(a)==='enviada'&&acVista(a)).length;
+  const velhas=l0.filter(a=>acEtapa(a)==='enviada'&&!acVista(a)&&a.enviadoEm&&Date.now()-new Date(a.enviadoEm)>3*86400000).length;
+  const et=(e,t,sub,cls)=>'<button data-acetapa="'+e+'" aria-pressed="'+(FPQ.etapa===e)+'" class="'+(cls&&nEt(e)?cls:'')+'" title="Mostrar só esta etapa"><b>'+fmt(nEt(e))+'</b><span>'+t+'</span><small>'+sub+'</small></button>';
+  const ab0=l0.filter(pqAberto),graves=ab0.filter(a=>acGrav(a)==='grave').length,venc0=ab0.filter(pqVencido).length;
+  const caminho='<div class="accam" role="group" aria-label="Etapa da tratativa">'+
+      et('nova','Novas','ninguém recebeu ainda')+et('enviada','Enviadas',nEt('enviada')?fmt(abriu)+(abriu===1?' já abriu o link':' já abriram o link'):'')+
+      et('tratando','Em tratativa','alguém está tratando')+et('respondida','Para conferir','responderam: falta a sua conferência','a')+et('resolvido','Resolvidas','prova conferida','v')+'</div>'+
+    '<div class="acdono" style="margin-top:-4px">'+
+      (graves?'<span class="selo r">'+fmt(graves)+(graves===1?' grave aberta':' graves abertas')+'</span>':'')+
+      (venc0?'<span class="selo a">'+fmt(venc0)+(venc0===1?' vencida':' vencidas')+'</span>':'')+
+      (velhas?'<span class="selo a">'+fmt(velhas)+(velhas===1?' enviada há 3 dias ou mais, sem abrir o link':' enviadas há 3 dias ou mais, sem abrir o link')+'</span>':'')+
+      (FPQ.etapa?'<button class="bt peq" data-acetapa="" style="margin-left:auto">Mostrar todas as etapas</button>':'')+'</div>';
+  return caminho+
     donos+enviar+
     '<div class="kan k5">'+col('nova','Nova','Ninguém recebeu ainda')+col('enviada','Enviada','Enviada e sem resposta')+
       col('tratando','Em tratativa','Alguém está tratando')+col('respondida','Respondida','A pessoa respondeu: falta você conferir a prova')+col('resolvido','Resolvida','Resolvida')+'</div>'+
@@ -3440,6 +3640,7 @@ liga.pesquisa=()=>{
   m.querySelectorAll('tr[data-cons]').forEach(tr=>tr.onclick=()=>{FPQ.cons=FPQ.cons===tr.dataset.cons?'':tr.dataset.cons;pintaMain();m.scrollTop=0});
   m.querySelectorAll('[data-acdono]').forEach(b=>b.onclick=()=>{FPQ.dono=b.dataset.acdono;pintaMain()});
   m.querySelectorAll('[data-acgrav]').forEach(b=>b.onclick=()=>{FPQ.grav=b.dataset.acgrav;pintaMain()});
+  m.querySelectorAll('[data-acetapa]').forEach(b=>b.onclick=()=>{FPQ.etapa=FPQ.etapa===b.dataset.acetapa?'':b.dataset.acetapa;pintaMain()});
   m.querySelectorAll('[data-acabre]').forEach(b=>b.onclick=()=>ir(b.dataset.acabre));
   m.querySelectorAll('tr[data-ack] [data-acenv]').forEach(b=>b.onclick=()=>acEnvia(b.closest('tr').dataset.ack,b.dataset.acenv));
   if($('pqcsvresp'))$('pqcsvresp').onclick=pqBaixaRespostas;
