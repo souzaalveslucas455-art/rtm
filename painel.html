@@ -249,6 +249,65 @@ main{overflow-y:auto;min-width:0}
 .fn .pc{font-size:13px;color:var(--ink2)} .fn .pc b{color:var(--ink);font-size:15px;display:block}
 .grade2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 @media(max-width:1100px){.grade2c{grid-template-columns:1fr}}
+/* ---------- a sala de cada frente ---------- */
+.cab.subcab{position:static;border-bottom:none;background:transparent;padding:16px 26px 0}
+.cab.subcab p{margin:0}
+.cab.salacab{display:block;padding:14px 26px 0}
+.salacab .sl1{display:flex;gap:14px;align-items:center}
+.salacab .sl1 p{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.salacab .sl1 .acoes{margin-left:auto}
+.salacab .abas{margin-top:12px;gap:2px}
+.salacab .abas button{border:none;background:none;padding:9px 14px;font-weight:600;color:var(--ink2);cursor:pointer;border-bottom:3px solid transparent;border-radius:6px 6px 0 0}
+.salacab .abas button:hover{color:var(--ink);background:#F4F5F7}
+.salacab .abas button[aria-selected="true"]{background:transparent;color:var(--ink);border-bottom-color:var(--verm)}
+svg.chegada{width:100%;height:auto;display:block}
+svg.chegada text{font:600 11px system-ui,sans-serif;fill:#6B7280}
+svg.chegada .gr{stroke:#EEF0F3;stroke-width:1}
+svg.chegada .fei{fill:none;stroke:#1E6FD9;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+svg.chegada .prj{stroke:#1E6FD9;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round}
+svg.chegada .nec{stroke:#9CA3AF;stroke-width:2;stroke-dasharray:7 6}
+svg.chegada .pz{stroke:#E4002B;stroke-width:1.5}
+svg.chegada .pzt{fill:#B80022}
+svg.chegada .pt{fill:#1E6FD9;stroke:#fff;stroke-width:2}
+svg.chegada .hj{fill:#1A1D21;font-weight:800}
+.legch{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.legch i{display:inline-block;width:22px;height:0;vertical-align:middle;margin-right:6px;border-top:3px solid #1E6FD9}
+.legch i.prj{border-top-style:dotted} .legch i.nec{border-top:2px dashed #9CA3AF}
+.hora{display:grid;gap:4px;align-items:center;font-size:12.5px}
+.hora .hd{text-align:center;color:var(--ink2);font-weight:700}
+.hora .hl{color:var(--ink2)}
+.hora i{font-style:normal;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;background:#F7F7F9;font-variant-numeric:tabular-nums}
+.hora i.pouco{color:var(--ink3);font-weight:500}
+.horafr{margin:12px 0 0;font-size:13.5px;font-weight:600}
+/* ---------- Desempenho do time ---------- */
+.dzplacar{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.dzc{text-align:left;background:var(--papel);border:1px solid var(--linha);border-top:5px solid var(--cd,var(--ink3));border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:9px;min-width:0}
+.dzc:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.dzc[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:-1px}
+.dzc .tp{display:flex;align-items:flex-start;gap:10px;margin-bottom:4px}
+.dzc .tp b{font-size:15.5px;display:block} .dzc .tp small{color:var(--ink2);font-size:12px}
+.dzc .ix{margin-left:auto;text-align:right;line-height:1;flex:none}
+.dzc .ix b{font-size:38px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dzc .ix small{display:block;font-size:11px;color:var(--ink2);margin-top:3px}
+.dzp{display:grid;grid-template-columns:108px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2)}
+.dzp .tr{display:block;height:8px;border-radius:5px;background:#EEF0F3;overflow:hidden}
+.dzp .tr i{display:block;height:100%;border-radius:5px;background:var(--cd,var(--ink))}
+.dzp b{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.dzf{font-size:12.5px;line-height:1.5;border-top:1px dashed var(--linha);padding-top:9px;margin-top:3px}
+.dzf .bom{color:var(--verde)} .dzf .at{color:var(--amb)}
+.dzcal{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 62px;gap:10px;align-items:center;padding:7px 0;font-size:13px}
+.dzcal .dias{display:flex;gap:3px}
+.dzcal .dias i{flex:1 1 0;min-width:5px;max-width:26px;height:22px;border-radius:4px;background:#EEF0F3}
+.dzcal .dias i.fds{background:#F7F7F9}
+.dzcal .vl,.dzdia .vl{text-align:right;color:var(--ink2);font-size:12.5px}
+.dzdia{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(120px,190px);gap:10px;align-items:center;padding:8px 0;font-size:13px}
+.dzdia .pista2{position:relative;height:18px;border-radius:9px;background:#EEF0F3}
+.dzdia .pista2 i{position:absolute;top:0;bottom:0;border-radius:9px}
+.dzeixo{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(120px,190px);gap:10px;font-size:11px;color:var(--ink3);height:18px}
+.dzeixo .ex{position:relative;grid-column:2}
+.dzeixo span{position:absolute;transform:translateX(-50%)}
+.dzmeta{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.dzmeta input{width:64px;border:1px solid var(--linha);border-radius:9px;padding:7px 8px;background:#fff;font-weight:700;color:var(--ink);text-align:center}
 .hist{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;align-items:end;height:150px;padding-top:6px}
 .hist div{background:var(--azul);border-radius:4px 4px 0 0;position:relative;min-height:2px}
 .hist div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--ink2)}
@@ -450,7 +509,32 @@ body.teste .cab{top:0}
 #pqmapa{height:480px;border-radius:0 0 14px 14px;overflow:hidden;background:#E9EAEC}
 .pqleg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
 .pqleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:1250px){.kan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* tratativas: de quem é, para quem enviar e a agenda de contatos */
+.acdono{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.kan.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1500px){.kan.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.kan.k5{grid-template-columns:1fr}}
+.acrec{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:4px;font-size:12.5px}
+.acrec li{display:flex;gap:6px;flex-wrap:wrap;align-items:baseline;padding:6px 9px;border:1px solid var(--linha);border-radius:8px}
+.acrec li small{color:var(--ink2)}.acrec li span{margin-left:auto;color:var(--ink2)}
+.acresp{display:grid;gap:8px;margin:0 0 12px}
+.acr{border:1px solid var(--linha);border-left:4px solid var(--amar,#E0A100);border-radius:8px;padding:9px 11px;font-size:13px;display:grid;gap:6px}
+.acr .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.acr p{margin:0;white-space:pre-wrap}.acr small{color:var(--ink2)}
+.acfoto img{max-width:100%;max-height:420px;border-radius:8px;border:1px solid var(--linha);display:block}
+.acconf{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.acconf input{flex:1;min-width:160px;border:1px solid var(--linha);border-radius:8px;padding:7px 9px;background:#fff}
+.cttab .bts,.acenv .bts{display:flex;gap:5px;flex-wrap:wrap}
+.acdono .bt[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acenv td{vertical-align:middle}
+.acenv .bts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acenv .bt.zap{background:#128C4B;border-color:#128C4B;color:#fff}
+.pqk .env{align-self:flex-start}
+.cttab input{width:100%;border:1px solid var(--linha);border-radius:8px;padding:7px 9px;background:#fff}
+.cttab td{vertical-align:middle}
+.cttab tr.grp td{background:#FAFAFB;font-weight:700;font-size:12px;color:var(--ink2)}
 .kan .col{background:#E7E8EB;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:140px}
 .kan .col>h3{margin:2px 6px 2px;font-size:13px;display:flex;justify-content:space-between;color:var(--ink2)}
 .pqk{text-align:left;border:1px solid var(--linha);border-left:4px solid #9CA3AF;background:var(--papel);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;width:100%}
@@ -502,7 +586,7 @@ body.teste .cab{top:0}
    o que protege os dados é o login do coordenador e as regras do banco.
    Tudo o que este painel guarda no navegador usa chaves com o prefixo rtm_painel_.
    ============================================================================ */
-const VERSAO='1.6.1';
+const VERSAO='1.7.0';
 const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
 const K_SESSAO='rtm_painel_sessao',K_EMAIL='rtm_painel_email';
 /* Portal de teste: o mesmo painel aberto com "?teste" no endereço. Lê e grava na pasta "rtm_teste"
@@ -666,7 +750,7 @@ async function atualizaTudo(silencioso){
   try{
     /* a pesquisa trata os próprios erros: sem o r05 no banco, o resto do painel segue normal */
     /* as frentes também: sem o r07 no banco, a tela delas avisa e o resto segue normal */
-    await Promise.all([carregaDevs(),carregaRoteiros(),carregaVisitas(),carregaMsgs(),carregaPesquisa(),carregaFrentes(),carregaFormularios()]);
+    await Promise.all([carregaDevs(),carregaRoteiros(),carregaVisitas(),carregaMsgs(),carregaPesquisa(),carregaFrentes(),carregaFormularios(),carregaContatos()]);
     pintaLado();pintaMain();if(!silencioso)toast('Atualizado');
   }catch(e){if(e.semSessao)return sessaoCaiu();toast('Não consegui atualizar: '+e.message)}
 }
@@ -777,11 +861,17 @@ const IC={
  sair:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>'
 };
 const svg=(k,w=18)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||'')+'</svg>';
+/* O menu é organizado por frente. Visitas, Funil, Concorrência e Pesquisa saíram daqui: viraram abas
+   dentro da sala de cada frente (os endereços #visitas, #funil, #conc e #pesquisa continuam valendo).
+   No grupo Frentes, depois da Central, entra um item por frente ativa (ver pintaLado). */
 const MODULOS=[
-  ['Operação',[['aovivo','Ao vivo',0],['frentes','Frentes de trabalho',0],['formularios','Formulários',0],['mapa','Mapa de oportunidade',0],['planejar','Planejar campo',0],['visitas','Visitas',0],['pesquisa','Pesquisa',0],['msgs','Mensagens',0]]],
-  ['Análise',[['dash','Dashboards',0],['desemp','Desempenho',0],['funil','Funil de conversão',0],['conc','Concorrência e horários',0],['simul','Simulador',0]]],
-  ['Estrutura',[['devs','Desenvolvedores',0],['base','Base de dados',0]]]
+  ['Hoje',[['aovivo','Ao vivo',0]]],
+  ['Frentes',[['frentes','Central de frentes',0]]],
+  ['Time',[['desemp','Desempenho',0],['devs','Desenvolvedores',0]]],
+  ['Planejamento',[['dash','Mercado',0],['mapa','Mapa de oportunidade',0],['planejar','Planejar campo',0],['simul','Simulador',0]]],
+  ['Estrutura',[['msgs','Mensagens',0],['formularios','Formulários',0],['contatos','Contatos do comercial',0],['base','Base de dados',0]]]
 ];
+IC.contatos='<path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="10" r="3"/><path d="M7 18c.8-2.3 2.7-3.5 5-3.5s4.2 1.2 5 3.5"/>';
 const BREVE={
   aovivo:['Ao vivo','A trilha do dia: uma faixa por desenvolvedor, das 8h às 18h, com cada visita no horário em que aconteceu e os intervalos parados à vista. Ao lado, o mapa dos check-ins pulsando.'],
   mapa:['Mapa de oportunidade','O mapa de hoje, Receita × base BAND, com camadas, cobertura e territórios das rotas, agora lendo a base da pasta privada.'],
@@ -795,10 +885,15 @@ const BREVE={
 function pintaLado(){
   /* na Pesquisa, o número é o de acompanhamentos que ninguém começou a tratar */
   const n={msgs:D.msgs.length,visitas:hojeVis().length,pesquisa:Object.values(PQD.ac).filter(a=>a.status==='aberto').length};
+  /* as salas das frentes ativas entram no grupo Frentes; o número é o de hoje (prospecção) ou o de acompanhamentos abertos (pesquisa na tela) */
+  const naSala=salaDoMod();
+  const salas=salaLista().filter(f=>!f.encerrada).map(f=>{const q=f.tipo==='pros'?n.visitas:(PQD.p&&PQD.p.id===f.id?n.pesquisa:0);
+    return '<button data-sala="'+esc(f.id)+'"'+(naSala===f.id?' aria-current="page"':'')+'>'+svg(f.tipo==='pros'?'visitas':'pesquisa')+'<span>'+esc(f.nome)+'</span>'+(q?'<span class="n">'+q+'</span>':'')+'</button>'}).join('');
   $('nav').innerHTML=MODULOS.map(([g,itens])=>'<div class="grupo">'+g+'</div>'+itens.map(([k,t,breve])=>
     '<button data-m="'+k+'" class="'+(breve?'breve':'')+'"'+(MOD===k?' aria-current="page"':'')+'>'+svg(k)+'<span>'+t+'</span>'+
-    (breve?'<span class="tag">em breve</span>':((k==='visitas'||k==='pesquisa')&&n[k]?'<span class="n">'+n[k]+'</span>':''))+'</button>').join('')).join('');
-  $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>ir(b.dataset.m));
+    (breve?'<span class="tag">em breve</span>':'')+'</button>').join('')+(g==='Frentes'?salas:'')).join('');
+  $('nav').querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>ir(b.dataset.m));
+  $('nav').querySelectorAll('button[data-sala]').forEach(b=>b.onclick=()=>irSala(b.dataset.sala));
   const hv=hojeVis(),ativos=D.devs.filter(d=>d.ativo).length,emUso=D.roteiros.find(r=>r.emUso);
   const comInt=hv.filter(v=>/agora/i.test(v.interesse||'')).length;
   $('hoje').innerHTML='<div class="top"><span>Hoje</span><span class="pill">'+new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'})+'</span></div>'+
@@ -810,9 +905,14 @@ function pintaLado(){
   $('bsair').onclick=async()=>{await sai();telaEntrada()};
 }
 function ir(k){MOD=k;try{history.replaceState(null,'','#'+k)}catch(e){}pintaLado();pintaMain();$('main').scrollTop=0}
-function cab(t,sub,acoes){return '<div class="cab"><div><h1>'+t+'</h1><p>'+sub+'</p></div><div class="acoes">'+(acoes||'')+
+/* Dentro da sala de uma frente (NA_SALA), o título e o botão Atualizar são os da sala: o módulo de
+   dentro mostra só a frase e os seus filtros. */
+let NA_SALA=false;
+function cab(t,sub,acoes){
+  if(NA_SALA)return '<div class="cab subcab"><div><p>'+sub+'</p></div><div class="acoes">'+(acoes||'')+'</div></div>';
+  return '<div class="cab"><div><h1>'+t+'</h1><p>'+sub+'</p></div><div class="acoes">'+(acoes||'')+
   '<button class="bt" onclick="atualizaTudo()">Atualizar</button></div></div>'}
-function pintaMainSe(k){if(MOD===k)pintaMain()}
+function pintaMainSe(k){if(MOD===k||(k==='pesquisa'&&MOD==='sala'))pintaMain()}
 function mostraMapa(){
   const m=$('moldura'),usa=MOD==='mapa'||MOD==='planejar'||MOD==='simul';
   m.classList.toggle('esc',!usa);
@@ -828,14 +928,193 @@ function mostraMapa(){
 window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='roteiro-publicado'){D.rotCompleto=undefined;carregaRoteiros().then(pintaLado).catch(()=>{})}});
 function pintaMain(){
   if(mostraMapa()){$('main').innerHTML='';return}
-  const f={visitas:mVisitas,msgs:mMsgs,devs:mDevs,base:mBase,dash:mDash,aovivo:mAoVivo,desemp:mDesemp,funil:mFunil,conc:mConc,pesquisa:mPesquisa,frentes:mFrentes,formularios:mFormularios}[MOD];
-  if(f){$('main').innerHTML=f();try{liga[MOD]&&liga[MOD]()}catch(e){console.error(e)}return}
+  const f={visitas:mVisitas,msgs:mMsgs,devs:mDevs,base:mBase,dash:mDash,aovivo:mAoVivo,desemp:mDesemp,funil:mFunil,conc:mConc,pesquisa:mPesquisa,frentes:mFrentes,formularios:mFormularios,sala:mSala,contatos:mContatos}[MOD];
+  if(f){
+    /* os módulos que pertencem a uma frente são desenhados dentro da moldura da sala dela */
+    const sid=salaDoMod(),fr=sid?salaLista().find(x=>x.id===sid):null;
+    let h='';NA_SALA=!!fr;
+    try{h=f()}finally{NA_SALA=false}
+    $('main').innerHTML=(fr?salaCab(fr):'')+h;
+    try{liga[MOD]&&liga[MOD]();if(fr)salaLiga()}catch(e){console.error(e)}return}
   const b=BREVE[MOD]||BREVE.aovivo;
   $('main').innerHTML=cab(b[0],'Em construção')+'<div class="corpo"><div class="cartao"><div class="cc" style="padding:28px">'+
     '<p style="margin:0 0 8px;font-size:16px;font-weight:600">'+b[0]+' chega nas próximas entregas.</p>'+
     '<p style="margin:0;color:var(--ink2);line-height:1.6;max-width:70ch">'+esc(b[1])+'</p></div></div></div>';
 }
 const liga={};
+
+/* ---------------- a sala de cada frente ----------------
+   Cada frente (a prospecção e cada pesquisa) tem uma sala com a mesma estrutura: um cabeçalho com o
+   nome, o prazo e o avanço, e as abas. A aba Resumo é nova (este bloco). As outras abas são os módulos
+   que já existiam (Funil, Concorrência, Visitas; Resultados, Acompanhamentos, Respostas, Campanha),
+   desenhados dentro da moldura da sala. */
+const SALA={id:''};
+/* as frentes ativas (na ordem da Central) e, depois, as pesquisas encerradas */
+function salaLista(){
+  const l=frLista();
+  (PQD.lista||[]).filter(p=>p.status!=='ativa').forEach(p=>l.push({id:p.id,tipo:'pesq',nome:p.nome,publico:'Cliente BAND',encerrada:true,
+    total:+p.clientes||0,feitos:+p.respostas||0,un:'clientes',unFeito:'visitados',quem:[],inicio:'',prazo:'',ordem:9999}));
+  return l;
+}
+/* de qual sala é a tela de agora ('' = nenhuma) */
+function salaDoMod(){
+  if(MOD==='sala'){const l=salaLista();return (l.find(f=>f.id===SALA.id)||l[0]||{}).id||''}
+  if(MOD==='visitas'||MOD==='funil'||MOD==='conc')return 'prospeccao';
+  if(MOD==='pesquisa')return PQD.p?PQD.p.id:'';
+  return '';
+}
+function salaAbas(f){
+  return f.tipo==='pros'?[['sala','Resumo'],['funil','Funil de conversão'],['conc','Concorrência e horários'],['visitas','Visitas']]
+    :[['sala','Resumo'],['pesquisa:res','Resultados'],['pesquisa:ac','Acompanhamentos'],['pesquisa:resp','Respostas'],['pesquisa:camp','Campanha']];
+}
+/* abre a sala de uma frente; se for uma pesquisa que não está carregada, carrega antes */
+async function irSala(id,aba){
+  SALA.id=id;
+  const f=salaLista().find(x=>x.id===id);
+  if(f&&f.tipo==='pesq'&&(!PQD.p||PQD.p.id!==id)){
+    if(PQD.lendo)await PQD.lendo.catch(()=>{});
+    const at=PQD.lista.find(x=>x.status==='ativa');
+    PQD.sel=at&&at.id===id?null:id;
+    FPQ.rota=FPQ.cons=FPQ.seg=FPQ.dev='';
+    try{await carregaPesquisa(true)}catch(e){if(e.semSessao)return sessaoCaiu()}
+  }
+  if(aba&&aba.indexOf('pesquisa:')===0){FPQ.aba=aba.slice(9);ir('pesquisa')}else ir(aba||'sala');
+}
+function salaCab(f){
+  const pz=f.encerrada?['encerrada','c']:frPrazo(f),pc=f.total?Math.min(100,Math.round(f.feitos/f.total*100)):0;
+  const atual=MOD==='pesquisa'?'pesquisa:'+FPQ.aba:MOD;
+  return '<div class="cab salacab"><div class="sl1"><button class="bt peq" data-salavolta title="Voltar para a Central de frentes">← Frentes</button>'+
+    '<div><h1>'+esc(f.nome)+'</h1><p><span class="selo '+(f.tipo==='pros'?'r':'b')+'">'+f.publico+'</span> <span class="selo '+pz[1]+'">'+pz[0]+'</span> '+
+      (f.total?'<b>'+fmt(f.feitos)+'</b> '+f.unFeito+' de '+fmt(f.total)+' '+f.un+' · '+pc+'%':esc(f.semTotal||''))+'</p></div>'+
+    '<div class="acoes"><button class="bt" onclick="atualizaTudo()">Atualizar</button></div></div>'+
+    '<div class="abas" role="tablist">'+salaAbas(f).map(a=>'<button role="tab" data-salaaba="'+a[0]+'" aria-selected="'+(atual===a[0])+'">'+a[1]+'</button>').join('')+'</div></div>';
+}
+function salaLiga(){
+  const m=$('main'),id=salaDoMod();
+  m.querySelectorAll('[data-salaaba]').forEach(b=>b.onclick=()=>irSala(id,b.dataset.salaaba));
+  m.querySelectorAll('[data-salavolta]').forEach(b=>b.onclick=()=>ir('frentes'));
+}
+const salaDmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+/* soma dias de trabalho (segunda a sexta) a uma data */
+function salaMaisUteis(d,n){const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);if(x.getDay()>0&&x.getDay()<6)n--}return x}
+function salaUteisAte(de,ate){let n=0;const x=new Date(de);while(x<ate){x.setDate(x.getDate()+1);if(x.getDay()>0&&x.getDay()<6)n++}return n}
+/* os números de avanço de uma frente: ritmo, quanto falta, quando termina e o que o prazo pede */
+function salaNumeros(f,rs){
+  const hoje=new Date();hoje.setHours(0,0,0,0);
+  const porDia={};rs.forEach(r=>{const k=+r.dt;porDia[k]=(porDia[k]||0)+1});
+  const dias=Object.keys(porDia).map(Number).sort((a,b)=>a-b),ult=dias.slice(-5);
+  const ritmo=ult.length?ult.reduce((s,k)=>s+porDia[k],0)/ult.length:0;
+  const feitos=f.tipo==='pesq'?Math.max(f.feitos||0,new Set(rs.map(r=>r.id)).size):rs.length;
+  const falta=Math.max(0,(f.total||0)-feitos);
+  const fim=falta&&ritmo>0?salaMaisUteis(hoje,Math.ceil(falta/ritmo)):null;
+  const prazo=f.prazo?new Date(f.prazo+'T00:00:00'):null;
+  const uteis=prazo&&prazo>hoje?salaUteisAte(hoje,prazo):0;
+  return {hoje,porDia,dias,ritmo,feitos,falta,fim,prazo,precisa:prazo&&falta?(uteis?falta/uteis:null):null,
+    atraso:fim&&prazo?Math.round((fim-prazo)/86400000):null};
+}
+/* a linha de chegada: o que já foi feito, a projeção no ritmo de agora e o ritmo que o prazo pede */
+function salaChegada(f,N){
+  if(!f.total||!N.dias.length)return '<div class="vazio">A linha de chegada aparece com os primeiros registros'+(f.total?'':' e com o total da frente')+'.</div>';
+  const ini=new Date(Math.min(N.dias[0],f.inicio?+new Date(f.inicio+'T00:00:00'):N.dias[0]));
+  const fimX=new Date(Math.max(+N.hoje,N.prazo?+N.prazo:0,N.fim?+N.fim:0)+86400000);
+  const W=640,H=230,ml=44,mr=14,mt=14,mb=26,x=t=>ml+(t-ini)/(fimX-ini)*(W-ml-mr),y=v=>H-mb-v/f.total*(H-mt-mb);
+  let ac=0;const pts=[[+ini,0]];N.dias.forEach(k=>{ac+=N.porDia[k];pts.push([k,Math.min(ac,f.total)])});
+  const feito=Math.min(N.feitos,f.total);if(pts[pts.length-1][0]<+N.hoje)pts.push([+N.hoje,pts[pts.length-1][1]]);
+  const ult=pts[pts.length-1],linha=p=>p.map(q=>x(q[0]).toFixed(1)+','+y(q[1]).toFixed(1)).join(' ');
+  return '<svg class="chegada" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Linha de chegada: feito, projeção e ritmo que o prazo pede">'+
+    [0,.5,1].map(q=>'<line x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y(f.total*q)+'" y2="'+y(f.total*q)+'" class="gr"/><text x="'+(ml-6)+'" y="'+(y(f.total*q)+4)+'" text-anchor="end">'+fmt(f.total*q)+'</text>').join('')+
+    (N.prazo?'<line x1="'+x(+N.prazo)+'" x2="'+x(+N.prazo)+'" y1="'+mt+'" y2="'+(H-mb)+'" class="pz"/><text x="'+x(+N.prazo)+'" y="'+(H-8)+'" text-anchor="middle" class="pzt">prazo '+salaDmy(N.prazo)+'</text>':'')+
+    (N.prazo&&N.prazo>N.hoje?'<line x1="'+x(ult[0])+'" y1="'+y(ult[1])+'" x2="'+x(+N.prazo)+'" y2="'+y(f.total)+'" class="nec"/>':'')+
+    (N.fim?'<line x1="'+x(ult[0])+'" y1="'+y(ult[1])+'" x2="'+x(+N.fim)+'" y2="'+y(f.total)+'" class="prj"/>':'')+
+    '<polyline points="'+linha(pts)+'" class="fei"/><circle cx="'+x(ult[0])+'" cy="'+y(ult[1])+'" r="5" class="pt"/>'+
+    '<text x="'+ml+'" y="'+(H-8)+'">'+salaDmy(ini)+'</text><text x="'+x(+N.hoje)+'" y="'+(y(feito)-10)+'" text-anchor="middle" class="hj">hoje · '+fmt(feito)+'</text></svg>'+
+    '<div class="legch"><span><i class="fei"></i>feito</span><span><i class="prj"></i>projeção no ritmo de agora</span>'+(N.prazo?'<span><i class="nec"></i>ritmo que o prazo pede</span>':'')+'</div>';
+}
+/* melhor hora para conseguir contato: dia da semana × horário */
+function salaHora(rs){
+  const DS=['seg','ter','qua','qui','sex','sáb'],FX=[[0,10,'até 10h'],[10,12,'10h–12h'],[12,14,'12h–14h'],[14,16,'14h–16h'],[16,24,'depois das 16h']];
+  const c={};let melhor=null;
+  rs.forEach(r=>{if(r.fim==null||r.semLugar)return;const d=r.dt.getDay();if(d<1)return;
+    const h=r.fim/60,fx=FX.findIndex(a=>h>=a[0]&&h<a[1]),k=(d-1)+'|'+fx;c[k]=c[k]||[0,0];c[k][0]++;if(r.ok)c[k][1]++});
+  const temSab=Object.keys(c).some(k=>k[0]==='5'),cols=temSab?6:5;
+  if(!Object.keys(c).length)return ['<div class="vazio">Aparece com os primeiros registros com horário.</div>',''];
+  const h='<div class="hora" style="grid-template-columns:96px repeat('+cols+',minmax(0,1fr))"><span></span>'+DS.slice(0,cols).map(d=>'<span class="hd">'+d+'</span>').join('')+
+    FX.map((a,fx)=>'<span class="hl">'+a[2]+'</span>'+DS.slice(0,cols).map((d,di)=>{const v=c[di+'|'+fx];
+      if(!v)return '<i></i>';
+      const p=v[1]/v[0];if(v[0]>=3&&(!melhor||p>melhor[0]||(p===melhor[0]&&v[0]>melhor[1])))melhor=[p,v[0],d,a[2]];
+      return v[0]<3?'<i class="pouco" title="'+v[0]+(v[0]===1?' registro':' registros')+': pouco para dizer">'+v[0]+'</i>'
+        :'<i title="'+v[1]+' contatos em '+v[0]+' registros" style="background:rgba(15,122,82,'+(0.12+0.78*p).toFixed(2)+');color:'+(p>0.55?'#fff':'#0B4D34')+'">'+Math.round(p*100)+'%</i>'}).join('')).join('')+'</div>';
+  return [h,melhor?'Melhor: '+melhor[2]+', '+melhor[3]+' ('+Math.round(melhor[0]*100)+'% de contato em '+melhor[1]+' registros).':'Ainda poucos registros por horário para apontar o melhor.'];
+}
+function mSala(){
+  const id=salaDoMod(),f=salaLista().find(x=>x.id===id);
+  if(!f)return cab('Frentes','Nenhuma frente encontrada')+'<div class="corpo"><div class="info">Abra a Central de frentes para criar a primeira.</div></div>';
+  SALA.id=id;
+  if(!D.carregou.visitas)return '<div class="corpo"><div class="carregando">Buscando os registros</div></div>';
+  const pesq=f.tipo==='pesq',aqui=!pesq||(PQD.p&&PQD.p.id===id);
+  /* a pesquisa desta sala não é a que está carregada: carrega uma vez; se não vier, avisa em vez de insistir */
+  if(pesq&&!aqui){
+    if(SALA.tentou===id)return '<div class="corpo"><div class="aviso">Não consegui abrir esta pesquisa. Clique em Atualizar.</div></div>';
+    SALA.tentou=id;irSala(id);return '<div class="corpo"><div class="carregando">Abrindo a pesquisa</div></div>'}
+  SALA.tentou='';
+  let rs=dzRegistros('tudo',pesq?id:'pros');
+  if(!pesq&&f.inicio){const i=new Date(f.inicio+'T00:00:00');rs=rs.filter(r=>r.dt>=i)}
+  const N=salaNumeros(f,rs),contatos=rs.filter(r=>r.ok).length,daria=rs.filter(r=>!r.fora).length;
+  const k=(v,t,c)=>'<div class="kpi '+(c||'')+'"><b>'+v+'</b><span>'+t+'</span></div>';
+  /* a frase da linha de chegada */
+  let frase='';
+  if(!f.total)frase='Sem total definido para esta frente.';
+  else if(!N.falta)frase='Frente concluída: todos os '+fmt(f.total)+' '+f.un+' foram feitos.';
+  else if(!N.ritmo)frase='Ainda sem registros: faltam '+fmt(N.falta)+' '+f.un+'.';
+  else frase='No ritmo dos últimos dias ('+fmt1(N.ritmo)+' por dia), termina em <b>'+salaDmy(N.fim)+'/'+N.fim.getFullYear()+'</b>'+
+    (N.atraso==null?'.':N.atraso>0?', <b style="color:var(--verm-esc)">'+N.atraso+(N.atraso===1?' dia':' dias')+' depois do prazo</b>.':N.atraso<0?', <b style="color:var(--verde)">'+(-N.atraso)+(N.atraso===-1?' dia':' dias')+' antes do prazo</b>.':', no dia do prazo.')+
+    (N.precisa!=null?' Para cumprir o prazo: <b>'+fmt1(N.precisa)+' por dia</b>.':N.prazo&&N.prazo<=N.hoje?' O prazo já passou.':'');
+  const hora=salaHora(rs);
+  /* o funil da frente */
+  const mx=Math.max(1,f.total||0,N.feitos),nps=rs.map(r=>r.nps).filter(v=>v!=null),prom=nps.filter(v=>v>=9).length;
+  const funil=(f.total?lbar('Na frente',f.total,mx,'#9CA3AF',fmt(f.total)):'')+lbar(pesq?'Visitados':'Visitas feitas',N.feitos,mx,'#60A5FA',fmt(N.feitos))+
+    lbar('Com contato',contatos,mx,'#14B8A6',fmt(contatos))+
+    (pesq?(nps.length?lbar('Promotores (nota 9 ou 10)',prom,mx,'#22C55E',fmt(prom)):''):lbar('Querem cadastro',rs.filter(r=>r.quer).length,mx,'#22C55E',fmt(rs.filter(r=>r.quer).length)));
+  /* as tratativas da pesquisa, pela idade */
+  let trat='';
+  if(pesq){
+    const ab=Object.values(PQD.ac||{}).filter(a=>a.status==='aberto'||a.status==='tratando'),res=Object.values(PQD.ac||{}).filter(a=>a.status==='resolvido').length;
+    const idade=a=>{const t=new Date(a.abertoEm||a.atualizadoEm||Date.now());return Math.floor((Date.now()-t)/86400000)};
+    const fx=[['até 2 dias',a=>idade(a)<=2,'#60A5FA'],['3 a 7 dias',a=>idade(a)>2&&idade(a)<=7,'#F5A524'],['mais de 7 dias',a=>idade(a)>7,'#E4002B']];
+    const mxa=Math.max(1,...fx.map(x=>ab.filter(x[1]).length)),por={};ab.forEach(a=>{const q=a.para||'Sem responsável';por[q]=(por[q]||0)+1});
+    const tops=Object.keys(por).sort((a,b)=>por[b]-por[a]).slice(0,5),mxp=Math.max(1,...tops.map(q=>por[q]));
+    trat='<div class="grade2c"><div class="cartao"><div class="tt"><h2>Idade das tratativas</h2><span>'+fmt(ab.length)+' abertas · '+fmt(res)+' resolvidas</span>'+
+        '<div class="acoes"><button class="bt peq" data-salaaba="pesquisa:ac">Abrir os acompanhamentos</button></div></div><div class="cc">'+
+        (ab.length?fx.map(x=>lbar(x[0],ab.filter(x[1]).length,mxa,x[2],fmt(ab.filter(x[1]).length))).join(''):'<div class="vazio">Nenhuma tratativa aberta.</div>')+'</div></div>'+
+      '<div class="cartao"><div class="tt"><h2>Com quem estão</h2><span>as abertas, por responsável</span></div><div class="cc">'+
+        (tops.length?tops.map(q=>lbar(esc(q),por[q],mxp,'#6D4BC4',fmt(por[q]))).join(''):'<div class="vazio">Nenhuma tratativa aberta.</div>')+'</div></div></div>';
+  }
+  /* quem faz a frente */
+  const emUso=D.roteiros.find(r=>r.emUso),meta=FDZ.meta||(emUso&&+emUso.porDia)||30;
+  const time=D.devs.map(d=>dzLinha(d,rs.filter(r=>r.dev===d.login),meta,1)).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+  return '<div class="corpo">'+
+    '<div class="kpis">'+k(f.total?Math.min(100,Math.round(N.feitos/f.total*100))+'%':'—',f.total?fmt(N.feitos)+' '+f.unFeito+' de '+fmt(f.total)+' '+f.un:'sem total definido')+
+      k(N.ritmo?fmt1(N.ritmo):'—',N.dias.length===1?'por dia, no único dia com registro':'por dia, nos últimos '+Math.min(5,N.dias.length||0)+' dias com registro','a')+
+      k(daria?fpct(Math.round(contatos/daria*100)):'—','de contato quando dava · '+fmt(contatos)+' contatos','g')+
+      (pesq?k(nps.length?((pqNps(nps)>0?'+':'')+pqNps(nps)):'—',nps.length?'NPS em '+fmt(nps.length)+' notas':'NPS: sem notas nesta pesquisa')
+           :k(fmt(rs.filter(r=>r.quer).length),'querem se cadastrar','v'))+
+      k(N.fim?salaDmy(N.fim):'—',N.falta?'previsão de término · faltam '+fmt(N.falta):'nada faltando',N.atraso>0?'v':'')+'</div>'+
+    '<div class="cartao"><div class="tt"><h2>Linha de chegada</h2><span>'+frase+'</span></div><div class="cc">'+salaChegada(f,N)+'</div></div>'+
+    '<div class="grade2c"><div class="cartao"><div class="tt"><h2>Melhor hora para conseguir contato</h2><span>% de registros com contato, por dia e horário</span></div><div class="cc">'+hora[0]+
+        (hora[1]?'<p class="horafr">'+esc(hora[1])+'</p>':'')+'</div></div>'+
+      '<div class="cartao"><div class="tt"><h2>Funil da frente</h2><span>do total até o resultado</span></div><div class="cc">'+funil+'</div></div></div>'+
+    trat+
+    '<div class="cartao"><div class="tt"><h2>Quem faz esta frente</h2><span>clique para ver a ficha no Desempenho</span></div>'+
+      (time.length?'<table class="tab"><thead><tr><th>Desenvolvedor</th><th class="num">Registros</th><th class="num">Dias em campo</th><th class="num">Por dia</th><th class="num">Contato quando dava</th><th class="num">Conversa (mediana)</th><th class="num">Até 300 m</th></tr></thead><tbody>'+
+        time.map(x=>'<tr class="clic" data-saladev="'+esc(x.d.login)+'"><td><b>'+esc(x.d.nome)+'</b></td><td class="num">'+fmt(x.n)+'</td><td class="num">'+x.dias+'</td><td class="num">'+fmt1(x.porDiaM)+'</td><td class="num">'+(x.alc?fpct(Math.round(x.okN/x.alc*100)):'—')+
+          '</td><td class="num">'+(x.dur?Math.round(x.dur)+' min':'—')+'</td><td class="num">'+(x.pertoPct==null?'—':fpct(Math.round(x.pertoPct)))+'</td></tr>').join('')+'</tbody></table>'
+        :'<div class="vazio">Ninguém registrou nesta frente ainda.</div>')+'</div>'+
+  '</div>';
+}
+liga.sala=()=>{
+  const f=salaLista().find(x=>x.id===salaDoMod());
+  document.querySelectorAll('tr[data-saladev]').forEach(tr=>tr.onclick=()=>{FDZ.fr=f&&f.tipo==='pesq'?f.id:'pros';FDZ.per='tudo';FDZ.dev=tr.dataset.saladev;ir('desemp')});
+};
 
 /* ---------------- módulo: Frentes de trabalho ----------------
    Uma frente é um trabalho que o time faz em campo: a prospecção (pontos que ainda não são
@@ -867,7 +1146,7 @@ function frLista(){
   PQD.lista.filter(p=>p.status==='ativa').forEach(p=>{
     const meus=PQD.p&&PQD.p.id===p.id?[...new Set(PQD.cli.map(c=>c.dev).filter(Boolean))].map(pqNomeDev):[];
     l.push({id:p.id,tipo:'pesq',nome:p.nome,publico:'Cliente BAND',abre:'pesquisa',abreTxt:'Ver respostas',
-      total:+p.clientes||0,feitos:+p.respostas||0,un:'clientes',unFeito:'respondidos',quem:meus,semTotal:'Sem clientes'})});
+      total:+p.clientes||0,feitos:+p.respostas||0,un:'clientes',unFeito:'visitados',quem:meus,semTotal:'Sem clientes'})});
   l.forEach((f,i)=>{const c=FRD.cfg[f.id]||{};f.inicio=c.inicio||'';f.prazo=c.prazo||'';f.ordem=c.ordem!=null?+c.ordem:1000+i});
   /* na prospecção contam as visitas registradas dentro do período da frente */
   const pr=l[0],ini=pr.inicio?new Date(pr.inicio+'T00:00:00'):null,fim=pr.prazo?new Date(pr.prazo+'T23:59:59'):null;
@@ -886,7 +1165,7 @@ function frPrazo(f){
 }
 function mFrentes(){
   const sub='O que o time faz agora: a ordem, o prazo e o foco de cada frente';
-  if(!FRD.estado){frRecarrega();return cab('Frentes de trabalho','Carregando…')+'<div class="corpo"><div class="carregando">Buscando as frentes</div></div>'}
+  if(!FRD.estado){frRecarrega();return cab('Central de frentes','Carregando…')+'<div class="corpo"><div class="carregando">Buscando as frentes</div></div>'}
   let aviso='';
   if(FRD.estado==='sembanco')aviso='<div class="aviso"><b>Falta um passo no banco.</b> Para guardar a ordem e os prazos é preciso o arquivo <b>sql/r07</b> rodado no SQL Editor do Supabase. Enquanto isso, o app escolhe a frente do dia sozinho.</div>';
   if(FRD.estado==='erro')aviso='<div class="aviso">Não consegui ler as frentes: '+esc(FRD.erro)+'</div>';
@@ -897,20 +1176,28 @@ function mFrentes(){
       '<div class="tt"><span class="frn">'+(i+1)+'</span><h2>'+esc(f.nome)+'</h2>'+
         '<span class="selo '+(f.tipo==='pros'?'r':'b')+'">'+f.publico+'</span>'+
         (i===0?'<span class="selo frfoco">Foco agora</span>':'')+
-        '<div class="acoes">'+(i>0?'<button class="bt peq escuro" data-frfoco="'+esc(f.id)+'">Tornar foco</button>':'')+
+        '<div class="acoes"><button class="bt peq escuro" data-frsala="'+esc(f.id)+'">Abrir a sala</button>'+(i>0?'<button class="bt peq" data-frfoco="'+esc(f.id)+'">Tornar foco</button>':'')+
           '<button class="bt peq" data-frsobe="'+esc(f.id)+'"'+(i===0?' disabled':'')+' aria-label="Subir na ordem" title="Subir na ordem">▲</button>'+
           '<button class="bt peq" data-frdesce="'+esc(f.id)+'"'+(i===l.length-1?' disabled':'')+' aria-label="Descer na ordem" title="Descer na ordem">▼</button>'+
-          '<button class="bt peq" data-frabre="'+f.abre+'">'+f.abreTxt+'</button></div></div>'+
+          (f.tipo==='pros'?'<button class="bt peq" data-frabre="'+f.abre+'">'+f.abreTxt+'</button>':'')+'</div></div>'+
       '<div class="cc"><div class="ajustes">'+
         '<label>Começa em<input type="date" data-frini="'+esc(f.id)+'" value="'+esc(f.inicio)+'"></label>'+
         '<label>Prazo final<input type="date" data-frfim="'+esc(f.id)+'" value="'+esc(f.prazo)+'"></label>'+
         '<span class="selo '+pz[1]+'" style="margin-bottom:6px">'+pz[0]+'</span></div>'+
         '<div class="frbar"><i style="width:'+pct+'%"></i></div>'+
         '<div class="frnum">'+(f.total?'<b>'+fmt(f.feitos)+'</b> '+f.unFeito+' de '+fmt(f.total)+' '+f.un+' · '+pct+'%':f.semTotal)+'</div>'+
+        /* o ritmo e a previsão, os mesmos números da sala da frente */
+        (()=>{const N=salaNumeros(f,dzRegistros('tudo',f.tipo==='pros'?'pros':f.id));
+          return N.ritmo?'<div class="frquem">Ritmo: <b>'+fmt1(N.ritmo)+' por dia</b>'+(N.fim?' · no ritmo de agora termina em <b>'+salaDmy(N.fim)+'</b>'+
+            (N.atraso>0?' <span style="color:var(--verm-esc);font-weight:700">('+N.atraso+(N.atraso===1?' dia':' dias')+' depois do prazo)</span>':N.atraso<0?' <span style="color:var(--verde);font-weight:700">('+(-N.atraso)+(N.atraso===-1?' dia':' dias')+' antes do prazo)</span>':''):'')+'</div>':''})()+
         (f.quem.length?'<div class="frquem">Quem faz: '+esc(f.quem.join(', '))+'</div>':'')+
       '</div></div>';
   }).join('');
-  return cab('Frentes de trabalho',sub)+'<div class="corpo">'+aviso+
+  /* as pesquisas encerradas continuam com a sala delas, para consulta */
+  const enc=salaLista().filter(x=>x.encerrada);
+  const encerradas=enc.length?'<div class="cartao"><div class="tt"><h2>Frentes encerradas</h2><span>para consulta</span></div><table class="tab"><tbody>'+
+    enc.map(x=>'<tr><td><b>'+esc(x.nome)+'</b><small>'+fmt(x.feitos)+' visitados de '+fmt(x.total)+' clientes</small></td><td style="text-align:right"><button class="bt peq" data-frsala="'+esc(x.id)+'">Abrir a sala</button></td></tr>').join('')+'</tbody></table></div>':'';
+  return cab('Central de frentes',sub)+'<div class="corpo">'+aviso+
     '<div class="info">A primeira frente da lista é o <b>foco agora</b>: ela aparece em destaque na tela inicial do app de todo o time, com o prazo. '+
       'As outras aparecem logo abaixo, nesta ordem. O que você mudar aqui chega ao app na sincronização seguinte.</div>'+
     cards+
@@ -925,6 +1212,7 @@ function mFrentes(){
           '<div class="acoes"><button class="bt escuro" id="frnova">Criar nova frente</button></div></div>'+
           '<div class="cc" style="color:var(--ink2);font-size:13.5px;line-height:1.6">Num passo só você escolhe as perguntas (formulário), os clientes, quem visita e o prazo, e publica. '+
           'As perguntas são montadas em <a href="#formularios" data-frabre="formularios">Formulários</a>.</div></div>')+
+    encerradas+
   '</div>';
 }
 /* guarda a lista inteira (são poucas linhas): a ordem da tela vira a ordem no banco */
@@ -947,6 +1235,7 @@ liga.frentes=()=>{
   const move=(id,para)=>{const l=frLista(),i=acha(id);if(i<0||para<0||para>=l.length)return;
     const [f]=l.splice(i,1);l.splice(para,0,f);
     frSalva(l,para===0?'"'+f.nome+'" é o foco agora':'Ordem guardada')};
+  m.querySelectorAll('[data-frsala]').forEach(b=>b.onclick=()=>irSala(b.dataset.frsala));
   m.querySelectorAll('[data-frfoco]').forEach(b=>b.onclick=()=>move(b.dataset.frfoco,0));
   m.querySelectorAll('[data-frsobe]').forEach(b=>b.onclick=()=>move(b.dataset.frsobe,acha(b.dataset.frsobe)-1));
   m.querySelectorAll('[data-frdesce]').forEach(b=>b.onclick=()=>move(b.dataset.frdesce,acha(b.dataset.frdesce)+1));
@@ -1443,49 +1732,239 @@ function desenhaAvMapa(){
   avMapa.on('dragend zoomend',()=>{AVV.mexeu=true});
 }
 
-/* ---------------- módulo: Desempenho ---------------- */
-const FDP={per:'30'};
+/* ajudantes dos módulos de prospecção (Funil, Concorrência) */
 function noPeriodo(per){
   if(per==='tudo')return D.visitas.slice();
   const lim=new Date();lim.setHours(0,0,0,0);lim.setDate(lim.getDate()-(+per-1));
   return D.visitas.filter(v=>{const d=dataDe(v);return d&&d>=lim});
 }
 function lbar(nm,val,mx,cor,txt){return '<div class="lb"><div>'+nm+'</div><div class="tr"><i style="width:'+(mx?val/mx*100:0)+'%;background:'+cor+'"></i></div><div class="vl">'+txt+'</div></div>'}
-function mDesemp(){
-  if(!D.carregou.visitas)return cab('Desempenho','Carregando…')+'<div class="corpo"><div class="carregando">Buscando as visitas</div></div>';
-  const l=noPeriodo(FDP.per);
-  const linhas=D.devs.map(d=>{
-    const vs=l.filter(v=>v.devLogin===d.login),dias=new Set(vs.map(v=>v.data)).size;
-    const durs=vs.map(durMin).filter(x=>x>0),dists=vs.map(v=>+v.dist).filter(x=>isFinite(x)&&x>=0&&x<500);
-    const func=vs.filter(v=>/^Sim/i.test(v.existe||'')).length,quer=vs.filter(v=>situacao(v)[0]==='Quer cadastro').length;
-    return {d,n:vs.length,dias,porDia:dias?vs.length/dias:0,dur:durs.length?med(durs):null,prazo:pct(vs.filter(v=>v.noPrazo).length,vs.length),
-      foto:pct(vs.filter(v=>v.fotoCaminho||v.fotoUrl).length,vs.length),gps:pct(vs.filter(v=>v.gps).length,vs.length),
-      dist:dists.length?med(dists):null,longe:vs.filter(v=>+v.dist>0.3).length,quer,conv:pct(quer,func)};
-  });
-  const melhor=(k,maior)=>{const vs=linhas.filter(x=>x.n&&x[k]!=null).map(x=>x[k]);return vs.length?(maior?Math.max(...vs):Math.min(...vs)):null};
-  const dest=(x,k,maior,txt)=>{const b=melhor(k,maior);return '<td class="num"'+(x.n&&x[k]!=null&&x[k]===b&&linhas.filter(y=>y.n).length>1?' style="color:var(--verde);font-weight:800"':'')+'>'+txt+'</td>'};
-  /* semanas */
-  const sem={};l.forEach(v=>{const dt=dataDe(v);if(!dt)return;const w=new Date(dt);w.setDate(w.getDate()-((w.getDay()+6)%7));const k=w.toISOString().slice(0,10);
-    (sem[k]=sem[k]||{})[v.devLogin]=(sem[k][v.devLogin]||0)+1});
-  const ks=Object.keys(sem).sort().slice(-8),mxs=Math.max(1,...ks.map(k=>Object.values(sem[k]).reduce((a,b)=>a+b,0)));
-  const alertas=l.filter(v=>+v.dist>1||!v.gps||!(v.fotoCaminho||v.fotoUrl)).sort((a,b)=>String(b.iso||'').localeCompare(String(a.iso||''))).slice(0,15);
-  return cab('Desempenho','Ritmo e qualidade de cada desenvolvedor',
-     '<select id="dpper" class="bt">'+[['7','Últimos 7 dias'],['30','Últimos 30 dias'],['tudo','Tudo']].map(([k,t])=>'<option value="'+k+'"'+(FDP.per===k?' selected':'')+'>'+t+'</option>').join('')+'</select>')+
-   '<div class="corpo">'+(l.length?'':'<div class="info">Sem visitas no período. O desempenho aparece com as primeiras visitas do app novo.</div>')+
-   '<div class="cartao"><div class="rolagem" style="max-height:none"><table class="tab"><thead><tr><th>Desenvolvedor</th><th class="num">Visitas</th><th class="num">Dias em campo</th><th class="num">Por dia</th><th class="num">Duração mediana</th><th class="num">No dia do roteiro</th><th class="num">Com foto</th><th class="num">Com GPS</th><th class="num">Distância mediana</th><th class="num">Mais de 300 m</th><th class="num">Querem cadastro</th><th class="num">Conversão</th></tr></thead><tbody>'+
-    linhas.map(x=>'<tr><td><b>'+esc(x.d.nome)+'</b><small>'+esc(x.d.login)+(x.d.ativo?'':' · desativado')+'</small></td>'+dest(x,'n',1,fmt(x.n))+'<td class="num">'+x.dias+'</td>'+dest(x,'porDia',1,x.n?fmt1(x.porDia):'—')+
-      dest(x,'dur',1,x.dur?Math.round(x.dur)+' min':'—')+dest(x,'prazo',1,x.n?fpct(x.prazo):'—')+dest(x,'foto',1,x.n?fpct(x.foto):'—')+dest(x,'gps',1,x.n?fpct(x.gps):'—')+
-      dest(x,'dist',0,x.dist!=null?fmtKm(x.dist):'—')+'<td class="num"'+(x.longe?' style="color:var(--verm-esc);font-weight:700"':'')+'>'+fmt(x.longe)+'</td>'+dest(x,'quer',1,fmt(x.quer))+dest(x,'conv',1,x.n?fpct(x.conv):'—')+'</tr>').join('')+
-   '</tbody></table></div></div>'+
-   '<div class="grade2c"><div class="cartao"><div class="tt"><h2>Visitas por semana</h2><span>'+D.devs.map(d=>'<span style="color:'+corDev(d.login)+'">●</span> '+esc(d.nome)).join(' &nbsp; ')+'</span></div><div class="cc">'+
-     (ks.length?ks.map(k=>{const t=Object.values(sem[k]).reduce((a,b)=>a+b,0);return '<div class="lb"><div>Semana de '+k.split('-').reverse().slice(0,2).join('/')+'</div><div class="tr">'+
-       D.devs.map(d=>'<i title="'+esc(d.nome)+': '+(sem[k][d.login]||0)+'" style="width:'+((sem[k][d.login]||0)/mxs*100)+'%;background:'+corDev(d.login)+'"></i>').join('')+'</div><div class="vl">'+t+'</div></div>'}).join(''):'<div class="vazio">Sem visitas.</div>')+'</div></div>'+
-    '<div class="cartao"><div class="tt"><h2>Para conferir</h2><span>longe do endereço, sem GPS ou sem foto</span></div>'+
-     (alertas.length?'<table class="tab"><tbody>'+alertas.map(v=>'<tr class="clic" data-c="'+esc(v.cnpj)+'"><td>'+esc(v.data)+'<small>'+esc(v.hora)+'</small></td><td><b>'+esc(v.nome||'—')+'</b><small>'+esc(nomeDev(v))+'</small></td><td>'+
-       [+v.dist>1?'<span class="selo r">'+fmtKm(v.dist)+' do endereço</span>':'',!v.gps?'<span class="selo a">sem GPS</span>':'',!(v.fotoCaminho||v.fotoUrl)?'<span class="selo c">sem foto</span>':''].join(' ')+'</td></tr>').join('')+'</tbody></table>':'<div class="vazio">Nada para conferir no período.</div>')+'</div></div>'+
-   '<div class="info">Distância = entre o GPS do celular na hora da visita e o endereço do PDV. Conversão = querem cadastro ÷ PDVs encontrados funcionando. Em verde, o melhor de cada coluna.</div></div>';
+/* ---------------- módulo: Desempenho do time ----------------
+   Soma TODAS as frentes: as visitas de prospecção e as respostas de todas as pesquisas. Antes este
+   módulo só contava a prospecção e ficava vazio com o time em pesquisa.
+   Cada registro (visita ou resposta) vira uma linha igual, e é dela que saem os quatro pilares:
+     Ritmo          registros por dia em campo, contra a meta por dia do roteiro
+     Aproveitamento conseguiu contato quando dava (cliente fechado ou que não existe não conta)
+     Qualidade      com GPS, a até 300 m do endereço, conversa com 2 minutos ou mais, com foto
+     Jornada        dias em campo no período e horas entre o primeiro e o último registro
+   O índice é a média simples dos pilares que têm dado. A conta fica escrita na própria tela. */
+const FDZ={per:'30',fr:'',dev:''};
+const DSD={porPesq:{},lendo:null,quando:0,erro:''};
+const DZ_FORA_PQ=['fechado','nao_existe','novo_dono'];
+const DZ_FORA_PR=['Fechado na hora','Não encontrado','Mudou de ramo','Cancelada'];
+const DZ_PIL=[['ritmo','Ritmo'],['aprov','Aproveitamento'],['qual','Qualidade'],['jornada','Jornada']];
+/* as respostas das pesquisas que NÃO estão abertas no painel (a que está aberta já veio em PQD) */
+function dzCarrega(){
+  if(DSD.lendo)return DSD.lendo;
+  DSD.lendo=(async()=>{
+    let mudou=false;
+    try{
+      for(const p of (PQD.lista||[])){
+        if(PQD.p&&PQD.p.id===p.id)continue;
+        const c=DSD.porPesq[p.id]=DSD.porPesq[p.id]||{resp:{},desde:null,nome:p.nome};
+        const j=await rpc('pesquisa_dados',{p_id:p.id,p_versao:p.versao,p_desde:c.desde});
+        (j.respostas||[]).forEach(r=>{const a=c.resp[r.cod];if(!a||a.recebidoEm!==r.recebidoEm)mudou=true;c.resp[r.cod]=r});
+        c.desde=j.agora||c.desde;c.nome=p.nome;
+      }
+      DSD.erro='';
+    }catch(e){if(e.semSessao)throw e;DSD.erro=e.message}
+    finally{DSD.quando=Date.now();DSD.lendo=null}
+    if(mudou&&MOD==='desemp'&&!$('dlg').classList.contains('on'))pintaMain();
+  })().catch(e=>{if(e&&e.semSessao)sessaoCaiu()});
+  return DSD.lendo;
 }
-liga.desemp=()=>{if(!$('dpper'))return;$('dpper').onchange=e=>{FDP.per=e.target.value;pintaMain()};document.querySelectorAll('tr[data-c]').forEach(tr=>tr.onclick=()=>abreFicha(tr.dataset.c))};
+/* todos os registros do período, de todas as frentes, no mesmo formato */
+function dzRegistros(per,fr){
+  if(per===undefined)per=FDZ.per;if(fr===undefined)fr=FDZ.fr;
+  const lim=per==='tudo'?null:(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(+per-1));return d})();
+  const out=[];
+  if(!fr||fr==='pros')D.visitas.forEach(v=>{
+    const dt=dataDe(v);if(!dt||(lim&&dt<lim))return;
+    const s=situacao(v)[0],j=janela(v),dur=durMin(v);
+    out.push({fr:'pros',frNome:'Prospecção',dev:v.devLogin,data:v.data,dt,ini:j?j[0]:null,fim:j?j[1]:null,dur:dur>0?dur:null,
+      fora:DZ_FORA_PR.includes(s),ok:['Quer cadastro','Funcionando','Já é cliente'].includes(s),
+      km:isFinite(+v.dist)&&+v.dist>=0&&+v.dist<500?+v.dist:null,gps:v.gps&&isFinite(+v.gps.lat)?{lat:+v.gps.lat,lon:+v.gps.lon}:null,
+      foto:!!(v.fotoCaminho||v.fotoUrl),quer:s==='Quer cadastro',nome:v.nome||'',id:v.cnpj,pid:'',
+      semLugar:['Não encontrado','Mudou de ramo','Cancelada'].includes(s),nps:null});
+  });
+  const pesq=[];
+  if(PQD.p)pesq.push([PQD.p.id,PQD.p.nome,Object.values(PQD.resp||{}),PQD.porCod||{}]);
+  Object.keys(DSD.porPesq).forEach(id=>{if(PQD.p&&PQD.p.id===id)return;pesq.push([id,DSD.porPesq[id].nome,Object.values(DSD.porPesq[id].resp),{}])});
+  pesq.forEach(([id,nome,rs,porCod])=>{
+    if(fr&&fr!==id)return;
+    rs.forEach(r=>{
+      const m=String(r.data||'').match(/^(\d{2})\/(\d{2})\/(\d{4})/);if(!m)return;
+      const dt=new Date(+m[3],+m[2]-1,+m[1]);if(lim&&dt<lim)return;
+      const fim=hm(r.hora),dur=r.duracao_seg?Math.max(1,Math.round(r.duracao_seg/60)):null;
+      out.push({fr:'pesq',frNome:nome||'Pesquisa',dev:r.devLogin,data:r.data,dt,ini:fim==null?null:fim-(dur||6),fim,dur,
+        fora:DZ_FORA_PQ.includes(r.situacao),ok:r.situacao==='falou',km:r.dist==null||!isFinite(+r.dist)?null:(+r.dist)/1000,
+        gps:r.gps_lat!=null&&isFinite(+r.gps_lat)?{lat:+r.gps_lat,lon:+r.gps_lon}:null,foto:null,quer:false,
+        nome:(porCod[r.cod]||{}).nome||('Cliente '+r.cod),id:r.cod,pid:id,
+        semLugar:r.situacao==='nao_existe'||r.situacao==='novo_dono',nps:r.r&&typeof r.r.nps==='number'?r.r.nps:null});
+    });
+  });
+  return out;
+}
+/* distância em linha reta entre dois pontos, em quilômetros */
+function dzKm(a,b){
+  const p=Math.PI/180,x=(b.lat-a.lat)*p,y=(b.lon-a.lon)*p;
+  const h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a.lat*p)*Math.cos(b.lat*p)*Math.sin(y/2)*Math.sin(y/2);
+  return 2*6371*Math.asin(Math.sqrt(h));
+}
+const dzMedia=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+/* os números de um desenvolvedor no período */
+function dzLinha(d,rs,meta,diasUteis){
+  const porDia={};rs.forEach(r=>(porDia[r.data]=porDia[r.data]||[]).push(r));
+  const dias=Object.keys(porDia),n=rs.length;
+  const alc=rs.filter(r=>!r.fora).length,okN=rs.filter(r=>r.ok).length;
+  const durs=rs.filter(r=>r.ok&&r.dur).map(r=>r.dur);
+  const comDist=rs.filter(r=>r.km!=null),perto=comDist.filter(r=>r.km<=0.3).length,comGps=rs.filter(r=>r.gps).length;
+  const comDur=rs.filter(r=>r.ok&&r.dur!=null),curtas=comDur.filter(r=>r.dur<2).length;
+  const fotos=rs.filter(r=>r.foto!==null),comFoto=fotos.filter(r=>r.foto).length;
+  let kmTot=0,paradas=0;const inis=[],fins=[],janelas=[];
+  dias.forEach(k=>{
+    const l=porDia[k].filter(r=>r.fim!=null).sort((a,b)=>a.fim-b.fim);
+    if(l.length){
+      const i=Math.min(...l.map(r=>r.ini==null?r.fim:r.ini)),f=l[l.length-1].fim;
+      inis.push(i);fins.push(f);janelas.push(f-i);
+      for(let x=1;x<l.length;x++)if((l[x].ini==null?l[x].fim:l[x].ini)-l[x-1].fim>=60)paradas++;
+    }
+    const g=l.filter(r=>r.gps);
+    for(let x=1;x<g.length;x++){const q=dzKm(g[x-1].gps,g[x].gps);if(q<60)kmTot+=q}
+  });
+  const porDiaM=dias.length?n/dias.length:0,jm=dzMedia(janelas);
+  const q=[];
+  if(n)q.push(comGps/n*100);
+  if(comDist.length)q.push(perto/comDist.length*100);
+  if(comDur.length)q.push((comDur.length-curtas)/comDur.length*100);
+  if(fotos.length)q.push(comFoto/fotos.length*100);
+  const P={ritmo:n?Math.min(100,porDiaM/meta*100):null,aprov:alc?okN/alc*100:null,qual:q.length?dzMedia(q):null,
+    jornada:n?(diasUteis?Math.min(1,dias.length/diasUteis):1)*50+(jm!=null?Math.min(1,jm/360):0)*50:null};
+  const ps=DZ_PIL.map(x=>P[x[0]]).filter(x=>x!=null);
+  return {d,n,rs,porDia,dias:dias.length,porDiaM,alc,okN,dur:durs.length?med(durs):null,
+    gpsPct:n?comGps/n*100:null,pertoPct:comDist.length?perto/comDist.length*100:null,longe:comDist.length-perto,curtas,
+    fotoPct:fotos.length?comFoto/fotos.length*100:null,kmDia:dias.length&&kmTot>0?kmTot/dias.length:null,porKm:kmTot>0.5?n/kmTot:null,
+    ini:dzMedia(inis),fim:dzMedia(fins),janela:jm,paradas:dias.length?paradas/dias.length:null,
+    quer:rs.filter(r=>r.quer).length,conversas:rs.filter(r=>r.fr==='pesq'&&r.ok).length,P,indice:ps.length?Math.round(dzMedia(ps)):null};
+}
+const dzHoras=m=>m==null?'—':Math.floor(m/60)+'h'+String(Math.round(m%60)).padStart(2,'0');
+/* as duas frases do cartão: o pilar mais acima da média do time e o mais abaixo */
+function dzFrases(x,time,meta,diasUteis){
+  if(!x.n)return ['',''];
+  const txt={
+    ritmo:[fmt1(x.porDiaM)+' registros por dia em campo','ritmo de '+fmt1(x.porDiaM)+' por dia, abaixo da meta de '+fmt(meta)],
+    aprov:['conseguiu contato em '+fpct(Math.round(x.P.aprov||0))+' das vezes em que dava','contato em '+fpct(Math.round(x.P.aprov||0))+' das vezes em que dava'],
+    qual:[x.pertoPct!=null?fpct(Math.round(x.pertoPct))+' dos registros a até 300 m do endereço':'registros completos',
+          x.longe?fmt(x.longe)+(x.longe===1?' registro':' registros')+' a mais de 300 m do endereço':x.curtas?fmt(x.curtas)+(x.curtas===1?' conversa':' conversas')+' com menos de 2 minutos':'qualidade abaixo do time'],
+    jornada:['em campo em '+x.dias+' de '+diasUteis+(diasUteis===1?' dia de trabalho':' dias de trabalho'),
+             x.dias<diasUteis?'em campo em '+x.dias+' de '+diasUteis+(diasUteis===1?' dia de trabalho':' dias de trabalho'):'em média '+dzHoras(x.janela)+' entre o primeiro e o último registro']};
+  const dif=DZ_PIL.map(p=>[p[0],x.P[p[0]]==null?null:x.P[p[0]]-(time[p[0]]==null?x.P[p[0]]:time[p[0]]),x.P[p[0]]]).filter(a=>a[1]!=null);
+  if(!dif.length)return ['',''];
+  const cima=dif.slice().sort((a,b)=>b[1]-a[1]||b[2]-a[2])[0],baixo=dif.slice().sort((a,b)=>a[2]-b[2]||a[1]-b[1])[0];
+  return [txt[cima[0]][0],baixo[2]>=85?'nada fora do padrão no período':txt[baixo[0]][1]];
+}
+function mDesemp(){
+  if(!D.carregou.visitas)return cab('Desempenho do time','Carregando…')+'<div class="corpo"><div class="carregando">Buscando os registros</div></div>';
+  if(!DSD.lendo&&Date.now()-DSD.quando>60000&&(PQD.lista||[]).some(p=>!(PQD.p&&PQD.p.id===p.id)))dzCarrega();
+  /* a meta por dia: a que o coordenador digitou nesta tela (fica guardada neste navegador) ou a do roteiro em uso */
+  const emUso=D.roteiros.find(r=>r.emUso),metaRot=(emUso&&+emUso.porDia)||30;
+  if(FDZ.meta===undefined){FDZ.meta=null;try{const g=+localStorage.getItem('rtm_painel_meta_dia');if(g>0)FDZ.meta=g}catch(e){}}
+  const meta=FDZ.meta||metaRot;
+  const todos=dzRegistros(),hoje=new Date();hoje.setHours(0,0,0,0);
+  const dmy=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();
+  /* dias de trabalho, do primeiro registro do time no período até hoje: de segunda a sexta, mais
+     os fins de semana em que alguém do time registrou */
+  const prim=todos.length?new Date(Math.min(...todos.map(r=>+r.dt))):hoje,temReg={};
+  todos.forEach(r=>temReg[r.data]=1);
+  const diasLista=[];for(let d=new Date(prim);d<=hoje;d.setDate(d.getDate()+1))diasLista.push(new Date(d));
+  const diasUteis=Math.max(1,diasLista.filter(d=>(d.getDay()>0&&d.getDay()<6)||temReg[dmy(d)]).length);
+  const devs=D.devs.filter(d=>d.ativo||todos.some(r=>r.dev===d.login));
+  const linhas=devs.map(d=>dzLinha(d,todos.filter(r=>r.dev===d.login),meta,diasUteis)).sort((a,b)=>(b.indice==null?-1:b.indice)-(a.indice==null?-1:a.indice));
+  const com=linhas.filter(x=>x.n),time={};
+  DZ_PIL.forEach(p=>{const v=com.map(x=>x.P[p[0]]).filter(x=>x!=null);time[p[0]]=v.length?dzMedia(v):null});
+  const sel=linhas.find(x=>x.d.login===FDZ.dev)||null;if(!sel)FDZ.dev='';
+
+  /* o placar: um cartão por desenvolvedor */
+  const placar='<div class="dzplacar" role="group" aria-label="Desenvolvedor">'+linhas.map(x=>{
+    const f=dzFrases(x,time,meta,diasUteis);
+    return '<button class="dzc" data-dzdev="'+esc(x.d.login)+'" aria-pressed="'+(sel===x)+'" style="--cd:'+corDev(x.d.login)+'" title="Ver a ficha de '+esc(x.d.nome)+'">'+
+      '<span class="tp"><span><b>'+esc(x.d.nome)+'</b><small>'+(x.n?fmt(x.n)+(x.n===1?' registro':' registros')+' · '+x.dias+(x.dias===1?' dia':' dias')+' em campo':'sem registro no período')+'</small></span>'+
+      '<span class="ix"><b>'+(x.indice==null?'—':x.indice)+'</b><small>índice de campo</small></span></span>'+
+      DZ_PIL.map(p=>{const v=x.P[p[0]];return '<span class="dzp"><span>'+p[1]+'</span><span class="tr"><i style="width:'+(v==null?0:Math.round(v))+'%"></i></span><b>'+(v==null?'—':Math.round(v))+'</b></span>'}).join('')+
+      (x.n?'<span class="dzf"><span class="bom">Forte: '+esc(f[0])+'</span><br><span class="at">Atenção: '+esc(f[1])+'</span></span>':'')+'</button>'}).join('')+'</div>';
+
+  /* constância: um quadradinho por dia, mais forte quanto mais registros */
+  const diasCal=diasLista.slice(-35);
+  const cal=linhas.map(x=>'<div class="dzcal"><div><b>'+esc(x.d.nome)+'</b></div><div class="dias">'+diasCal.map(d=>{
+      const k=dmy(d),q=(x.porDia[k]||[]).length,fds=d.getDay()===0||d.getDay()===6;
+      return '<i class="'+(fds?'fds':'')+'" title="'+k+': '+q+(q===1?' registro':' registros')+'"'+(q?' style="background:'+corDev(x.d.login)+';opacity:'+(0.25+0.75*Math.min(1,q/meta)).toFixed(2)+'"':'')+'></i>'}).join('')+
+    '</div><div class="vl">'+x.dias+' de '+diasUteis+'</div></div>').join('');
+
+  /* o dia típico: do primeiro ao último registro, em média */
+  const h0=7*60,h1=19*60,pos=m=>Math.max(0,Math.min(100,(m-h0)/(h1-h0)*100));
+  const eixo='<div class="dzeixo"><div class="ex">'+[7,9,11,13,15,17,19].map(h=>'<span style="left:'+pos(h*60)+'%">'+h+'h</span>').join('')+'</div></div>';
+  const tip=linhas.map(x=>'<div class="dzdia"><div><b>'+esc(x.d.nome)+'</b></div><div class="pista2">'+
+      (x.ini!=null?'<i style="left:'+pos(x.ini)+'%;width:'+Math.max(1,pos(x.fim)-pos(x.ini))+'%;background:'+corDev(x.d.login)+'"></i>':'')+'</div>'+
+    '<div class="vl">'+(x.ini!=null?hmTxt(Math.round(x.ini))+' às '+hmTxt(Math.round(x.fim))+(x.paradas!=null?' · '+fmt1(x.paradas)+' parada longa/dia':''):'sem registro')+'</div></div>').join('');
+
+  /* a tabela completa; em verde, o melhor de cada coluna */
+  const melhor=(k,maior)=>{const vs=com.filter(x=>x[k]!=null).map(x=>x[k]);return vs.length?(maior?Math.max(...vs):Math.min(...vs)):null};
+  const cel=(x,k,maior,t)=>{const b=melhor(k,maior);return '<td class="num"'+(x.n&&x[k]!=null&&x[k]===b&&com.length>1?' style="color:var(--verde);font-weight:800"':'')+'>'+t+'</td>'};
+  const aprovDe=x=>x.alc?x.okN/x.alc*100:null;linhas.forEach(x=>x.aprovPct=aprovDe(x));
+  const tabela='<div class="cartao"><div class="tt"><h2>Números do período</h2><span>todas as frentes somadas · em verde, o melhor de cada coluna</span></div><div class="rolagem" style="max-height:none"><table class="tab"><thead><tr><th>Desenvolvedor</th><th class="num">Registros</th><th class="num">Dias em campo</th><th class="num">Por dia</th><th class="num">Contato quando dava</th><th class="num">Conversa (mediana)</th><th class="num">Até 300 m</th><th class="num">Com GPS</th><th class="num">km por dia</th><th class="num">Registros por km</th><th class="num">Conversas de pesquisa</th><th class="num">Querem cadastro</th></tr></thead><tbody>'+
+    linhas.map(x=>'<tr><td><b>'+esc(x.d.nome)+'</b><small>'+esc(x.d.login)+(x.d.ativo?'':' · desativado')+'</small></td>'+cel(x,'n',1,fmt(x.n))+cel(x,'dias',1,x.dias)+cel(x,'porDiaM',1,x.n?fmt1(x.porDiaM):'—')+
+      cel(x,'aprovPct',1,x.aprovPct==null?'—':fpct(Math.round(x.aprovPct)))+cel(x,'dur',1,x.dur?Math.round(x.dur)+' min':'—')+cel(x,'pertoPct',1,x.pertoPct==null?'—':fpct(Math.round(x.pertoPct)))+
+      cel(x,'gpsPct',1,x.gpsPct==null?'—':fpct(Math.round(x.gpsPct)))+'<td class="num">'+(x.kmDia==null?'—':fmt1(x.kmDia))+'</td>'+cel(x,'porKm',1,x.porKm==null?'—':fmt1(x.porKm))+
+      cel(x,'conversas',1,fmt(x.conversas))+cel(x,'quer',1,fmt(x.quer))+'</tr>').join('')+'</tbody></table></div></div>';
+
+  /* para conferir: longe do endereço, sem GPS ou conversa muito curta */
+  const base=sel?sel.rs:todos;
+  const conf=base.filter(r=>(r.km!=null&&r.km>0.3)||!r.gps||(r.ok&&r.dur!=null&&r.dur<2)).sort((a,b)=>(+b.dt-+a.dt)||((b.fim||0)-(a.fim||0))).slice(0,15);
+  const nomeDe=l=>{const d=D.devs.find(y=>y.login===l);return d?d.nome:(l||'—')};
+  const confH='<div class="cartao"><div class="tt"><h2>Para conferir</h2><span>longe do endereço, sem GPS ou conversa com menos de 2 minutos'+(sel?' · '+esc(sel.d.nome):'')+'</span></div>'+
+    (conf.length?'<table class="tab"><tbody>'+conf.map(r=>'<tr class="clic" data-dzfr="'+r.fr+'" data-dzid="'+esc(r.id)+'" data-dzpid="'+esc(r.pid)+'"><td>'+esc(r.data)+'<small>'+(r.fim!=null?hmTxt(r.fim):'')+'</small></td><td><b>'+esc(r.nome||'—')+'</b><small>'+esc(nomeDe(r.dev))+' · '+esc(r.frNome)+'</small></td><td>'+
+      [r.km!=null&&r.km>0.3?'<span class="selo r">'+fmtKm(r.km)+' do endereço</span>':'',!r.gps?'<span class="selo a">sem GPS</span>':'',r.ok&&r.dur!=null&&r.dur<2?'<span class="selo c">conversa de '+r.dur+' min</span>':''].join(' ')+'</td></tr>').join('')+'</tbody></table>':
+      '<div class="vazio">Nada para conferir no período.</div>')+'</div>';
+
+  /* a ficha de quem foi escolhido: os mesmos números, separados por frente */
+  let ficha='';
+  if(sel){
+    const fr={};sel.rs.forEach(r=>{const k=r.fr==='pros'?'pros':r.pid;(fr[k]=fr[k]||{nome:r.frNome,rs:[]}).rs.push(r)});
+    ficha='<div class="cartao"><div class="tt"><h2>Ficha de '+esc(sel.d.nome)+'</h2><span>por frente, no período</span><div class="acoes"><button class="bt peq" data-dzdev="'+esc(sel.d.login)+'">Fechar a ficha</button></div></div>'+
+      '<table class="tab"><thead><tr><th>Frente</th><th class="num">Registros</th><th class="num">Dias</th><th class="num">Contato quando dava</th><th class="num">Conversa (mediana)</th><th class="num">Até 300 m</th><th class="num">Resultado</th></tr></thead><tbody>'+
+      Object.keys(fr).map(k=>{const y=dzLinha(sel.d,fr[k].rs,meta,diasUteis);return '<tr><td><b>'+esc(fr[k].nome)+'</b></td><td class="num">'+fmt(y.n)+'</td><td class="num">'+y.dias+'</td><td class="num">'+(y.alc?fpct(Math.round(y.okN/y.alc*100)):'—')+
+        '</td><td class="num">'+(y.dur?Math.round(y.dur)+' min':'—')+'</td><td class="num">'+(y.pertoPct==null?'—':fpct(Math.round(y.pertoPct)))+'</td><td class="num">'+(k==='pros'?fmt(y.quer)+' querem cadastro':fmt(y.conversas)+(y.conversas===1?' conversa':' conversas'))+'</td></tr>'}).join('')+
+      '</tbody></table></div>';
+  }
+  const pesqs=(PQD.lista||[]).map(p=>[p.id,'Pesquisa · '+p.nome]);
+  return cab('Desempenho do time','Todas as frentes somadas: o ritmo, o aproveitamento, a qualidade e a jornada de cada desenvolvedor',
+     '<label class="dzmeta" title="Meta de registros por dia usada no pilar Ritmo. Vazio = a do roteiro em uso ('+fmt(metaRot)+').">Meta por dia <input id="dzmeta" type="number" min="1" max="300" inputmode="numeric" value="'+fmt(meta)+'"></label>'+
+     '<select id="dzfr" class="bt" aria-label="Frente">'+[['','Todas as frentes'],['pros','Prospecção']].concat(pesqs).map(([k,t])=>'<option value="'+esc(k)+'"'+(FDZ.fr===k?' selected':'')+'>'+esc(t)+'</option>').join('')+'</select>'+
+     '<select id="dzper" class="bt" aria-label="Período">'+[['7','Últimos 7 dias'],['30','Últimos 30 dias'],['tudo','Tudo']].map(([k,t])=>'<option value="'+k+'"'+(FDZ.per===k?' selected':'')+'>'+t+'</option>').join('')+'</select>')+
+   '<div class="corpo">'+(todos.length?'':'<div class="info">Sem registros no período'+(FDZ.fr?' nesta frente':'')+'.</div>')+
+   (DSD.erro?'<div class="aviso">Não consegui ler as outras pesquisas: '+esc(DSD.erro)+'. Os números abaixo podem estar incompletos.</div>':'')+
+   placar+ficha+
+   '<div class="grade2c"><div class="cartao"><div class="tt"><h2>Constância</h2><span>um quadrado por dia · à direita, dias em campo de '+diasUteis+'</span></div><div class="cc">'+(cal||'<div class="vazio">Nenhum desenvolvedor.</div>')+'</div></div>'+
+    '<div class="cartao"><div class="tt"><h2>Dia típico</h2><span>do primeiro ao último registro, em média</span></div><div class="cc">'+eixo+(tip||'<div class="vazio">Nenhum desenvolvedor.</div>')+'</div></div></div>'+
+   tabela+confH+
+   '<div class="info"><b>Como a conta é feita.</b> O índice de campo é a média de quatro pilares, de 0 a 100. '+
+    '<b>Ritmo:</b> registros por dia em campo contra a meta de '+fmt(meta)+' por dia ('+(FDZ.meta?'digitada no alto desta tela':'a do roteiro em uso')+'). '+
+    '<b>Aproveitamento:</b> conseguiu contato nas vezes em que dava; cliente fechado, que não existe ou mudou de ramo não entra na conta. '+
+    '<b>Qualidade:</b> média de registros com GPS, a até 300 m do endereço, conversas com 2 minutos ou mais e, na prospecção, com foto. '+
+    '<b>Jornada:</b> metade pelos dias em campo no período ('+diasUteis+(diasUteis===1?' dia de trabalho':' dias de trabalho')+' desde o primeiro registro do time: de segunda a sexta, mais os fins de semana em que alguém registrou) e metade pelas horas entre o primeiro e o último registro do dia, até 6 horas. '+
+    'Resultado de frente (NPS, cadastros) não entra no índice, porque depende da frente e da rota. Os quilômetros são em linha reta entre os registros com GPS.</div></div>';
+}
+liga.desemp=()=>{
+  if(!$('dzper'))return;
+  $('dzper').onchange=e=>{FDZ.per=e.target.value;pintaMain()};
+  $('dzfr').onchange=e=>{FDZ.fr=e.target.value;pintaMain()};
+  $('dzmeta').onchange=e=>{const v=Math.round(+e.target.value);FDZ.meta=v>0&&v<=300?v:null;
+    try{if(FDZ.meta)localStorage.setItem('rtm_painel_meta_dia',String(FDZ.meta));else localStorage.removeItem('rtm_painel_meta_dia')}catch(x){}
+    pintaMain()};
+  /* clicar de novo no cartão (ou em "Fechar a ficha") volta para o time inteiro */
+  document.querySelectorAll('[data-dzdev]').forEach(b=>b.onclick=()=>{FDZ.dev=FDZ.dev===b.dataset.dzdev?'':b.dataset.dzdev;pintaMain()});
+  document.querySelectorAll('tr[data-dzfr]').forEach(tr=>tr.onclick=()=>tr.dataset.dzfr==='pesq'?avAbrePq(tr.dataset.dzpid,tr.dataset.dzid):abreFicha(tr.dataset.dzid));
+};
 
 /* ---------------- módulo: Funil de conversão ---------------- */
 const FFN={per:'tudo',dev:''};
@@ -1946,11 +2425,11 @@ function navDk(id){const i=DASHES.findIndex(x=>x[0]===id);
   return '<div class="nav"><span>'+(i+1)+' de '+DASHES.length+'</span><button data-ir="-1" aria-label="Painel anterior">←</button><button data-ir="1" aria-label="Próximo painel">→</button></div>'}
 function mDash(){
   const cfg=dashCfg();
-  if(D.baseEstado!=='ok')return cab('Dashboards','Painéis de apresentação')+'<div class="corpo">'+
+  if(D.baseEstado!=='ok')return cab('Mercado','Painéis de apresentação')+'<div class="corpo">'+
     (D.baseEstado==='carregando'||!D.baseEstado?'<div class="carregando">Abrindo a base…</div>':
      '<div class="aviso">Os dashboards usam a base. Envie a base em <b>Base de dados</b>.</div>')+'</div>';
   const atual=cfg.atual||'prosp',todos=DASHES.map(d=>montaDash(d[0])),dd=todos.find(x=>x.id===atual);
-  return cab('Dashboards','Base '+esc(D.baseResumo.versao)+' · população IBGE 2025 · visitas do app',
+  return cab('Mercado','Base '+esc(D.baseResumo.versao)+' · população IBGE 2025 · visitas do app',
       '<button class="bt escuro" id="dapres">Modo apresentação</button>')+
    '<div class="corpo"><div class="gal" role="tablist">'+todos.map(d=>'<button role="tab" data-dash="'+d.id+'" aria-pressed="'+(d.id===atual)+'"><span>'+esc(d.t)+'</span><b>'+d.num+'</b><small>'+esc(d.sub)+'</small></button>').join('')+'</div>'+
    (dd.ajustes?'<div class="cartao"><div class="cc">'+dd.ajustes+'</div></div>':'')+
@@ -2154,6 +2633,9 @@ function mPesquisa(){
     if(FPQ.aba!=='res')filtros+='<label>Busca<input id="pqq" type="search" placeholder="Cliente, código ou bairro" value="'+esc(FPQ.q)+'"></label>';
   }
   const ativa=PQD.lista.find(x=>x.status==='ativa');
+  /* dentro da sala da frente, as abas e a escolha da pesquisa são as da sala */
+  if(NA_SALA)return (filtros?'<div class="filtros">'+filtros+'</div>':'')+'<div class="corpo">'+
+    ({res:pqResTab,ac:pqAcTab,resp:pqRespTab,camp:pqCampTab}[FPQ.aba]||pqResTab)()+'</div>';
   return cab('Pesquisa',p?esc(p.nome)+' · '+fmt(PQD.cli.length)+' clientes'+(p.status==='encerrada'?' · encerrada':''):'Perguntas de negócio para quem já é cliente BAND')+
     '<div class="filtros"><div class="abas" role="tablist">'+abas.map(a=>'<button role="tab" data-aba="'+a[0]+'" aria-selected="'+(FPQ.aba===a[0])+'"'+(!p&&a[0]!=='camp'?' disabled':'')+'>'+a[1]+'</button>').join('')+'</div>'+
       /* com mais de uma pesquisa (ativa ou encerrada), a escolha de qual ver fica aqui em cima */
@@ -2354,10 +2836,235 @@ function desenhaPqMapa(){
 }
 
 /* ---------- Acompanhamentos ---------- */
+/* ---------- de quem é cada tratativa, a agenda de contatos e o envio (arquivo r08) ----------
+   A regra do app diz o PAPEL de quem trata (Supervisor, Gerente, Logística...). Aqui o papel vira a
+   PESSOA: o consultor, a supervisão ou a gerência DAQUELE cliente, ou a área de apoio. A agenda
+   (rtm.contatos) guarda o nome, o WhatsApp e o e-mail de cada um. O envio é agrupado por pessoa: uma
+   mensagem com o resumo, não uma por tratativa. */
+const CTD={mapa:{},estado:'',erro:'',lendo:null};
+function carregaContatos(){
+  if(CTD.lendo)return CTD.lendo;
+  CTD.lendo=(async()=>{
+    try{const j=await rpc('contatos');CTD.mapa={};(j.contatos||[]).forEach(c=>CTD.mapa[c.papel+'|'+c.chave]=c);CTD.estado='ok';CTD.erro=''}
+    catch(e){if(e.semSessao)throw e;
+      /* o banco ainda não tem a agenda (falta rodar o r08): as tratativas seguem funcionando, sem o envio */
+      CTD.estado=/Could not find the function|PGRST202/i.test(e.message)?'sembanco':'erro';CTD.erro=e.message}
+    finally{CTD.lendo=null}
+  })();
+  return CTD.lendo;
+}
+const AC_AREAS=['Logística','Cadastro','Suporte do BAND TOGO'];
+const AC_GRUPO={dev:'Do desenvolvedor',com:'Do comercial',area:'Das áreas de apoio'};
+const AC_PAPEL={gerente:'Gerências',supervisor:'Supervisões',consultor:'Consultores de vendas, por rota',area:'Áreas de apoio'};
+/* gravidade: nome, cor do selo, ordem e quem recebe no comercial */
+const AC_GRAV={grave:['Grave','r',0,'consultor, supervisor e gerente'],media:['Média','a',1,'consultor e supervisor'],simples:['Simples','c',2,'consultor']};
+/* a mesma tabela está no banco (rtm._acomp_gravidade, arquivo r08): mudou aqui, muda lá */
+const AC_REGRA_GRAV={cancelar:'grave',reduzir:'grave',detrator:'grave',vendedor:'media',cv:'media',divergencia:'media',
+  entrega:'simples',falta:'simples',app_erro:'simples',app_celular:'simples',p24:'simples',equipamento:'simples',retorno:'simples',novo_dono:'simples',nao_existe:'simples'};
+const AC_CANAL={whatsapp:'WhatsApp',email:'e-mail',outro:'outro meio'};
+const acSemEsp=t=>String(t||'').replace(/\s+/g,'').toUpperCase();
+const acGrav=a=>AC_GRAV[a.grav]?a.grav:AC_REGRA_GRAV[a.regra]||(a.nivel==='urgente'?'grave':a.nivel==='alto'?'media':'simples');
+const acGrupo=a=>{const p=String(a.para||'').trim().toLowerCase();return /^desenvolvedor/.test(p)?'dev':/^(supervisor|gerente|consultor)/.test(p)?'com':'area'};
+const acResp=a=>Array.isArray(a.resp)?a.resp:[];
+const acPend=a=>acResp(a).find(r=>r.situacao==='pendente')||null;
+/* passou do prazo e ninguém respondeu: sobe um degrau */
+const acAtrasada=a=>pqVencido(a)&&!acResp(a).some(r=>r.situacao==='pendente'||r.situacao==='aceita');
+/* quem recebe a tratativa. O banco manda pronto (a.dest); sem o r08, a mesma conta é feita aqui:
+   simples = consultor da rota; média = consultor e supervisor; grave = consultor, supervisor e gerente.
+   Atrasada sobe um degrau; rota sem consultor na agenda começa no supervisor. */
+function acDest(a){
+  if(Array.isArray(a.dest))return a.dest;
+  const g=acGrupo(a),c=PQD.porCod[a.cod]||{},para=String(a.para||'').trim();
+  if(g==='dev')return [];
+  if(g==='area')return para?[{papel:'area',chave:para}]:[];
+  const rota=String(c.rota||'').trim(),sv=acSemEsp(c.sv),gc=acSemEsp(c.gc),temCons=!!(rota&&CTD.mapa['consultor|'+rota]);
+  const nv=({grave:3,media:2,simples:1})[acGrav(a)]+(acAtrasada(a)?1:0),d=[];
+  if(temCons)d.push({papel:'consultor',chave:rota});
+  if(sv&&(nv>=2||!temCons))d.push({papel:'supervisor',chave:sv});
+  if(gc&&(nv>=3||/^gerente/i.test(para)))d.push({papel:'gerente',chave:gc});
+  return d;
+}
+const acPes=(a,d)=>(a.pessoas||[]).find(x=>x.papel===d.papel&&x.chave===d.chave)||{};
+const acVista=a=>(a.pessoas||[]).map(x=>x.vistoEm).filter(Boolean).sort()[0]||'';
+const acRotulo=d=>d.papel==='consultor'?'Rota '+d.chave:d.papel==='supervisor'?'Supervisão '+d.chave:d.papel==='gerente'?'Gerência '+d.chave:d.papel==='dev'?'Desenvolvedor':d.chave;
+const acContato=d=>d.papel==='dev'?null:(CTD.mapa[d.papel+'|'+d.chave]||null);
+const acNomeBonito=n=>String(n||'').toLowerCase().replace(/(^|\s)(\S)/g,(m,e,l)=>e+l.toUpperCase()).replace(/\s(Da|De|Do|Das|Dos|E)(?=\s)/g,m=>m.toLowerCase());
+const acNomePessoa=d=>{if(d.papel==='dev')return pqNomeDev(d.chave);const c=acContato(d);return c&&c.nome?acNomeBonito(c.nome):acRotulo(d)};
+/* o WhatsApp pede o país na frente: número sem o 55 ganha o 55 */
+const acFone=t=>{t=String(t||'').replace(/\D/g,'');return t.length<=11?'55'+t:t};
+const acFoneTxt=t=>{t=String(t||'');const n=t.length>11?t.slice(-11):t;return n.length===11?'('+n.slice(0,2)+') '+n.slice(2,7)+'-'+n.slice(7):n.length===10?'('+n.slice(0,2)+') '+n.slice(2,6)+'-'+n.slice(6):t};
+/* o link pessoal de resposta: a página tratativas.html, na mesma pasta do portal, com a chave depois do # */
+const acLink=c=>c&&c.link?new URL('tratativas.html#'+c.link,location.href).href:'';
+const acQd=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+/* em que coluna do quadro a tratativa está */
+function acEtapa(a){
+  if(a.status==='resolvido'||a.status==='cancelado')return a.status;
+  if(acPend(a))return 'respondida';
+  if(a.status==='tratando')return 'tratando';
+  return a.enviadoEm?'enviada':'nova';
+}
+/* as tratativas abertas, juntas por pessoa. Quem recebe mais de uma pessoa aparece na lista de cada uma.
+   As do desenvolvedor ficam por último (ele vê no app). */
+function acPorPessoa(lista){
+  const g={},poe=(d,a,dev)=>{const k=d.papel+'|'+d.chave;(g[k]=g[k]||{k,d,dev:!!dev,acs:[]}).acs.push(a)};
+  lista.filter(pqAberto).forEach(a=>{
+    if(acGrupo(a)==='dev')return poe({papel:'dev',chave:a.devLogin||(PQD.porCod[a.cod]||{}).dev||''},a,true);
+    acDest(a).forEach(d=>poe(d,a));
+  });
+  const gr=x=>x.acs.filter(a=>acGrav(a)==='grave').length;
+  return Object.values(g).sort((x,y)=>x.dev-y.dev||gr(y)-gr(x)||y.acs.length-x.acs.length);
+}
+/* a mensagem para uma pessoa: o resumo por assunto, os casos mais urgentes e o link de resposta */
+function acMensagem(g,negrito,maximo){
+  const b=t=>negrito?'*'+t+'*':t,nome=acNomePessoa(g.d).split(' ')[0],link=acLink(acContato(g.d)),n=g.acs.length;
+  const ordem=a=>AC_GRAV[acGrav(a)][2]*10+(pqVencido(a)?0:1),graves=g.acs.filter(a=>acGrav(a)==='grave').length;
+  const temas={};g.acs.forEach(a=>{const t=String(a.titulo).replace(/\s*\(.*\)\s*$/,'');temas[t]=(temas[t]||0)+1});
+  const nomes=Object.keys(temas).sort((x,y)=>temas[y]-temas[x]);
+  const top=g.acs.slice().sort((x,y)=>ordem(x)-ordem(y)||String(x.prazo).localeCompare(String(y.prazo))).slice(0,maximo==null?5:maximo);
+  const l=['Olá, '+nome+'! Aqui é o RTM da BAND.',
+    'A pesquisa "'+(PQD.p?PQD.p.nome:'')+'" trouxe '+n+(n===1?' ponto de cliente':' pontos de clientes')+' para você tratar'+(graves?' ('+graves+(graves===1?' grave':' graves')+')':'')+'.','',b('Por assunto')];
+  nomes.slice(0,8).forEach(t=>l.push('• '+temas[t]+' · '+t));
+  if(nomes.length>8)l.push('• e mais '+(nomes.length-8)+' assuntos');
+  if(top.length){
+    l.push('',b(n>top.length?(top.length===1?'O mais urgente':'Os '+top.length+' mais urgentes'):n===1?'O cliente':'Os clientes'));
+    top.forEach(a=>{const c=PQD.porCod[a.cod]||{};
+      l.push('• '+(acGrav(a)==='grave'?'GRAVE · ':'')+a.cod+' '+(c.nome||'')+(c.rota?' (rota '+c.rota+')':'')+': '+a.titulo+(a.prazo?' · até '+a.prazo.split('-').reverse().slice(0,2).join('/'):''))});
+  }
+  l.push('');
+  if(link)l.push(b('Veja todos e responda por aqui, com a foto do que foi feito:'),link,'O link é só seu: não repasse.');
+  else l.push('Me responda por aqui o que foi feito em cada cliente, que eu dou baixa.');
+  l.push('Obrigado!');
+  return l.join('\n');
+}
+function acPlanilha(g){
+  pqCsv('tratativas-'+acNomePessoa(g.d).toLowerCase().replace(/[^a-z0-9]+/g,'-'),['Código','Cliente','Rota','Consultor','Gravidade','O que tratar','Prazo','Situação','Enviada em','Abriu o link em'],
+    g.acs.map(a=>{const c=PQD.porCod[a.cod]||{},p=acPes(a,g.d);return [a.cod,c.nome,c.rota,c.consultor,AC_GRAV[acGrav(a)][0],a.titulo,a.prazo?a.prazo.split('-').reverse().join('/'):'',PQ_STATUS[a.status]||a.status,
+      p.enviadoEm?new Date(p.enviadoEm).toLocaleDateString('pt-BR'):'',p.vistoEm?acQd(p.vistoEm):'']}));
+}
+/* abre o WhatsApp ou o e-mail com a mensagem pronta e, depois da confirmação, marca como enviada */
+async function acEnvia(k,canal){
+  const g=acPorPessoa(pqAcF()).find(x=>x.k===k);if(!g)return;
+  const c=acContato(g.d),n=g.acs.length;
+  if(canal==='planilha')return acPlanilha(g);
+  let msg=acMensagem(g,canal!=='email');
+  if(canal==='whatsapp'){
+    if(!c||!c.telefone)return toast('Esta pessoa está sem WhatsApp em Contatos do comercial');
+    window.open('https://wa.me/'+acFone(c.telefone)+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  }
+  if(canal==='email'){
+    if(!c||!c.email)return toast('Esta pessoa está sem e-mail em Contatos do comercial');
+    /* o programa de e-mail corta endereço comprido: a mensagem encolhe até caber */
+    const ini='mailto:'+c.email+'?subject='+encodeURIComponent('Pesquisa BAND: '+n+(n===1?' ponto de cliente':' pontos de clientes')+' para tratar')+'&body=';
+    for(const mx of [5,3,0]){msg=acMensagem(g,false,mx);if((ini+encodeURIComponent(msg)).length<=1900)break}
+    window.open(ini+encodeURIComponent(msg),'_self');
+  }
+  acPergunta(g,canal,msg);
+}
+/* depois de abrir o WhatsApp ou o e-mail: confirma na própria tela, com a mensagem à mão para copiar */
+function acPergunta(g,canal,msg){
+  const nome=acNomePessoa(g.d),ids=g.acs.map(a=>+a.id),n=ids.length,qt=n+(n===1?' tratativa':' tratativas');
+  $('folha').innerHTML='<div class="tt"><div><h2>'+(canal==='outro'?'Enviar por outro meio':'Enviou a mensagem para '+esc(nome)+'?')+'</h2><p>'+
+    (canal==='outro'?'Copie a mensagem, mande para '+esc(nome)+' por onde preferir e confirme aqui.'
+      :(canal==='whatsapp'?'O WhatsApp abriu em outra aba com a mensagem pronta.':'O programa de e-mail abriu com a mensagem pronta.')+' Depois de enviar, confirme aqui.')+
+    ' '+qt+' '+(n===1?'fica':'ficam')+' como enviada para '+esc(nome)+'. O prazo não muda.</p></div><button class="bt peq" id="fecha">Fechar</button></div>'+
+    '<div style="padding:14px 18px 18px">'+
+    '<div class="campo"><label>A mensagem</label><textarea id="acmsg" readonly style="min-height:230px">'+esc(msg)+'</textarea></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt escuro" id="acsim">Enviei: marcar '+qt+'</button>'+
+    '<button class="bt" id="accopia">Copiar a mensagem</button><button class="bt" id="acplan">Baixar a planilha</button><button class="bt" id="acnao">Não enviei</button></div></div>';
+  $('dlg').classList.add('on');$('fecha').onclick=$('acnao').onclick=fechaFicha;
+  $('acplan').onclick=()=>acPlanilha(g);
+  $('accopia').onclick=()=>acCopia(msg,'Mensagem copiada',$('acmsg'));
+  $('acsim').onclick=async()=>{const b=$('acsim');b.disabled=true;b.textContent='Marcando…';
+    try{
+      const j=await rpc('acompanhamentos_enviar',{p:{ids,papel:g.d.papel,chave:g.d.chave,para:nome,canal}});
+      fechaFicha();toast(j.marcados+(j.marcados===1?' tratativa marcada como enviada':' tratativas marcadas como enviadas'));
+      await pqRecarrega();
+    }catch(e){if(e.semSessao)return sessaoCaiu();toast('Não consegui marcar: '+e.message);b.disabled=false;b.textContent='Tentar de novo'}};
+}
+function acCopia(texto,aviso,campo){
+  if(campo&&campo.select)campo.select();
+  (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(texto):Promise.reject()).catch(()=>{
+    const t=campo||document.body.appendChild(Object.assign(document.createElement('textarea'),{value:texto}));t.select();document.execCommand('copy');if(!campo)t.remove();
+  }).then(()=>toast(aviso));
+}
+/* ---------- módulo: Contatos do comercial ---------- */
+const FCT={todos:false};
+function ctLinhas(){
+  const m={},poe=(papel,chave,daqui)=>{if(!chave)return;const k=papel+'|'+chave;m[k]=m[k]||{papel,chave,daqui:false};if(daqui)m[k].daqui=true};
+  AC_AREAS.forEach(a=>poe('area',a,true));
+  (PQD.cli||[]).forEach(c=>{poe('consultor',String(c.rota||'').trim(),true);poe('supervisor',acSemEsp(c.sv),true);poe('gerente',acSemEsp(c.gc),true)});
+  pqAcs().filter(pqAberto).forEach(a=>acDest(a).forEach(d=>poe(d.papel,d.chave,true)));
+  Object.values(CTD.mapa).forEach(c=>poe(c.papel,c.chave,c.papel==='area'));
+  const ab={};acPorPessoa(pqAcs()).forEach(g=>ab[g.k]=g.acs.length);
+  return Object.values(m).map(x=>Object.assign(x,{c:CTD.mapa[x.papel+'|'+x.chave]||{},abertas:ab[x.papel+'|'+x.chave]||0}));
+}
+function mContatos(){
+  const sub='O WhatsApp de quem trata os clientes e o link pessoal de resposta de cada um';
+  if(!CTD.estado){carregaContatos().then(()=>pintaMainSe('contatos')).catch(e=>{if(e.semSessao)sessaoCaiu()});
+    return cab('Contatos do comercial','Carregando…')+'<div class="corpo"><div class="carregando">Buscando a agenda</div></div>'}
+  if(CTD.estado==='sembanco')return cab('Contatos do comercial',sub)+'<div class="corpo"><div class="aviso"><b>Falta um passo no banco.</b> A agenda de contatos precisa do arquivo <b>sql/r08-contatos-e-envio.sql</b> rodado no SQL Editor do Supabase. Depois de rodar, clique em Atualizar.</div></div>';
+  if(CTD.estado==='erro')return cab('Contatos do comercial',sub)+'<div class="corpo"><div class="aviso">Não consegui ler a agenda: '+esc(CTD.erro)+'</div></div>';
+  const tudo=ctLinhas(),l=FCT.todos?tudo:tudo.filter(x=>x.daqui),agenda=Object.values(CTD.mapa),daPlan=agenda.filter(c=>c.origem==='planilha').length;
+  const corpo=['gerente','supervisor','consultor','area'].map(papel=>{
+    const xs=l.filter(x=>x.papel===papel).sort((a,b)=>b.abertas-a.abertas||a.chave.localeCompare(b.chave,'pt-BR',{numeric:true}));
+    if(!xs.length)return '';
+    return '<tr class="grp"><td colspan="7">'+AC_PAPEL[papel]+'</td></tr>'+xs.map(x=>{const c=x.c,tem=!!c.link;
+      return '<tr data-ct="'+esc(x.papel+'|'+x.chave)+'"><td><b>'+esc(acRotulo(x))+'</b><small>'+(c.origem==='planilha'?'da planilha':tem?'digitado':'sem contato')+'</small></td>'+
+      '<td><input data-k="nome" maxlength="80" placeholder="Nome da pessoa" value="'+esc(c.nome||'')+'"></td>'+
+      '<td><input data-k="telefone" inputmode="tel" maxlength="20" placeholder="62 99999-0000" value="'+esc(c.telefone?acFoneTxt(c.telefone):'')+'"></td>'+
+      '<td><input data-k="email" type="email" maxlength="120" placeholder="opcional" value="'+esc(c.email||'')+'"></td>'+
+      '<td>'+(tem?'<small>'+(c.vistoEm?'<b>abriu em '+acQd(c.vistoEm)+'</b> · '+fmt(c.aberturas)+(c.aberturas===1?' vez':' vezes'):'ainda não abriu')+'</small>'+
+        '<div class="bts"><button class="bt peq" data-ctlink>Copiar o link</button><button class="bt peq" data-ctnovo title="O link antigo para de abrir">Trocar o link</button></div>':'<small>salve o contato para ter o link</small>')+'</td>'+
+      '<td class="num">'+(x.abertas?'<b>'+fmt(x.abertas)+'</b>':'—')+'</td><td style="text-align:right"><button class="bt peq" data-ctsalva>Salvar</button></td></tr>'}).join('');
+  }).join('');
+  return cab('Contatos do comercial',sub)+'<div class="corpo">'+
+    '<div class="info"><b>Consultores, supervisores e gerentes vêm da planilha de clientes</b> (aba Estrutura Comercial): o programa <b>ferramentas/base/contatos.py</b> gera o arquivo e você importa aqui, a cada planilha nova. '+
+      'O consultor é achado pela <b>rota</b> do cliente. As <b>áreas de apoio</b> (Logística, Cadastro, Suporte) você preenche à mão e salva na linha. '+
+      'Cada pessoa tem um <b>link pessoal</b>: por ele ela vê as tratativas dela e responde com foto, sem usuário e senha. Quem troca de nome ou de telefone na planilha ganha link novo.</div>'+
+    '<div class="acdono"><button class="bt escuro peq" id="ctimp">Importar da planilha</button><input type="file" id="ctarq" accept=".json,application/json" hidden>'+
+      '<span style="font-size:13px;color:var(--ink2)">'+(agenda.length?fmt(agenda.length)+' na agenda ('+fmt(daPlan)+' da planilha)':'agenda vazia')+'</span>'+
+      '<button class="bt peq" id="cttodos" aria-pressed="'+FCT.todos+'" style="margin-left:auto">'+(FCT.todos?'Só os desta pesquisa':'Mostrar todos ('+fmt(tudo.length)+')')+'</button></div>'+
+    '<div class="cartao"><div class="rolagem" style="max-height:none"><table class="tab cttab"><thead><tr><th>De quem é</th><th>Nome da pessoa</th><th>WhatsApp</th><th>E-mail</th><th>Link de resposta</th><th class="num">Tratativas abertas</th><th></th></tr></thead><tbody>'+
+      (corpo||'<tr><td colspan="7" class="vazio">Abra uma pesquisa para ver quem trata os clientes dela.</td></tr>')+'</tbody></table></div></div></div>';
+}
+liga.contatos=()=>{
+  const erroCt=e=>{if(e.semSessao)return sessaoCaiu();toast(e.message)};
+  if($('cttodos'))$('cttodos').onclick=()=>{FCT.todos=!FCT.todos;pintaMain()};
+  if($('ctimp'))$('ctimp').onclick=()=>$('ctarq').click();
+  if($('ctarq'))$('ctarq').onchange=async ev=>{
+    const f=ev.target.files[0];if(!f)return;
+    try{
+      const j=JSON.parse(await f.text()),ls=j&&j.linhas;
+      if(!j||j.tipo!=='contatos-rtm'||!Array.isArray(ls)||!ls.length)throw new Error('Este não é o arquivo de contatos gerado pelo programa ferramentas/base/contatos.py.');
+      const n=p=>ls.filter(x=>x.papel===p).length;
+      if(!confirm('Importar os contatos da planilha'+(j.versao?' ('+j.versao+')':'')+'?\n\nRotas com consultor: '+n('consultor')+'\nSupervisões: '+n('supervisor')+'\nGerências: '+n('gerente')+'\n\n'+
+        'Quem mudou de nome ou de telefone ganha link novo (o antigo para de abrir). Quem saiu da planilha sai da agenda. As áreas de apoio não mudam.'))return;
+      const r=await rpc('contatos_importar',{p:{linhas:ls}});
+      await carregaContatos();toast('Importado: '+r.novos+' novos, '+r.mudaram+' mudaram, '+r.sairam+' saíram');pintaMain();
+    }catch(e){erroCt(e)}
+  };
+  document.querySelectorAll('tr[data-ct]').forEach(tr=>{
+    const i=tr.dataset.ct.indexOf('|'),papel=tr.dataset.ct.slice(0,i),chave=tr.dataset.ct.slice(i+1),c=CTD.mapa[tr.dataset.ct];
+    const b=tr.querySelector('[data-ctsalva]'),v=k=>tr.querySelector('[data-k="'+k+'"]').value.trim();
+    b.onclick=async()=>{
+      b.disabled=true;b.textContent='Salvando…';
+      try{await rpc('contato_salvar',{p:{papel,chave,nome:v('nome'),telefone:v('telefone'),email:v('email')}});await carregaContatos();toast('Contato salvo');pintaMain()}
+      catch(e){erroCt(e);b.disabled=false;b.textContent='Salvar'}
+    };
+    const bl=tr.querySelector('[data-ctlink]'),bn=tr.querySelector('[data-ctnovo]');
+    if(bl)bl.onclick=()=>acCopia(acLink(c),'Link copiado');
+    if(bn)bn.onclick=async()=>{
+      if(!confirm('Trocar o link de '+acNomePessoa({papel,chave})+'?\n\nO link antigo para de abrir na hora. Use quando o link foi parar na mão errada.'))return;
+      try{await rpc('contato_link_novo',{p:{papel,chave}});await carregaContatos();toast('Link trocado');pintaMain()}catch(e){erroCt(e)}
+    };
+  });
+};
 function pqAcF(){
   const cods=new Set(pqCliF().map(c=>c.cod)),q=FPQ.q.trim().toLowerCase();
   return pqAcs().filter(a=>{
     if(!cods.has(a.cod))return false;
+    if(FPQ.dono&&acGrupo(a)!==FPQ.dono)return false;
+    if(FPQ.grav&&acGrav(a)!==FPQ.grav)return false;
     if(FPQ.para&&a.para!==FPQ.para)return false;
     if(FPQ.nivel&&a.nivel!==FPQ.nivel)return false;
     if(FPQ.venc&&!pqVencido(a))return false;
@@ -2373,32 +3080,104 @@ function pqPrazoTxt(a){
   return d<0?['venceu há '+(-d)+(d===-1?' dia':' dias'),'venc']:d===0?['vence hoje','venc']:['vence em '+d+(d===1?' dia':' dias')+' · '+br,''];
 }
 function pqCartaoAc(a){
-  const c=PQD.porCod[a.cod]||{},nv=PQ_NIVEL[a.nivel]||PQ_NIVEL.normal,pz=pqPrazoTxt(a);
+  const c=PQD.porCod[a.cod]||{},gv=AC_GRAV[acGrav(a)],pz=pqPrazoTxt(a),g=acGrupo(a),ds=acDest(a),pend=acPend(a),vista=acVista(a);
+  const dev=resp=>resp.situacao==='devolvida';
+  const ult=acResp(a).slice(-1)[0];
   return '<button class="pqk '+esc(a.nivel)+'" data-cod="'+esc(a.cod)+'" data-ac="'+esc(a.id)+'">'+
-    '<span class="top"><span class="selo '+nv[1]+'">'+nv[0]+'</span><span class="pz '+pz[1]+'">'+pz[0]+'</span></span>'+
+    '<span class="top"><span class="selo '+gv[1]+'">'+gv[0]+'</span>'+(a.nivel==='oportunidade'?'<span class="selo v">Oportunidade</span>':'')+'<span class="pz '+pz[1]+'">'+pz[0]+'</span></span>'+
     '<b>'+esc(a.titulo)+'</b><span>'+esc(c.nome||'Cliente')+' · '+esc(a.cod)+'</span>'+
-    '<span>Rota '+esc(c.rota||'—')+(c.consultor?' · '+esc(c.consultor):'')+'</span>'+
-    '<span>Quem trata: <b>'+esc(a.para||'—')+'</b></span>'+(a.nota?'<span>'+esc(a.nota.length>90?a.nota.slice(0,90)+'…':a.nota)+'</span>':'')+'</button>';
+    '<span>Rota '+esc(c.rota||'—')+'</span>'+
+    '<span>'+(g==='dev'?'Do desenvolvedor: <b>'+esc(pqNomeDev(a.devLogin||c.dev||''))+'</b>':ds.length?'Recebe: <b>'+ds.map(d=>esc(acNomePessoa(d).split(' ')[0])).join(', ')+'</b>':'Sem responsável')+
+      (g==='com'&&acAtrasada(a)?' · subiu por atraso':'')+'</span>'+
+    (pend?'<span class="selo a env">Respondida por '+esc(acNomeBonito(pend.nome).split(' ')[0]||'alguém')+': conferir'+(pend.temFoto?' a foto':'')+'</span>'
+      :ult&&dev(ult)&&pqAberto(a)?'<span class="selo r env">Resposta devolvida</span>'
+      :vista&&pqAberto(a)?'<span class="selo v env">Abriu o link em '+acQd(vista)+'</span>'
+      :a.enviadoEm?'<span class="selo b env">Enviada em '+new Date(a.enviadoEm).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+(a.enviadoCanal==='whatsapp'?' · WhatsApp':a.enviadoCanal==='email'?' · e-mail':'')+'</span>':'')+
+    (a.nota?'<span>'+esc(a.nota.length>90?a.nota.slice(0,90)+'…':a.nota)+'</span>':'')+'</button>';
 }
 function pqAcTab(){
   const l=pqAcF(),ab=l.filter(pqAberto),venc=ab.filter(pqVencido);
   if(!pqAcs().length)return '<div class="info">Nenhum acompanhamento ainda. Eles nascem sozinhos quando uma resposta pede ação: cliente que quer cancelar, consultor que não aparece, entrega atrasada, pedido para conferir.</div>';
-  const peso=a=>(pqVencido(a)?0:10)+(PQ_NIVEL[a.nivel]||PQ_NIVEL.normal)[2];
-  const col=(st,tit)=>{const x=l.filter(a=>a.status===st);
-    x.sort(st==='resolvido'?(a,b)=>String(b.resolvidoEm||b.atualizadoEm).localeCompare(String(a.resolvidoEm||a.atualizadoEm)):(a,b)=>peso(a)-peso(b)||String(a.prazo).localeCompare(String(b.prazo)));
-    return '<div class="col"><h3>'+tit+'<span>'+x.length+'</span></h3>'+(x.slice(0,60).map(pqCartaoAc).join('')||'<div class="vazio" style="padding:18px 8px">Nada aqui.</div>')+
+  const peso=a=>AC_GRAV[acGrav(a)][2]*10+(pqVencido(a)?0:1);
+  /* cinco colunas: Nova (ninguém recebeu ainda), Enviada, Em tratativa, Respondida (falta conferir a prova) e Resolvida */
+  const col=(et,tit,dica)=>{const x=l.filter(a=>acEtapa(a)===et);
+    x.sort(et==='resolvido'?(a,b)=>String(b.resolvidoEm||b.atualizadoEm).localeCompare(String(a.resolvidoEm||a.atualizadoEm)):(a,b)=>peso(a)-peso(b)||String(a.prazo).localeCompare(String(b.prazo)));
+    return '<div class="col"><h3 title="'+dica+'">'+tit+'<span>'+x.length+'</span></h3>'+(x.slice(0,60).map(pqCartaoAc).join('')||'<div class="vazio" style="padding:18px 8px">Nada aqui.</div>')+
       (x.length>60?'<div class="vazio" style="padding:8px">e mais '+(x.length-60)+'. Use os filtros para achar.</div>':'')+'</div>'};
-  const porPara={};ab.forEach(a=>{const k=a.para||'—';porPara[k]=(porPara[k]||0)+1});
   const canc=l.filter(a=>a.status==='cancelado').length;
-  return '<div class="kpis">'+pqKpi(fmt(ab.length),'abertos ou em tratativa')+pqKpi(fmt(venc.length),'vencidos',venc.length?'v':'g')+
-      pqKpi(fmt(ab.filter(a=>a.nivel==='urgente').length),'urgentes',ab.some(a=>a.nivel==='urgente')?'v':'')+
-      pqKpi(fmt(ab.filter(a=>a.nivel==='oportunidade').length),'oportunidades','g')+
-      pqKpi(fmt(l.filter(a=>a.status==='resolvido').length),'resolvidos','a')+'</div>'+
-    (Object.keys(porPara).length?'<div class="info" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><b>Em aberto, por quem trata:</b>'+
-      Object.keys(porPara).sort((a,b)=>porPara[b]-porPara[a]).map(k=>'<span>'+esc(k)+' <b>'+porPara[k]+'</b></span>').join('')+
-      '<button class="bt peq" id="pqcsvac" style="margin-left:auto">Baixar planilha</button></div>':'')+
-    '<div class="kan">'+col('aberto','Aberto')+col('tratando','Em tratativa')+col('resolvido','Resolvido')+'</div>'+
+  /* de quem é e qual a gravidade */
+  const abertas=pqAcs().filter(pqAberto);
+  const chip=(attr,v,t,n,sel)=>'<button class="bt peq" '+attr+'="'+v+'" aria-pressed="'+((sel||'')===v)+'">'+t+' <b>'+fmt(n)+'</b></button>';
+  const donos='<div class="acdono" role="group" aria-label="De quem é"><b style="font-size:13px;color:var(--ink2)">De quem é:</b>'+
+    chip('data-acdono','','Todas',abertas.length,FPQ.dono)+['dev','com','area'].map(g=>chip('data-acdono',g,AC_GRUPO[g],abertas.filter(a=>acGrupo(a)===g).length,FPQ.dono)).join('')+
+    '<b style="font-size:13px;color:var(--ink2);margin-left:14px">Gravidade:</b>'+
+    chip('data-acgrav','','Todas',abertas.length,FPQ.grav)+Object.keys(AC_GRAV).map(g=>chip('data-acgrav',g,AC_GRAV[g][0],abertas.filter(a=>acGrav(a)===g).length,FPQ.grav)).join('')+
+    '<button class="bt peq" id="pqcsvac" style="margin-left:auto">Baixar planilha</button></div>';
+  /* para quem enviar: as abertas, juntas por pessoa, com os botões de envio */
+  const pode=CTD.estado==='ok',grupos=acPorPessoa(l);
+  const gravesSem=ab.filter(a=>acGrav(a)==='grave'&&acGrupo(a)!=='dev'&&acDest(a).some(d=>!acPes(a,d).enviadoEm)).length;
+  const enviar=grupos.length?'<div class="cartao"><div class="tt"><h2>Para quem enviar</h2><span>uma mensagem por pessoa, com o resumo e o link de resposta dela</span>'+
+      '<div class="acoes"><button class="bt peq" data-acabre="contatos">Contatos do comercial</button></div></div>'+
+      (CTD.estado==='sembanco'?'<div class="cc"><div class="aviso"><b>Falta um passo no banco para enviar.</b> Rode o arquivo <b>sql/r08-contatos-e-envio.sql</b> no SQL Editor do Supabase. Enquanto isso, as tratativas seguem funcionando como antes.</div></div>':'')+
+      (pode&&gravesSem?'<div class="cc"><div class="aviso"><b>'+fmt(gravesSem)+(gravesSem===1?' tratativa grave ainda não foi enviada':' tratativas graves ainda não foram enviadas')+'</b> para todos que recebem. Comece pelas linhas com graves.</div></div>':'')+
+      '<div class="rolagem" style="max-height:none"><table class="tab acenv"><thead><tr><th>Quem recebe</th><th class="num">Abertas</th><th class="num">Graves</th><th class="num">Não enviadas</th><th>Abriu o link</th><th class="num">Para conferir</th><th class="num">Vencidas</th><th></th></tr></thead><tbody>'+
+      grupos.map(g=>{const c=acContato(g.d),novas=g.acs.filter(a=>!acPes(a,g.d).enviadoEm).length,gr=g.acs.filter(a=>acGrav(a)==='grave').length,conf=g.acs.filter(acPend).length;
+        return '<tr data-ack="'+esc(g.k)+'"><td><b>'+esc(acNomePessoa(g.d))+'</b><small>'+(g.dev?'vê no app, na tela do cliente':esc(acRotulo(g.d))+' · '+(c&&c.telefone?esc(acFoneTxt(c.telefone)):c?'sem WhatsApp':'sem contato na agenda'))+'</small></td>'+
+          '<td class="num">'+fmt(g.acs.length)+'</td><td class="num"'+(gr?' style="color:var(--verm-esc);font-weight:800"':'')+'>'+fmt(gr)+'</td>'+
+          '<td class="num"'+(novas&&!g.dev?' style="font-weight:800"':'')+'>'+(g.dev?'—':fmt(novas))+'</td>'+
+          '<td><small>'+(g.dev?'—':c&&c.vistoEm?'<b>'+acQd(c.vistoEm)+'</b> · '+fmt(c.aberturas)+'×':novas<g.acs.length?'ainda não abriu':'—')+'</small></td>'+
+          '<td class="num"'+(conf?' style="font-weight:800"':'')+'>'+fmt(conf)+'</td>'+
+          '<td class="num"'+(g.acs.some(pqVencido)?' style="color:var(--verm-esc);font-weight:700"':'')+'>'+fmt(g.acs.filter(pqVencido).length)+'</td>'+
+          '<td><div class="bts">'+(g.dev?'':
+            (pode?'<button class="bt peq zap" data-acenv="whatsapp"'+(c&&c.telefone?'':' disabled title="Sem WhatsApp em Contatos do comercial"')+'>WhatsApp</button>'+
+              (c&&c.email?'<button class="bt peq" data-acenv="email">E-mail</button>':'')+
+              '<button class="bt peq" data-acenv="outro" title="Copiar a mensagem e mandar por onde preferir">Outro meio</button>':'<button class="bt peq" data-acenv="planilha">Planilha</button>'))+'</div></td></tr>'}).join('')+
+      '</tbody></table></div></div>':'';
+  const conferir=ab.filter(acPend).length,naoEnv=ab.filter(a=>acGrupo(a)!=='dev'&&!a.enviadoEm).length,graves=ab.filter(a=>acGrav(a)==='grave').length;
+  return '<div class="kpis">'+pqKpi(fmt(ab.length),'abertos ou em tratativa')+
+      pqKpi(fmt(graves),'graves',graves?'v':'')+
+      pqKpi(fmt(naoEnv),'do comercial e das áreas, ainda não enviados','a')+
+      pqKpi(fmt(conferir),'respondidos, para você conferir a prova',conferir?'a':'')+
+      pqKpi(fmt(venc.length),'vencidos',venc.length?'v':'g')+
+      pqKpi(fmt(l.filter(a=>a.status==='resolvido').length),'resolvidos','g')+'</div>'+
+    donos+enviar+
+    '<div class="kan k5">'+col('nova','Nova','Ninguém recebeu ainda')+col('enviada','Enviada','Enviada e sem resposta')+
+      col('tratando','Em tratativa','Alguém está tratando')+col('respondida','Respondida','A pessoa respondeu: falta você conferir a prova')+col('resolvido','Resolvida','Resolvida')+'</div>'+
     (canc?'<div class="info">'+canc+(canc===1?' acompanhamento foi cancelado':' acompanhamentos foram cancelados')+' (a resposta foi corrigida no app, ou você cancelou). Eles continuam na planilha.</div>':'');
+}
+/* na ficha: a gravidade, quem recebe (enviada, abriu o link) e as respostas com a prova */
+function acFichaDono(a){
+  const gv=AC_GRAV[acGrav(a)],g=acGrupo(a),ds=acDest(a),rs=acResp(a),rot={pendente:['Para conferir','a'],aceita:['Aceita','v'],devolvida:['Devolvida','r']};
+  let h='<p style="margin:2px 0 8px;font-size:12.5px;color:var(--ink2)"><b>'+AC_GRUPO[g]+'</b>'+
+    (g==='dev'?' · '+esc(pqNomeDev(a.devLogin||(PQD.porCod[a.cod]||{}).dev||''))+' vê no app, na tela do cliente':g==='com'?' · recebe: '+gv[3]+(acAtrasada(a)?', e subiu um degrau por atraso':''):'')+'</p>';
+  if(ds.length)h+='<ul class="acrec">'+ds.map(d=>{const p=acPes(a,d),c=acContato(d);
+    return '<li><b>'+esc(acNomePessoa(d))+'</b> <small>'+esc(acRotulo(d))+(c?'':' · sem contato na agenda')+'</small><span>'+
+      (p.enviadoEm?'enviada em '+acQd(p.enviadoEm)+' por '+(AC_CANAL[p.canal]||'outro meio'):'ainda não enviada')+
+      (p.vistoEm?' · <b>abriu o link em '+acQd(p.vistoEm)+'</b>':p.enviadoEm?' · ainda não abriu o link':'')+'</span></li>'}).join('')+'</ul>';
+  if(rs.length)h+='<div class="acresp">'+rs.map(r=>'<div class="acr" data-resp="'+esc(r.id)+'"><div class="top"><span><b>'+esc(acNomeBonito(r.nome)||r.chave)+'</b> respondeu em '+acQd(r.em)+'</span>'+
+      '<span class="selo '+rot[r.situacao][1]+'">'+rot[r.situacao][0]+'</span></div><p>'+esc(r.texto)+'</p>'+
+      (r.temFoto?'<button class="bt peq" data-respfoto="'+esc(r.id)+'">Ver a foto</button><div class="acfoto"></div>':'<small>Sem foto.</small>')+
+      (r.situacao==='devolvida'?'<small>Você devolveu: '+esc(r.motivo)+'</small>':'')+
+      (r.situacao==='pendente'&&pqAberto(a)?'<div class="acconf"><button class="bt escuro peq" data-respok="'+esc(r.id)+'">Aceitar e resolver</button>'+
+        '<input data-respmot maxlength="300" placeholder="Para devolver, diga o que faltou"><button class="bt peq" data-respnao="'+esc(r.id)+'">Devolver</button></div>':'')+'</div>').join('')+'</div>';
+  return h;
+}
+/* os botões das respostas, dentro da ficha do cliente */
+function acFichaLiga(cod){
+  const erroR=e=>{if(e.semSessao)return sessaoCaiu();toast(e.message)};
+  document.querySelectorAll('#folha [data-respfoto]').forEach(b=>b.onclick=async()=>{
+    const cx=b.nextElementSibling;b.disabled=true;b.textContent='Buscando a foto…';
+    try{const j=await rpc('resposta_foto',{p_id:+b.dataset.respfoto});cx.innerHTML='<img alt="Foto enviada como prova" src="data:'+esc(j.tipo||'image/jpeg')+';base64,'+esc(j.foto)+'">';b.remove()}
+    catch(e){erroR(e);b.disabled=false;b.textContent='Ver a foto'}});
+  const confere=async(b,id,aceita,motivo)=>{
+    b.disabled=true;
+    try{await rpc('resposta_conferir',{p:{id,aceita,motivo:motivo||''}});toast(aceita?'Prova aceita: tratativa resolvida':'Resposta devolvida');await pqRecarrega();if($('dlg').classList.contains('on'))abrePq(cod)}
+    catch(e){erroR(e);b.disabled=false}};
+  document.querySelectorAll('#folha [data-respok]').forEach(b=>b.onclick=()=>confere(b,+b.dataset.respok,true));
+  document.querySelectorAll('#folha [data-respnao]').forEach(b=>b.onclick=()=>{
+    const m=b.parentNode.querySelector('[data-respmot]').value.trim();
+    if(m.length<3){toast('Para devolver, escreva o que faltou');b.parentNode.querySelector('[data-respmot]').focus();return}
+    confere(b,+b.dataset.respnao,false,m)});
 }
 /* a ficha do cliente: os acompanhamentos dele, para tratar, e todas as respostas */
 function abrePq(cod,foco){
@@ -2411,8 +3190,8 @@ function abrePq(cod,foco){
     '<br>'+esc([c.seg,c.bairro,c.cidade].filter(Boolean).join(' · '))+'</p></div><button class="bt peq" id="fecha">Fechar</button></div>'+
     '<datalist id="pqparas">'+paras.map(p=>'<option value="'+esc(p)+'">').join('')+'</datalist>';
   h+=acs.map(a=>{const nv=PQ_NIVEL[a.nivel]||PQ_NIVEL.normal,pz=pqPrazoTxt(a),hi=a.historico||[];
-    return '<div class="pqac '+esc(a.nivel)+'" data-acid="'+esc(a.id)+'"><div class="top"><span class="selo '+nv[1]+'">'+nv[0]+'</span><span class="pz '+pz[1]+'">'+pz[0]+'</span></div>'+
-      '<h3>'+esc(a.titulo)+'</h3>'+
+    return '<div class="pqac '+esc(a.nivel)+'" data-acid="'+esc(a.id)+'"><div class="top"><span><span class="selo '+AC_GRAV[acGrav(a)][1]+'">'+AC_GRAV[acGrav(a)][0]+'</span>'+(a.nivel==='oportunidade'?' <span class="selo '+nv[1]+'">'+nv[0]+'</span>':'')+'</span><span class="pz '+pz[1]+'">'+pz[0]+'</span></div>'+
+      '<h3>'+esc(a.titulo)+'</h3>'+acFichaDono(a)+
       '<div class="seg3" role="group" aria-label="Situação">'+Object.keys(PQ_STATUS).map(s=>'<button data-st="'+s+'" aria-pressed="'+(a.status===s)+'">'+PQ_STATUS[s]+'</button>').join('')+'</div>'+
       '<div class="duas" style="margin-top:10px"><div class="campo"><label>Quem trata</label><input data-k="para" list="pqparas" maxlength="60" value="'+esc(a.para)+'"></div>'+
       '<div class="campo"><label>Prazo</label><input data-k="prazo" type="date" value="'+esc(a.prazo)+'"></div></div>'+
@@ -2430,7 +3209,7 @@ function abrePq(cod,foco){
       (r.gps_lat!=null?linha('Onde respondeu','<a href="https://www.google.com/maps?q='+(+r.gps_lat)+','+(+r.gps_lon)+'" target="_blank" rel="noopener">abrir no mapa</a>'):'')+'</dl>';
   }else h+='<div class="vazio">Este cliente ainda não foi respondido.</div>';
   $('folha').innerHTML=h;$('dlg').classList.add('on');$('fecha').onclick=fechaFicha;
-  pqLigaFotos($('folha'));
+  pqLigaFotos($('folha'));acFichaLiga(cod);
   $('folha').querySelectorAll('.pqac[data-acid]').forEach(box=>{
     box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>box.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b)));
     box.querySelector('[data-salva]').onclick=()=>pqSalvaAc(box.dataset.acid,box);
@@ -2659,6 +3438,10 @@ liga.pesquisa=()=>{
   m.querySelectorAll('[data-cod]').forEach(e=>e.onclick=()=>abrePq(e.dataset.cod,e.dataset.ac||null));
   pqLigaFotos(m);   /* as fotos das perguntas de foto: o link de cada uma é pedido agora */
   m.querySelectorAll('tr[data-cons]').forEach(tr=>tr.onclick=()=>{FPQ.cons=FPQ.cons===tr.dataset.cons?'':tr.dataset.cons;pintaMain();m.scrollTop=0});
+  m.querySelectorAll('[data-acdono]').forEach(b=>b.onclick=()=>{FPQ.dono=b.dataset.acdono;pintaMain()});
+  m.querySelectorAll('[data-acgrav]').forEach(b=>b.onclick=()=>{FPQ.grav=b.dataset.acgrav;pintaMain()});
+  m.querySelectorAll('[data-acabre]').forEach(b=>b.onclick=()=>ir(b.dataset.acabre));
+  m.querySelectorAll('tr[data-ack] [data-acenv]').forEach(b=>b.onclick=()=>acEnvia(b.closest('tr').dataset.ack,b.dataset.acenv));
   if($('pqcsvresp'))$('pqcsvresp').onclick=pqBaixaRespostas;
   if($('pqcsvac'))$('pqcsvac').onclick=pqBaixaAcomp;
   if($('pqvolta'))$('pqvolta').onclick=()=>{PQD.sel=null;FPQ.aba='res';pqRecarrega(true)};
@@ -2773,7 +3556,7 @@ function buscaSozinho(){
   if(!SESSAO||document.hidden||!EU||BUSCANDO)return;
   BUSCANDO=true;
   carregaVisitas().then(()=>{pintaLado();
-      if(['visitas','aovivo','desemp','funil','conc'].includes(MOD)&&!$('dlg').classList.contains('on')&&!['INPUT','SELECT'].includes(document.activeElement.tagName))pintaMain()})
+      if(['visitas','aovivo','desemp','funil','conc','sala'].includes(MOD)&&!$('dlg').classList.contains('on')&&!['INPUT','SELECT'].includes(document.activeElement.tagName))pintaMain()})
     .catch(e=>{if(e&&e.semSessao)return sessaoCaiu();D.falha=true;const s=$('avselo');if(s)s.outerHTML=avSelo()})
     .then(()=>{BUSCANDO=false});
 }
@@ -2781,7 +3564,7 @@ setInterval(()=>{BUSCA_N++;if(MOD==='aovivo'||BUSCA_N%2===0)buscaSozinho()},3000
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-(D.quando||0)>10000)buscaSozinho()});
 /* a pesquisa também se atualiza sozinha; a tela só é refeita se chegou coisa nova e ninguém está mexendo nela */
 setInterval(()=>{if(SESSAO&&!document.hidden&&EU&&PQD.estado==='ok')carregaPesquisa().then(()=>{if(!PQD.mudou)return;pintaLado();
-  if(MOD==='pesquisa'&&FPQ.aba!=='camp'&&!$('dlg').classList.contains('on')&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))pintaMain()}).catch(()=>{})},60000);
+  if(((MOD==='pesquisa'&&FPQ.aba!=='camp')||MOD==='sala')&&!$('dlg').classList.contains('on')&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))pintaMain()}).catch(()=>{})},60000);
 (async function(){
   if(!SESSAO)return telaEntrada();
   try{const q=await rpc('quem_sou');if(q.papel!=='coordenador')throw new Error('Esta conta não é de coordenador.');EU=q;abreApp()}

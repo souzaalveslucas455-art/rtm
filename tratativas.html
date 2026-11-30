@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1F2023">
+<link rel="icon" href="icon-192.png">
+<title>Tratativas de clientes · BAND</title>
+<style>
+:root{--fundo:#F3F4F6;--cartao:#fff;--ink:#1F2023;--ink2:#5B616B;--linha:#E3E5E9;--verm:#E4002B;--verm-esc:#B80022;--amar:#B97A00;--amar-f:#FFF4D6;--verde:#12805C;--verde-f:#E3F5EE;--azul:#1D4ED8;--azul-f:#E6EEFF;--verm-f:#FDE7EB;--cinza-f:#EEF0F3}
+@media(prefers-color-scheme:dark){:root{--fundo:#15161A;--cartao:#1F2126;--ink:#F2F3F5;--ink2:#A7ADB7;--linha:#33363D;--verm-f:#4A1620;--amar-f:#40320F;--amar:#F0B93A;--verde-f:#143A2D;--verde:#5AD1A4;--azul-f:#1B2A52;--azul:#8FB0FF;--cinza-f:#2A2D33;--verm-esc:#FF6B81}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:#1F2023;color:#fff;padding:16px 16px 18px;padding-top:calc(16px + env(safe-area-inset-top))}
+header .l{display:flex;gap:12px;align-items:center;max-width:720px;margin:0 auto}
+header .bd{width:42px;height:42px;border-radius:11px;background:var(--verm);display:grid;place-items:center;font-weight:800;letter-spacing:.5px;flex:none}
+header h1{margin:0;font-size:18px;line-height:1.2}
+header p{margin:2px 0 0;font-size:13px;color:#C9CDD3}
+main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
+.resumo{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.resumo button{border:1px solid var(--linha);background:var(--cartao);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:600}
+.resumo button[aria-pressed=true]{background:var(--ink);color:var(--fundo);border-color:var(--ink)}
+.cx{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;margin:0 0 10px;border-left:5px solid var(--linha)}
+.cx.grave{border-left-color:var(--verm)}.cx.media{border-left-color:#E0A100}.cx.simples{border-left-color:#9AA1AC}
+.cx .top{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.selo{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.selo.grave{background:var(--verm-f);color:var(--verm-esc)}.selo.media{background:var(--amar-f);color:var(--amar)}.selo.simples{background:var(--cinza-f);color:var(--ink2)}
+.selo.ok{background:var(--verde-f);color:var(--verde)}.selo.esp{background:var(--azul-f);color:var(--azul)}
+.pz{font-size:12.5px;color:var(--ink2)}.pz.venc{color:var(--verm-esc);font-weight:700}
+.cx h2{margin:0 0 4px;font-size:16px;line-height:1.3}
+.cx .cli{font-weight:600}.cx .onde{font-size:13px;color:var(--ink2)}
+.ant{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--cinza-f);font-size:13.5px}
+.ant.dev{background:var(--verm-f)}.ant b{display:block;margin-bottom:2px}.ant p{margin:0;white-space:pre-wrap}
+.bt{border:0;border-radius:11px;padding:12px 16px;font:inherit;font-weight:700;background:var(--ink);color:var(--fundo);width:100%;margin-top:10px}
+.bt.sec{background:transparent;color:var(--ink);border:1px solid var(--linha)}
+.bt:disabled{opacity:.55}
+.form{margin-top:10px;display:grid;gap:8px}
+.form label{font-size:13px;font-weight:700}
+.form textarea{width:100%;min-height:110px;border:1px solid var(--linha);border-radius:11px;padding:11px;font:inherit;background:var(--cartao);color:var(--ink);resize:vertical}
+.foto{border:1.5px dashed var(--linha);border-radius:11px;padding:12px;text-align:center;font-size:13.5px;color:var(--ink2)}
+.foto img{max-width:100%;max-height:260px;border-radius:9px;display:block;margin:0 auto 8px}
+.foto input{display:none}
+.foto span{display:inline-block;border:1px solid var(--linha);border-radius:10px;padding:9px 14px;font-weight:700;color:var(--ink);background:var(--cartao)}
+.msg{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:22px 16px;text-align:center;color:var(--ink2)}
+.msg b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.erro{color:var(--verm-esc);font-size:13.5px;font-weight:600}
+footer{max-width:720px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--ink2);text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F2023;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header><div class="l"><div class="bd">BD</div><div><h1>Tratativas de clientes</h1><p id="quem">Pesquisa com clientes BAND · RTM</p></div></div></header>
+<main id="main"><div class="msg"><b>Abrindo…</b>Buscando as suas tratativas.</div></main>
+<footer>Este link é pessoal: mostra só as tratativas de quem recebeu. Não repasse.<br>Dúvida? Fale com o RTM do Comercial.</footer>
+<div id="toast" role="status"></div>
+<script>
+/* Página de resposta das tratativas (Band Desenvolvedores, portal 1.7.0).
+   Quem abre não tem usuário e senha: a chave pessoal vem depois do # no endereço e é a única
+   coisa que identifica a pessoa. A página só chama duas funções do banco (arquivo r08):
+   link_abrir (lista as tratativas daquela pessoa e registra a abertura) e link_responder
+   (grava o que foi feito e a foto). A chave do Supabase aqui é a publicável, feita para ficar à vista. */
+const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
+const PERFIL='rtm';
+const CHAVE=(location.hash||'').replace(/^#/,'').trim().toLowerCase();
+const GRAV={grave:'Grave',media:'Média',simples:'Simples'};
+const PAPEL={consultor:'consultor de vendas',supervisor:'supervisão',gerente:'gerência',area:'área de apoio'};
+const E={lista:[],pessoa:null,filtro:'fazer',aberta:null,fotos:{}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+let tToast=null;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tToast);tToast=setTimeout(()=>e.classList.remove('on'),3800)}
+async function chama(nome,args){
+  let r;
+  try{r=await fetch(SUPA.url+'/rest/v1/rpc/'+nome,{method:'POST',headers:{apikey:SUPA.chave,'Content-Type':'application/json','Content-Profile':PERFIL,'Accept-Profile':PERFIL},body:JSON.stringify(args||{})})}
+  catch(e){throw new Error('Sem conexão com a internet. Tente de novo.')}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error((j&&(j.message||j.error))||'Não consegui falar com o servidor ('+r.status+').');
+  return j;
+}
+const nomeBonito=n=>String(n||'').toLowerCase().replace(/(^|\s)(\S)/g,(m,e,l)=>e+l.toUpperCase()).replace(/\s(Da|De|Do|Das|Dos|E)(?=\s)/g,m=>m.toLowerCase());
+const dm=d=>d?d.split('-').reverse().slice(0,2).join('/'):'';
+const qd=t=>t?new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+function hojeIso(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function prazoTxt(t){
+  if(!t.prazo)return ['sem prazo',''];
+  const d=Math.round((new Date(t.prazo+'T12:00:00')-new Date(hojeIso()+'T12:00:00'))/86400000);
+  return d<0?['venceu há '+(-d)+(d===-1?' dia':' dias'),'venc']:d===0?['vence hoje','venc']:['até '+dm(t.prazo),''];
+}
+const pendente=t=>(t.respostas||[]).some(r=>r.situacao==='pendente');
+const ultima=t=>(t.respostas||[]).slice(-1)[0]||null;
+function cartao(t){
+  const pz=prazoTxt(t),esp=pendente(t),u=ultima(t),aberta=E.aberta===t.id,f=E.fotos[t.id];
+  let h='<article class="cx '+esc(t.grav)+'" data-id="'+esc(t.id)+'"><div class="top"><span class="selo '+esc(t.grav)+'">'+(GRAV[t.grav]||'')+'</span>'+
+    (esp?'<span class="selo esp">Respondida: aguardando o RTM</span>':'<span class="pz '+pz[1]+'">'+pz[0]+'</span>')+'</div>'+
+    '<h2>'+esc(t.titulo)+'</h2><div class="cli">'+esc(t.cliente)+' · '+esc(t.cod)+'</div>'+
+    '<div class="onde">'+esc(['Rota '+(t.rota||'—'),t.bairro,t.cidade].filter(Boolean).join(' · '))+'</div>';
+  (t.respostas||[]).forEach(r=>{h+='<div class="ant'+(r.situacao==='devolvida'?' dev':'')+'"><b>'+esc(nomeBonito(r.nome)||'Resposta')+' · '+qd(r.em)+(r.temFoto?' · com foto':'')+
+    (r.situacao==='devolvida'?' · devolvida pelo RTM':'')+'</b><p>'+esc(r.texto)+'</p>'+(r.situacao==='devolvida'&&r.motivo?'<p><b>O que faltou:</b>'+esc(r.motivo)+'</p>':'')+'</div>'});
+  if(!esp){
+    if(aberta)h+='<div class="form"><label for="tx'+t.id+'">O que foi feito</label><textarea id="tx'+t.id+'" maxlength="1000" placeholder="Ex.: visitei o cliente hoje, conferi o pedido e combinei a troca para quinta."></textarea>'+
+      '<label class="foto">'+(f?'<img alt="Foto escolhida" src="'+f+'">':'')+'<input type="file" accept="image/*" capture="environment" data-foto="'+esc(t.id)+'">'+
+      '<span>'+(f?'Trocar a foto':'Tirar ou escolher a foto')+'</span><br>'+(t.grav==='grave'?'Nesta tratativa a foto é obrigatória.':'A foto ajuda a comprovar o que foi feito.')+'</label>'+
+      '<div class="erro" id="er'+t.id+'"></div><button class="bt" data-envia="'+esc(t.id)+'">Enviar a resposta</button><button class="bt sec" data-fecha="1">Agora não</button></div>';
+    else h+='<button class="bt" data-abre="'+esc(t.id)+'">'+(u&&u.situacao==='devolvida'?'Responder de novo':'Responder')+'</button>';
+  }
+  return h+'</article>';
+}
+function pinta(){
+  const fazer=E.lista.filter(t=>!pendente(t)),esp=E.lista.filter(pendente),l=E.filtro==='esp'?esp:fazer;
+  const n=g=>fazer.filter(t=>t.grav===g).length;
+  $('quem').textContent=E.pessoa?'Olá, '+(nomeBonito(E.pessoa.nome).split(' ')[0]||'tudo bem')+' · '+(PAPEL[E.pessoa.papel]||''):'';
+  let h='<div class="resumo"><button data-f="fazer" aria-pressed="'+(E.filtro==='fazer')+'">Para responder · '+fazer.length+'</button>'+
+    '<button data-f="esp" aria-pressed="'+(E.filtro==='esp')+'">Aguardando o RTM · '+esp.length+'</button></div>';
+  if(E.filtro==='fazer'&&fazer.length)h+='<p class="onde" style="margin:0 2px 10px;color:var(--ink2);font-size:13px">'+[n('grave')?n('grave')+(n('grave')===1?' grave':' graves'):'',n('media')?n('media')+(n('media')===1?' média':' médias'):'',n('simples')?n('simples')+(n('simples')===1?' simples':' simples'):''].filter(Boolean).join(' · ')+'. As graves vêm primeiro.</p>';
+  h+=l.map(cartao).join('')||'<div class="msg"><b>'+(E.filtro==='esp'?'Nada aguardando.':'Nada para responder.')+'</b>'+(E.filtro==='esp'?'As respostas que você mandar aparecem aqui até o RTM conferir.':'Você está em dia. Obrigado!')+'</div>';
+  $('main').innerHTML=h;
+  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{E.filtro=b.dataset.f;E.aberta=null;pinta()});
+  document.querySelectorAll('[data-abre]').forEach(b=>b.onclick=()=>{E.aberta=+b.dataset.abre;pinta();const x=$('tx'+E.aberta);if(x)x.focus()});
+  document.querySelectorAll('[data-fecha]').forEach(b=>b.onclick=()=>{E.aberta=null;pinta()});
+  document.querySelectorAll('[data-foto]').forEach(i=>i.onchange=async()=>{
+    const id=+i.dataset.foto,tx=$('tx'+id),guardado=tx?tx.value:'';
+    try{E.fotos[id]=await encolhe(i.files[0])}catch(e){toast(e.message)}
+    pinta();const novo=$('tx'+id);if(novo)novo.value=guardado});
+  document.querySelectorAll('[data-envia]').forEach(b=>b.onclick=()=>envia(+b.dataset.envia,b));
+}
+/* a foto do celular tem vários megas: vira um JPEG de até 1280 pontos de lado, com menos de 500 KB */
+function encolhe(arq){
+  return new Promise((ok,falha)=>{
+    if(!arq)return falha(new Error('Nenhuma foto escolhida.'));
+    const url=URL.createObjectURL(arq),im=new Image();
+    im.onerror=()=>{URL.revokeObjectURL(url);falha(new Error('Não consegui abrir esta foto. Tente outra.'))};
+    im.onload=()=>{
+      URL.revokeObjectURL(url);
+      let saida='';
+      for(const [lado,q] of [[1280,.72],[1024,.6],[800,.5]]){
+        const k=Math.min(1,lado/Math.max(im.width,im.height)),c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+        c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        saida=c.toDataURL('image/jpeg',q);
+        if(saida.length<=690000)break;
+      }
+      if(saida.length>690000)return falha(new Error('A foto ficou grande demais. Tente outra.'));
+      ok(saida);
+    };
+    im.src=url;
+  });
+}
+async function envia(id,b){
+  const t=E.lista.find(x=>x.id===id),tx=$('tx'+id).value.trim(),er=$('er'+id),f=E.fotos[id]||'';
+  er.textContent='';
+  if(tx.length<5){er.textContent='Escreva o que foi feito.';$('tx'+id).focus();return}
+  if(t.grav==='grave'&&!f){er.textContent='Nesta tratativa a foto é obrigatória.';return}
+  b.disabled=true;b.textContent='Enviando…';
+  try{
+    await chama('link_responder',{p:{chave:CHAVE,id,texto:tx,foto:f?f.slice(f.indexOf(',')+1):''}});
+    delete E.fotos[id];E.aberta=null;toast('Resposta enviada. O RTM vai conferir.');
+    await carrega();
+  }catch(e){er.textContent=e.message;b.disabled=false;b.textContent='Enviar a resposta'}
+}
+async function carrega(){
+  const j=await chama('link_abrir',{p_chave:CHAVE});
+  E.lista=j.tratativas||[];E.pessoa=j.pessoa||null;pinta();
+}
+(async()=>{
+  if(!/^[0-9a-f]{32}$/.test(CHAVE)){$('main').innerHTML='<div class="msg"><b>Link incompleto.</b>Abra de novo pelo link que o RTM mandou para você.</div>';return}
+  try{await carrega()}
+  catch(e){$('main').innerHTML='<div class="msg"><b>Não deu para abrir.</b>'+esc(e.message)+'</div>'}
+})();
+</script>
+</body>
+</html>
