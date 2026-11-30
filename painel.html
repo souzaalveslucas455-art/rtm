@@ -625,7 +625,7 @@ body.teste .cab{top:0}
 <div id="moldura" class="esc"><iframe id="mapaif" title="Mapa de oportunidade"></iframe></div>
 <div id="dlg" role="dialog" aria-modal="true"><div class="folha" id="folha"></div></div>
 <div id="toast" role="status"></div>
-<input type="file" id="arqBase" accept=".gz,.json,application/gzip,application/json" class="esc">
+<input type="file" id="arqBase" accept=".xlsx,.gz,.json,application/gzip,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="esc">
 
 <script>
 /* ============================================================================
@@ -634,7 +634,7 @@ body.teste .cab{top:0}
    o que protege os dados é o login do coordenador e as regras do banco.
    Tudo o que este painel guarda no navegador usa chaves com o prefixo rtm_painel_.
    ============================================================================ */
-const VERSAO='1.9.0';
+const VERSAO='1.10.0';
 const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
 const K_SESSAO='rtm_painel_sessao',K_EMAIL='rtm_painel_email';
 /* Portal de teste: o mesmo painel aberto com "?teste" no endereço. Lê e grava na pasta "rtm_teste"
@@ -866,24 +866,308 @@ async function carregaBase(forcar){
      "Abrindo a base de clientes…" para sempre */
   if(MOD==='frentes'&&FRD.nova)pintaMain();
 }
+/* ---------------- montar a base nova a partir da planilha de clientes, no próprio navegador ----------------
+   É a mesma conta do programa ferramentas/base/monta_base.py, passo a passo, para o resultado sair igual
+   (conferido arquivo contra arquivo; ver o diário de 30/11/2026). Mudou a regra num, mudar no outro.
+   A parte da Receita (R) é mantida; só mudam as marcas que dependem dos clientes. Além da planilha nova,
+   a conta precisa da "origem": o resumo da planilha que gerou a base em uso (o bairro como vinha escrito,
+   o CNPJ, a razão social...). A origem fica na pasta privada rtm-base, em origem.json.gz. */
+const BASE_DIAS=['Seg','Ter','Qua','Qui','Sex'];
+const BASE_PREF=new Set(['SETOR','SET','ST','VILA','VL','JARDIM','JD','JDIM','JARD','BAIRRO','BRO','PARQUE','PQ','PRQ','RESIDENCIAL','RES','RESID','CONJUNTO','CONJ','CJ','LOTEAMENTO','LOT','CHACARA','CHACARAS','CH','CONDOMINIO','COND','NUCLEO','CIDADE']);
+const BASE_CAMPOS=['cod','cidade','bairro','ecnpj','doc','razao','fant','nome','canal','gc','rota','cad'];
+const BASE_COLUNAS=['Cod. Cliente','Latitude','Longitude','CNPJ/CPF','CLASS.','Rota','Bairro','Cidade','Segmento','Nome Fantasia','Razão Social','Gerencia Comercial','Supervisor','Segmentação de Rota','Nome Consultor','Dia de Visita','Canal Cliente','Data Cadastro'];
+/* o valor de uma célula escrito como o programa escreveria (célula vazia = "None") */
+const basePy=v=>v===undefined||v===null?'None':v===true?'True':v===false?'False':String(v);
+const baseOu=v=>v===undefined||v===null||v===''||v===0||v===false?'':basePy(v);
+const basePal=s=>s.split(/\s+/).filter(Boolean);
+/* sem acento, em maiúsculas e com um espaço só entre as palavras */
+const baseNorm=v=>basePal(baseOu(v).normalize('NFD').replace(/\p{Mn}/gu,'').toUpperCase()).join(' ');
+/* arredondar como o programa: no meio exato, vai para o par */
+const baseRint=x=>{const f=Math.floor(x),d=x-f;return d===0.5?(f%2===0?f:f+1):Math.round(x)};
+const baseRound=(x,n)=>Number(x.toFixed(n));
+const baseRad=x=>x*(Math.PI/180);
+function baseKm(la1,lo1,la2,lo2){
+  la1=baseRad(la1);lo1=baseRad(lo1);la2=baseRad(la2);lo2=baseRad(lo2);
+  const a=Math.sin((la2-la1)/2),b=Math.sin((lo2-lo1)/2),h=a*a+Math.cos(la1)*Math.cos(la2)*(b*b);
+  return 6371.0088*2*Math.asin(Math.sqrt(h));
+}
+/* o menor polígono que envolve os pontos */
+function baseHull(pts){
+  const vis=new Set(),u=[];pts.forEach(p=>{const k=p[0]+','+p[1];if(!vis.has(k)){vis.add(k);u.push(p)}});
+  u.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  if(u.length<=2)return u;
+  const cross=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];
+  for(const p of u){while(lo.length>=2&&cross(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
+  for(let i=u.length-1;i>=0;i--){const p=u[i];while(up.length>=2&&cross(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
+  return lo.slice(0,-1).concat(up.slice(0,-1));
+}
+function baseDentro(x,y,poly){
+  let ins=false;const n=poly.length;
+  for(let i=0;i<n;i++){const x1=poly[i][0],y1=poly[i][1],x2=poly[(i+1)%n][0],y2=poly[(i+1)%n][1];
+    if((y1>y)!==(y2>y)&&x<(x2-x1)*(y-y1)/(y2-y1)+x1)ins=!ins}
+  return ins;
+}
+/* as linhas da aba "Base de Clientes Ativos": acha o cabeçalho e devolve, por cliente, a linha e o código */
+function basePlanilha(linhas){
+  const cheias=r=>r.reduce(s=>s+1,0);
+  const ci=linhas.slice(0,20).findIndex(r=>cheias(r)>=15);
+  if(ci<0)throw new Error('Não achei o cabeçalho da aba Base de Clientes Ativos.');
+  const ix={};linhas[ci].forEach((c,j)=>{const n=basePal(basePy(c)).join(' ');if(n)ix[n]=j});
+  const falta=BASE_COLUNAS.filter(c=>ix[c]===undefined);
+  if(falta.length)throw new Error('Faltam colunas na aba Base de Clientes Ativos: '+falta.join(', ')+'.');
+  const out=[];
+  for(let i=ci+1;i<linhas.length;i++){
+    const r=linhas[i];if(!cheias(r))continue;
+    const cod=r[ix['Cod. Cliente']];if(cod===undefined)continue;
+    const n=Number(basePy(cod).trim());
+    if(!isFinite(n))throw new Error('Código de cliente que não é número na linha '+(i+1)+' da planilha.');
+    out.push({r,ix,cod:String(Math.trunc(n))});
+  }
+  return out;
+}
+/* os campos de um cliente da planilha, já limpos. A planilha traz coordenada digitada à mão: com vírgula,
+   sem o sinal de menos ou com latitude e longitude trocadas. Isso é consertado; o que não dá fica fora do mapa. */
+function baseCliente(p){
+  const g=k=>p.r[p.ix[k]];
+  const n_=v=>{const s=basePy(v).replace(/ /g,' ').trim().replace(/^,+|,+$/g,'').replace(/,/g,'.');
+    return /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s)?Math.abs(Number(s)):null};
+  const a=n_(g('Latitude')),o=n_(g('Longitude')),eLat=v=>v!==null&&v>=4.5&&v<=20.5,eLon=v=>v!==null&&v>=45&&v<=54;
+  let lat=null,lon=null,ok=false;
+  if(eLat(a)&&eLon(o)){lat=-a;lon=-o;ok=true}else if(eLat(o)&&eLon(a)){lat=-o;lon=-a;ok=true}
+  const d=baseOu(g('CNPJ/CPF')).replace(/\D/g,''),ecnpj=basePy(g('CLASS.')).trim().toUpperCase()==='CNPJ',dt=g('Data Cadastro');
+  /* a data vem do Excel como número de dias desde 30/12/1899 */
+  let cad='';if(typeof dt==='number'&&dt>0){const x=new Date(Date.UTC(1899,11,30)+Math.floor(dt)*86400000);
+    cad=String(x.getUTCDate()).padStart(2,'0')+'/'+String(x.getUTCMonth()+1).padStart(2,'0')+'/'+x.getUTCFullYear()}
+  return {cod:p.cod,lat,lon,ok,rota:basePy(g('Rota')).trim(),bairro:baseNorm(g('Bairro')),cidade:baseNorm(g('Cidade')),seg:baseNorm(g('Segmento')),
+    ecnpj,doc:d?BigInt(d).toString():'',nome:baseOu(g('Nome Fantasia')),razao:baseNorm(g('Razão Social')),fant:baseNorm(g('Nome Fantasia')),
+    gc:baseOu(g('Gerencia Comercial')).trim(),sv:basePal(baseOu(g('Supervisor'))).join(''),tipo:baseOu(g('Segmentação de Rota')).trim(),
+    cons:basePal(baseOu(g('Nome Consultor'))).join(' '),dias:baseOu(g('Dia de Visita')),canal:baseOu(g('Canal Cliente')).trim(),cad};
+}
+/* a origem de uma planilha: uma linha por cliente, na ordem da planilha, só com o que a montagem usa */
+function baseOrigemDe(clientes){
+  const m=new Map();
+  clientes.forEach(o=>m.set(o.cod,[o.cod,o.cidade,o.bairro,o.ecnpj?1:0,o.doc,o.razao.slice(0,28),o.fant.slice(0,28),o.nome.trim().slice(0,40),o.canal,o.gc,o.rota,o.cad]));
+  return [...m.values()];
+}
+function baseMonta(base,origemLinhas,novo,versao,descricao){
+  const D=base.D,lin=t=>t.split('\n').filter(Boolean).map(x=>x.split('|')),R=lin(base.R),Cv=lin(base.C);
+  const ROT=D.rotas.slice(),BAIR=D.bair.slice(),CIDR=D.cidr.slice(),METAv=D.meta;
+  const K=(a,b)=>a+'\u0001'+b,rel={},conta=k=>{rel[k]=(rel[k]||0)+1};
+  const ap=(m,k,v)=>{const l=m.get(k);if(l)l.push(v);else m.set(k,[v])},inc=(m,k)=>m.set(k,(m.get(k)||0)+1);
+  const maisComum=m=>{let best,bn=-1;m.forEach((n,k)=>{if(n>bn){bn=n;best=k}});return best};
+  const moda=vals=>{const m=new Map();vals.forEach(v=>inc(m,v));return maisComum(m)};
+  const segi=new Map();D.segs.forEach((s,i)=>segi.set(baseNorm(s),i));
+  const bairi=new Map();BAIR.forEach((n,i)=>{if(!bairi.has(n))bairi.set(n,i)});
+  const cidi=new Map();CIDR.forEach((n,i)=>cidi.set(n,i));
+  const velho=new Map();Cv.forEach(x=>velho.set(x[0],x));
+  const orig=new Map();origemLinhas.forEach(l=>orig.set(l[0],{cod:l[0],cidade:l[1],bairro:l[2],ecnpj:!!l[3],doc:l[4],razao:l[5],fant:l[6],nome:l[7],canal:l[8],gc:l[9],rota:l[10],cad:l[11]}));
+
+  /* 1. bairro: a base usa a grafia de bairro da Receita. O par (cidade, bairro da planilha) -> bairro da base
+        é aprendido com a origem; par nunca visto cai numa regra de aproximação. */
+  const aprende=new Map();
+  orig.forEach((o,cod)=>{const v=velho.get(cod);if(!v)return;const k=K(o.cidade,o.bairro);let m=aprende.get(k);if(!m)aprende.set(k,m=new Map());inc(m,BAIR[+v[4]])});
+  const mapaBairro=new Map();aprende.forEach((m,k)=>mapaBairro.set(k,maisComum(m)));
+  const daCidade=new Map(),poeB=(c,b)=>{let s=daCidade.get(c);if(!s)daCidade.set(c,s=new Set());s.add(b)};
+  R.forEach(x=>poeB(CIDR[+x[5]],BAIR[+x[6]]));Cv.forEach(x=>poeB(CIDR[+x[5]],BAIR[+x[4]]));
+  const miolo=nome=>{let t=basePal(nome);while(t.length>1&&BASE_PREF.has(t[0]))t=t.slice(1);return t.join(' ')};
+  const bairroDaBase=c=>{
+    const k=K(c.cidade,c.bairro);if(mapaBairro.has(k))return mapaBairro.get(k);
+    const con=daCidade.get(c.cidade)||new Set();let r;
+    if(con.has(c.bairro))r=c.bairro;
+    else{const m=miolo(c.bairro),cand=[...con].filter(b=>miolo(b)===m);r=cand.length===1?cand[0]:c.bairro;if(cand.length!==1)conta('bairros novos')}
+    mapaBairro.set(k,r);return r};
+
+  /* 2. listas de apoio: rotas e cidades novas entram no fim, para não mexer nos números antigos */
+  const rotSet=new Set(ROT);
+  novo.forEach(c=>{
+    if(!rotSet.has(c.rota)){rotSet.add(c.rota);ROT.push(c.rota);conta('rotas novas')}
+    if(!cidi.has(c.cidade)){cidi.set(c.cidade,CIDR.length);CIDR.push(c.cidade);conta('cidades novas')}
+    if(!segi.has(c.seg))throw new Error('A planilha tem um segmento que a base não conhece: "'+c.seg+'". Me avise para acrescentar.')});
+  const roti=new Map();ROT.forEach((r,i)=>roti.set(r,i));
+  novo.forEach(c=>{c.bb=bairroDaBase(c);if(!bairi.has(c.bb)){bairi.set(c.bb,BAIR.length);BAIR.push(c.bb)}});
+
+  /* 3. cruzamento com a Receita */
+  /* 3a. a que cliente cada linha "já é cliente" da base em uso estava ligada (pela origem) */
+  const oCnpj=new Map(),oRazao=new Map(),oFant=new Map();
+  orig.forEach((o,cod)=>{if(!velho.has(cod))return;
+    if(o.ecnpj&&o.doc)oCnpj.set(o.doc,cod);
+    if(!o.ecnpj)ap(oRazao,K(o.cidade,o.razao),cod);
+    ap(oFant,K(o.cidade,o.fant),cod)});
+  const ligado=new Map();
+  R.forEach(x=>{if(x[3]!=='1')return;const ci=CIDR[+x[5]],nm=baseNorm(x[15]).slice(0,28);let cod;
+    if(x[12]==='1')cod=oCnpj.get(x[0]);
+    else{const l=(x[12]==='2'?oRazao:oFant).get(K(ci,nm))||[];cod=l.length===1?l[0]:null}
+    if(cod)ligado.set(x[0],cod)});
+  /* 3b. situação nova */
+  const ativos=new Map();novo.forEach(c=>ativos.set(c.cod,c));
+  const nCnpj=new Set();novo.forEach(c=>{if(c.ecnpj&&c.doc)nCnpj.add(c.doc)});
+  const cad=new Map(),org=new Map(),saiuCli=new Map();
+  R.forEach(x=>{const k=x[0];
+    if(nCnpj.has(k)){cad.set(k,1);org.set(k,1);return}       /* CNPJ igual: regra exata */
+    if(x[3]==='1'&&(x[12]==='2'||x[12]==='3')){const cod=ligado.get(k);
+      if(cod==null||ativos.has(cod)){cad.set(k,1);org.set(k,+x[12]);return}
+      saiuCli.set(k,[cod,+x[12]])}                             /* o cliente ligado saiu da base */
+    else if(x[3]==='1'&&x[12]==='1'){const cod=ligado.get(k);if(cod)saiuCli.set(k,[cod,1])}
+    cad.set(k,0);org.set(k,0)});
+  /* 3c. clientes NOVOS sem CNPJ na Receita: as mesmas duas regras, só quando não há dúvida */
+  const rNome=new Map();R.forEach(x=>{if(cad.get(x[0])===0)ap(rNome,K(CIDR[+x[5]],baseNorm(x[15]).slice(0,28)),x[0])});
+  const cpfRfb=new Set(),rCnpjs=new Set(R.map(x=>x[0])),nRazao=new Map(),nFant=new Map();
+  novo.forEach(c=>{if(!c.ecnpj)inc(nRazao,K(c.cidade,c.razao.slice(0,28)));inc(nFant,K(c.cidade,c.fant.slice(0,28)))});
+  novo.forEach(c=>{
+    if(velho.has(c.cod))return;
+    if(c.ecnpj&&rCnpjs.has(c.doc))return;                      /* já casou por CNPJ */
+    if(!c.ecnpj){const k=K(c.cidade,c.razao.slice(0,28)),l=(rNome.get(k)||[]).filter(z=>cad.get(z)===0);
+      if(c.razao.length>=12&&l.length===1&&nRazao.get(k)===1){cad.set(l[0],1);org.set(l[0],2);cpfRfb.add(c.cod);return}}
+    const k=K(c.cidade,c.fant.slice(0,28)),l=(rNome.get(k)||[]).filter(z=>cad.get(z)===0);
+    if(c.fant.length>=12&&l.length===1&&nFant.get(k)===1){cad.set(l[0],1);org.set(l[0],3)}});
+
+  /* 4. ex-clientes: os antigos continuam, menos quem voltou a ser cliente; entra quem saiu agora */
+  const ex={};Object.keys(D.ex).forEach(k=>{if(cad.get(k)!==1)ex[k]=D.ex[k]});
+  rel['ex-clientes que voltaram']=Object.keys(D.ex).length-Object.keys(ex).length;
+  saiuCli.forEach((v,k)=>{if(cad.get(k)===1)return;const o=orig.get(v[0]);
+    ex[k]={cod:v[0],nome:o.nome,canal:o.canal,gc:o.gc,rota:o.rota,cad:o.cad,bloq:'',via:v[1]};conta('viraram ex-cliente')});
+
+  /* 5. clientes (C) */
+  const naC=novo.filter(c=>c.ok);
+  naC.forEach(c=>{const v=velho.get(c.cod);c.rfb=c.ecnpj?(rCnpjs.has(c.doc)?1:0):v?parseInt(v[7],10):(cpfRfb.has(c.cod)?1:0)});
+  const Clin=naC.map(c=>[c.cod,baseRint((c.lat+20)*100000),baseRint((c.lon+55)*100000),roti.get(c.rota),bairi.get(c.bb),cidi.get(c.cidade),segi.get(c.seg),c.rfb,c.ecnpj?'1':'0',
+    c.nome.replace(/[|\r\n]/g,' ').slice(0,26)].join('|'));
+
+  /* 6. rotas: resumo, centro, raio, carga por dia e contorno */
+  const por=new Map(),porTodos=new Map();naC.forEach(c=>ap(por,c.rota,c));novo.forEach(c=>ap(porTodos,c.rota,c));
+  const soma=(l,f)=>{let s=0;for(const c of l)s+=f(c);return s};
+  const pctl=(v,q)=>{v=v.slice().sort((a,b)=>a-b);const k=(v.length-1)*q,f=Math.floor(k),c=Math.min(f+1,v.length-1);return v[f]+(v[c]-v[f])*(k-f)};
+  const META={},HULLS={};
+  ROT.forEach(r=>{
+    const p=por.get(r)||[],t=porTodos.get(r)||[],mv=METAv[r];
+    if(!t.length){if(mv){META[r]=Object.assign({},mv,{n:0,carga:[0,0,0,0,0]});HULLS[r]=[]}return}   /* rota que não tem mais cliente */
+    const m={gc:moda(t.map(c=>c.gc)),sv:moda(t.map(c=>c.sv)),tipo:moda(t.map(c=>c.tipo)),cons:moda(t.map(c=>c.cons)),n:p.length};let ds;
+    if(p.length){m.lat=baseRound(soma(p,c=>c.lat)/p.length,5);m.lon=baseRound(soma(p,c=>c.lon)/p.length,5);ds=p.map(c=>baseKm(c.lat,c.lon,m.lat,m.lon))}
+    else{m.lat=mv?mv.lat:0;m.lon=mv?mv.lon:0;ds=[0]}
+    m.adm=mv&&mv.tipo===m.tipo?mv.adm:(['NEUTRALIZA','VIRTUAL','EVENTUAL'].includes(m.tipo)||m.cons==='ROTA SEM VENDEDOR');
+    m.carga=BASE_DIAS.map(d=>p.filter(c=>c.dias.includes(d)).length);
+    m.amp=mv?mv.amp:0;m.r90=baseRound(pctl(ds,.9),2);
+    m.cid=new Set(p.map(c=>c.cidade)).size;m.bai=new Set(p.map(c=>c.bairro)).size;
+    META[r]=m;HULLS[r]=baseHull(p.map(c=>[baseRound(c.lon,5),baseRound(c.lat,5)]));
+  });
+
+  /* 7. cidades, bairros e contagens */
+  const nomeBonito=new Map();D.cities.forEach(x=>nomeBonito.set(baseNorm(x[0]),x[0]));
+  base.populacao.municipios.forEach(mu=>{if(!nomeBonito.has(mu.chave))nomeBonito.set(mu.chave,mu.nome)});
+  const titulo=s=>s.toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+  const pc=new Map();naC.forEach(c=>ap(pc,c.cidade,c));
+  const cities=[];
+  pc.forEach((p,k)=>{if(p.length<4)return;
+    cities.push([nomeBonito.has(k)?nomeBonito.get(k):titulo(k),baseRound(soma(p,c=>c.lat)/p.length,4),baseRound(soma(p,c=>c.lon)/p.length,4),p.length,
+      baseHull(p.map(c=>[baseRound(c.lon,4),baseRound(c.lat,4)]))])});
+  cities.sort((a,b)=>b[3]-a[3]);
+  const cidRfb=new Set(R.map(x=>CIDR[+x[5]])),nRota=new Map();novo.forEach(c=>inc(nRota,c.rota));
+  const cliRota={};ROT.forEach(r=>{if(META[r])cliRota[r]=nRota.get(r)||0});
+  const cliCid={},cliBai={},rotBai=new Map(),rotCid=new Map();
+  novo.forEach(c=>{if(!cidRfb.has(c.cidade))return;
+    cliCid[c.cidade]=(cliCid[c.cidade]||0)+1;
+    const k=c.cidade+'|'+c.bb;cliBai[k]=(cliBai[k]||0)+1;
+    let a=rotBai.get(k);if(!a)rotBai.set(k,a=new Map());inc(a,c.rota);
+    let b=rotCid.get(c.cidade);if(!b)rotCid.set(c.cidade,b=new Map());inc(b,c.rota)});
+  const top=m=>[...m.entries()].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:a[0]>b[0]?1:0)).slice(0,8).map(e=>[e[0],e[1]]);
+  const doMapa=m=>{const o={};m.forEach((v,k)=>o[k]=top(v));return o};
+
+  /* 8. Receita: rota pelo território (o contorno) e pelo centro mais próximo */
+  const naoadm=ROT.filter(r=>META[r]&&!META[r].adm&&META[r].n>0);
+  if(!naoadm.length)throw new Error('A planilha não deixou nenhuma rota com cliente no mapa.');
+  const ctr=naoadm.map(r=>{const a=baseRad(META[r].lat);return [r,a,baseRad(META[r].lon),Math.cos(a)]});
+  const ctrd=new Map();ctr.forEach(q=>ctrd.set(q[0],q));
+  const dist2=(la,lo,q)=>{const a=Math.sin((q[1]-la)/2),b=Math.sin((q[2]-lo)/2);return a*a+Math.cos(la)*q[3]*(b*b)};
+  const polys=[];
+  naoadm.forEach(r=>{const h=HULLS[r];if(h.length>=3){const xs=h.map(q=>q[0]),ys=h.map(q=>q[1]);polys.push([r,h,Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)])}});
+  const Rlin=R.map(x=>{
+    const lat=parseInt(x[1],10)/1e5-20,lon=parseInt(x[2],10)/1e5-55,la=baseRad(lat),lo=baseRad(lon);
+    let rp=null,dp=Infinity;for(const q of ctr){const d=dist2(la,lo,q);if(d<dp){dp=d;rp=q[0]}}
+    let rt=-1,dt=Infinity;
+    for(const g of polys){if(g[2]<=lon&&lon<=g[3]&&g[4]<=lat&&lat<=g[5]&&baseDentro(lon,lat,g[1])){const d=dist2(la,lo,ctrd.get(g[0]));if(d<dt){dt=d;rt=roti.get(g[0])}}}
+    const y=x.slice();y[3]=String(cad.get(x[0]));y[10]=String(rt);y[11]=String(roti.get(rp));y[12]=String(org.get(x[0]));y[13]=ex[x[0]]?'1':'0';
+    return y.join('|')});
+
+  /* o resumo do que mudou, para a pergunta de confirmação */
+  const noMapa=new Map();naC.forEach(c=>noMapa.set(c.cod,c));
+  rel.clientes=novo.length;rel.noMapa=naC.length;rel.semCoordenada=novo.length-naC.length;
+  rel.entraram=naC.filter(c=>!velho.has(c.cod)).length;
+  rel.sairam=Cv.filter(x=>!noMapa.has(x[0])).length;
+  rel.mudaramDeRota=Cv.filter(x=>{const c=noMapa.get(x[0]);return c&&D.rotas[+x[3]]!==c.rota}).length;
+  const Dn=Object.assign({},D,{rotas:ROT,meta:META,hulls:HULLS,cities,cidr:CIDR,bair:BAIR,cliBai,cliCid,rotBai:doMapa(rotBai),rotCid:doMapa(rotCid),cliRota,ex});
+  return {saida:{versao,descricao,D:Dn,R:Rlin.join('\n'),C:Clin.join('\n'),populacao:base.populacao},rel};
+}
+/* compacta e envia a base (e a origem dela, quando há) para a pasta privada */
+async function baseGz(obj){return await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()}
+async function basePublica(b,origem){
+  const r=resumoBase(b),buf=await baseGz(b);
+  if(origem)await sobe('rtm-base','origem.json.gz',new Blob([await baseGz(origem)]),'application/gzip',true);
+  await sobe('rtm-base','base.json.gz',new Blob([buf]),'application/gzip',true);
+  const info={versao:b.versao,arquivo:'base.json.gz',enviadaEm:new Date().toISOString(),enviadaPor:EU&&EU.email,
+    bytes:buf.byteLength,estabelecimentos:r.estabelecimentos,clientes:r.clientes,origem:origem?origem.versao:null};
+  await sobe('rtm-base','versao.json',new Blob([JSON.stringify(info)]),'application/json',true);
+}
+/* o que aparece na tela Base de dados enquanto a planilha é lida, e o aviso se algo não deu certo */
+function basePlano(msg,erro){D.basePlano=msg?{msg,erro:!!erro}:null;pintaMainSe('base');return new Promise(ok=>setTimeout(ok,60))}
+/* Enviar base com a planilha do Excel: lê a aba de clientes, monta a base nova aqui mesmo e envia */
+async function enviaBasePlanilha(arq){
+  if(D.baseEstado!=='ok'||!D.base)return toast('Espere a base em uso terminar de abrir e tente de novo.');
+  try{
+    await basePlano('Lendo a planilha '+arq.name+'… (leva até um minuto; não feche esta tela)');
+    const novo=basePlanilha(await xlsxTabela(arq,'Base de Clientes Ativos')).map(baseCliente);
+    if(!novo.length)throw new Error('Não achei nenhum cliente na aba Base de Clientes Ativos.');
+    await basePlano('Buscando a origem da base em uso…');
+    let O=null;try{O=await abreGz(await baixa('rtm-base','origem.json.gz'))}catch(e){if(e.semSessao)throw e}
+    if(!O||O.versao!==D.base.versao||!Array.isArray(O.linhas))throw new Error('Falta a origem da base em uso ('+D.base.versao+'): o resumo da planilha que gerou essa base. '+
+      'Envie uma vez a base preparada cujo nome termina em "-com-origem.json.gz" (fica na pasta base/ do projeto). Depois disso, a planilha do Excel passa a funcionar aqui.');
+    await basePlano('Montando a base nova…');
+    let versao=pqHoje();if(versao===D.base.versao){const h=new Date();versao+='-'+String(h.getHours()).padStart(2,'0')+String(h.getMinutes()).padStart(2,'0')}
+    const dia=pqHoje().split('-').reverse().join('/');
+    const {saida,rel}=baseMonta(D.base,O.linhas,novo,versao,'Receita Federal x base BAND - Goias e Tocantins (clientes ativos de '+dia+')');
+    const antes=D.baseResumo.clientes,estranho=rel.noMapa<antes*.7||rel.noMapa>antes*1.5;
+    await basePlano('');
+    if(!confirm('Atualizar a base pela planilha '+arq.name+'?\n\n'+
+        'Clientes na planilha: '+fmt(rel.clientes)+' (no mapa: '+fmt(rel.noMapa)+'; sem coordenada válida: '+fmt(rel.semCoordenada)+')\n'+
+        'Entraram: '+fmt(rel.entraram)+' · Saíram: '+fmt(rel.sairam)+' · Mudaram de rota: '+fmt(rel.mudaramDeRota)+'\n'+
+        'Rotas novas: '+fmt(rel['rotas novas']||0)+' · Viraram ex-cliente no mapa: '+fmt(rel['viraram ex-cliente']||0)+'\n\n'+
+        (estranho?'ATENÇÃO: a base em uso tem '+fmt(antes)+' clientes no mapa. A diferença é grande: confira se esta é a planilha certa.\n\n':'')+
+        'A base '+versao+' passa a ser a base do painel. Antes, uma cópia da base atual ('+D.base.versao+') é baixada para este computador, para dar para voltar atrás.\n\n'+
+        'Isso não muda o roteiro nem a pesquisa já publicados.'))return;
+    await basePlano('Guardando uma cópia da base atual neste computador…');
+    try{const atual=await baixa('rtm-base',(D.baseInfo&&D.baseInfo.arquivo)||'base.json.gz'),a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([atual],{type:'application/gzip'}));a.download='base-rtm-'+D.base.versao+'.json.gz';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+    catch(e){if(e.semSessao)throw e;if(!confirm('Não consegui baixar a cópia da base atual ('+e.message+').\n\nEnviar a base nova mesmo assim?'))return basePlano('')}
+    await basePlano('Enviando a base nova…');
+    await basePublica(saida,{versao,campos:BASE_CAMPOS,linhas:baseOrigemDe(novo)});
+    await basePlano('');toast('Base '+versao+' enviada');carregaBase(true);
+  }catch(e){if(e.semSessao)return sessaoCaiu();basePlano('Não consegui atualizar a base pela planilha: '+e.message,true)}
+}
 async function enviaBase(arq){
   if(!arq)return;
   /* a base é uma só, a de produção: o portal de teste só lê */
   if(TESTE)return toast('No portal de teste a base é só para leitura. Troque a base pelo portal de produção.');
+  /* a planilha de clientes do Excel: o portal monta a base aqui mesmo */
+  if(/\.xlsx$/i.test(arq.name))return enviaBasePlanilha(arq);
+  basePlano('');
   const buf=await arq.arrayBuffer();
-  let b;try{b=await abreGz(buf)}catch(e){return toast('Este arquivo não é uma base válida.')}
+  let b;try{b=await abreGz(buf)}catch(e){return toast('Este arquivo não é uma base válida. Escolha a planilha de clientes do Excel (.xlsx) ou a base preparada (.json.gz).')}
   if(!b||!b.versao||!b.R||!b.C||!b.D)return toast('Arquivo sem versão, estabelecimentos, clientes ou rotas.');
-  const r=resumoBase(b);
+  /* a base preparada pode trazer junto a origem (o resumo da planilha que a gerou): ela é guardada à parte */
+  const r=resumoBase(b),origem=b.O&&Array.isArray(b.O.linhas)&&b.O.versao===b.versao?b.O:null;
   if(!confirm('Enviar a base '+r.versao+'?\n\n'+fmt(r.estabelecimentos)+' estabelecimentos, '+fmt(r.clientes)+
-     ' clientes BAND, '+fmt(r.rotas)+' rotas.\n\nEla passa a ser a base do painel.'))return;
+     ' clientes BAND, '+fmt(r.rotas)+' rotas.\n\nEla passa a ser a base do painel.'+
+     (origem?'\n\nEste arquivo traz junto a origem da base: depois dele, as próximas atualizações podem ser feitas direto pela planilha do Excel.':'')))return;
   toast('Enviando a base…');
   try{
-    const gz=new Uint8Array(buf)[0]===0x1f;
-    const nome='base.json'+(gz?'.gz':'');
-    await sobe('rtm-base',nome,new Blob([buf]),gz?'application/gzip':'application/json',true);
-    const info={versao:b.versao,arquivo:nome,enviadaEm:new Date().toISOString(),enviadaPor:EU&&EU.email,
-      bytes:buf.byteLength,estabelecimentos:r.estabelecimentos,clientes:r.clientes};
-    await sobe('rtm-base','versao.json',new Blob([JSON.stringify(info)]),'application/json',true);
+    if(origem){delete b.O;await basePublica(b,origem)}
+    else{
+      const gz=new Uint8Array(buf)[0]===0x1f;
+      const nome='base.json'+(gz?'.gz':'');
+      await sobe('rtm-base',nome,new Blob([buf]),gz?'application/gzip':'application/json',true);
+      const info={versao:b.versao,arquivo:nome,enviadaEm:new Date().toISOString(),enviadaPor:EU&&EU.email,
+        bytes:buf.byteLength,estabelecimentos:r.estabelecimentos,clientes:r.clientes};
+      await sobe('rtm-base','versao.json',new Blob([JSON.stringify(info)]),'application/json',true);
+    }
     toast('Base '+b.versao+' enviada');
     carregaBase(true);
   }catch(e){if(e.semSessao)return sessaoCaiu();toast('Não consegui enviar: '+e.message)}
@@ -3100,11 +3384,10 @@ function acCopia(texto,aviso,campo){
     const t=campo||document.body.appendChild(Object.assign(document.createElement('textarea'),{value:texto}));t.select();document.execCommand('copy');if(!campo)t.remove();
   }).then(()=>toast(aviso));
 }
-/* ---------- ler uma aba de uma planilha .xlsx no próprio navegador, sem biblioteca ----------
-   O .xlsx é um zip de arquivos XML. Aqui: acha os arquivos pelo índice do zip (que fica no fim),
-   descompacta só os que precisa (a aba pedida e a lista de textos) e devolve as linhas da aba,
-   cada uma como uma lista de textos. Nada sai do computador. */
-async function xlsxAba(arq,nomeAba){
+/* ---------- abrir uma planilha .xlsx no próprio navegador, sem biblioteca ----------
+   O .xlsx é um zip de arquivos XML. xlsxZip acha os arquivos pelo índice do zip (que fica no fim) e
+   descompacta só o que for pedido. Nada sai do computador. */
+async function xlsxZip(arq){
   const buf=await arq.arrayBuffer(),dv=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();
   const naoE=()=>new Error('Este arquivo não é uma planilha do Excel (.xlsx).');
   if(buf.byteLength<100)throw naoE();
@@ -3128,15 +3411,27 @@ async function xlsxAba(arq,nomeAba){
   const xml=s=>new DOMParser().parseFromString(s,'application/xml');
   const wb=await abre('xl/workbook.xml'),rels=await abre('xl/_rels/workbook.xml.rels');
   if(!wb||!rels)throw naoE();
-  const folha=[...xml(wb).getElementsByTagName('sheet')].find(s=>(s.getAttribute('name')||'').trim().toLowerCase()===nomeAba.toLowerCase());
-  if(!folha)throw new Error('A planilha não tem a aba "'+nomeAba+'".');
-  const rid=folha.getAttribute('r:id'),rel=[...xml(rels).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
-  if(!rel)throw new Error('Não consegui abrir a aba "'+nomeAba+'".');
-  let cam=rel.getAttribute('Target')||'';cam=cam.charAt(0)==='/'?cam.slice(1):'xl/'+cam;
-  const conteudo=await abre(cam);if(!conteudo)throw new Error('Não consegui abrir a aba "'+nomeAba+'".');
+  /* o caminho, dentro do zip, do arquivo de uma aba */
+  const aba=nomeAba=>{
+    const folha=[...xml(wb).getElementsByTagName('sheet')].find(s=>(s.getAttribute('name')||'').trim().toLowerCase()===nomeAba.toLowerCase());
+    if(!folha)throw new Error('A planilha não tem a aba "'+nomeAba+'".');
+    const rid=folha.getAttribute('r:id'),rel=[...xml(rels).getElementsByTagName('Relationship')].find(r=>r.getAttribute('Id')===rid);
+    if(!rel)throw new Error('Não consegui abrir a aba "'+nomeAba+'".');
+    const cam=rel.getAttribute('Target')||'';return cam.charAt(0)==='/'?cam.slice(1):'xl/'+cam;
+  };
+  return {abre,aba,xml};
+}
+const xlsxDes=s=>s.indexOf('&')<0?s:s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+  .replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,'&');
+/* o texto de um item da lista de textos (ou de um texto escrito na própria célula) */
+const xlsxTxt=m=>{let s='';m.replace(/<rPh[\s\S]*?<\/rPh>/g,'').replace(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g,(a,b)=>{s+=b;return ''});return xlsxDes(s)};
+/* uma aba pequena, como listas de textos (para a aba Estrutura Comercial) */
+async function xlsxAba(arq,nomeAba){
+  const z=await xlsxZip(arq),conteudo=await z.abre(z.aba(nomeAba));
+  if(!conteudo)throw new Error('Não consegui abrir a aba "'+nomeAba+'".');
   const col=ref=>{let c=0;for(let i=0;i<ref.length;i++){const k=ref.charCodeAt(i);if(k<65||k>90)break;c=c*26+k-64}return c-1};
   const linhas=[],pede=new Set();
-  [...xml(conteudo).getElementsByTagName('row')].forEach(row=>{
+  [...z.xml(conteudo).getElementsByTagName('row')].forEach(row=>{
     const l=[];
     [...row.getElementsByTagName('c')].forEach(c=>{
       const tp=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],i=col(c.getAttribute('r')||'');let val='';
@@ -3149,17 +3444,42 @@ async function xlsxAba(arq,nomeAba){
   });
   /* os textos ficam numa lista à parte (sharedStrings): pega só os que esta aba usa */
   if(pede.size){
-    const ss=await abre('xl/sharedStrings.xml')||'',tx={};let max=0;pede.forEach(x=>{if(x>max)max=x});
-    const des=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'")
-      .replace(/&#x([0-9a-fA-F]+);/g,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&amp;/g,'&');
+    const ss=await z.abre('xl/sharedStrings.xml')||'',tx={};let max=0;pede.forEach(x=>{if(x>max)max=x});
     const re=/<si>([\s\S]*?)<\/si>|<si\/>/g;let m,i=0;
-    while(i<=max&&(m=re.exec(ss))){
-      if(pede.has(i)){let s='';(m[1]||'').replace(/<rPh[\s\S]*?<\/rPh>/g,'').replace(/<t(?:\s[^>]*)?>([\s\S]*?)<\/t>/g,(a,b)=>{s+=b;return ''});tx[i]=des(s)}
-      i++;
-    }
+    while(i<=max&&(m=re.exec(ss))){if(pede.has(i))tx[i]=xlsxTxt(m[1]||'');i++}
     linhas.forEach(l=>l.forEach((v,k)=>{if(v&&typeof v==='object')l[k]=tx[v.s]==null?'':tx[v.s]}));
   }
   return linhas.map(l=>Array.from(l,v=>v==null?'':String(v)));
+}
+/* uma aba grande (a de clientes tem 50 MB de XML): lida pelo texto, sem montar a árvore do XML.
+   Devolve as linhas; em cada uma, a célula vazia fica sem valor, o texto vem como texto e o número como número. */
+async function xlsxTabela(arq,nomeAba){
+  const z=await xlsxZip(arq),t=await z.abre(z.aba(nomeAba));
+  if(!t)throw new Error('Não consegui abrir a aba "'+nomeAba+'".');
+  const ss=await z.abre('xl/sharedStrings.xml')||'',tx=[];
+  {const re=/<si>([\s\S]*?)<\/si>|<si\/>/g;let m;while((m=re.exec(ss)))tx.push(xlsxTxt(m[1]||''))}
+  const linhas=[],reL=/<row\b[^>]*?(?:\/>|>([\s\S]*?)<\/row>)/g,reC=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g,reV=/<v>([\s\S]*?)<\/v>/;
+  let ml;
+  while((ml=reL.exec(t))){
+    const l=[],miolo=ml[1];
+    if(miolo){
+      reC.lastIndex=0;let mc;
+      while((mc=reC.exec(miolo))){
+        const corpo=mc[2];if(corpo==null)continue;
+        const r=/\br="([A-Z]+)/.exec(mc[1]),tp=(/\bt="([^"]+)"/.exec(mc[1])||[])[1],v=reV.exec(corpo);
+        let i=l.length;if(r){i=0;for(let k=0;k<r[1].length;k++)i=i*26+r[1].charCodeAt(k)-64;i--}
+        let val;
+        if(tp==='s'){if(v)val=tx[+v[1]]}
+        else if(tp==='inlineStr')val=xlsxTxt(corpo);
+        else if(tp==='str'||tp==='e'){if(v)val=xlsxDes(v[1])}
+        else if(tp==='b'){if(v)val=v[1]==='1'}
+        else if(v){const x=+v[1];val=isNaN(x)?v[1]:x}
+        if(val!==undefined)l[i]=val;
+      }
+    }
+    linhas.push(l);
+  }
+  return linhas;
 }
 /* os contatos da aba "Estrutura Comercial": a mesma conta do programa ferramentas/base/contatos.py.
    Consultor pela rota, supervisor e gerente pelo código sem espaços. Ficam de fora "ROTA SEM VENDEDOR"
@@ -3743,6 +4063,7 @@ function mBase(){
   else if(D.baseEstado==='erro')estado='<div class="aviso">Não consegui abrir a base: '+esc(D.baseErro)+'</div>';
   else if(D.baseEstado==='ok')estado='<div class="ok">Base <b>'+esc(r.versao)+'</b> pronta ('+esc(D.baseOrigem)+').'+
     (D.baseGuardou===false?' Este navegador não deixou guardar a cópia da base, então ela é baixada de novo a cada abertura do painel (funciona, só demora alguns segundos a mais).':'')+'</div>';
+  if(D.basePlano)estado+='<div class="'+(D.basePlano.erro?'aviso':'carregando')+'">'+esc(D.basePlano.msg)+'</div>';
   const pop=D.base&&D.base.populacao;
   return cab('Base de dados','Receita Federal × clientes BAND, guardada na pasta privada do Supabase',
      TESTE?'':'<button class="bt escuro" id="benvia">Enviar base</button>')+
@@ -3761,6 +4082,10 @@ function mBase(){
       '<tr><td>Neste computador</td><td>Guardada no navegador. O painel só baixa de novo quando a versão muda.</td></tr>'+
      '</tbody></table>':'<div class="vazio">Sem base no servidor.</div>')+
    '</div></div>'+
+   (TESTE?'':'<div class="info"><b>Para atualizar a base de clientes:</b> clique em <b>Enviar base</b> e escolha a planilha de clientes do Excel (.xlsx). '+
+     'O portal lê a aba Base de Clientes Ativos aqui mesmo, no seu computador, monta a base nova e mostra um resumo (quantos entraram, saíram e mudaram de rota) antes de enviar. Leva cerca de um minuto. '+
+     'Antes de trocar, uma cópia da base atual é baixada para o seu computador. '+(i&&i.origem===i.versao?'':'<b>Na primeira vez</b>, envie a base preparada cujo nome termina em "-com-origem.json.gz"; depois dela, só a planilha. ')+
+     'Atualizar a base não muda o roteiro nem a pesquisa já publicados.</div>')+
    '<div class="info">A base não fica dentro do painel: o painel é público no GitHub e a base tem nome, telefone e endereço dos PDVs. '+
    'Ela fica na pasta privada <b>rtm-base</b>, que só a conta de coordenador lê.</div></div>';
 }
