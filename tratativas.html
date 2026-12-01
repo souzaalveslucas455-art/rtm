@@ -49,6 +49,17 @@ main{max-width:720px;margin:0 auto;padding:14px 12px 40px}
 footer{max-width:720px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--ink2);text-align:center}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1F2023;color:#fff;padding:11px 16px;border-radius:11px;font-size:14px;max-width:92vw;opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.on{opacity:1}
+/* 01/12 (item 69): o que aconteceu em cada tratativa */
+.cliq{display:inline-block;background:#FFF4CC;border:1px solid #F5C451;color:#1F2023;border-radius:10px;padding:8px 12px;margin:2px 0 8px}
+.cliq b{display:block;font-size:19px;line-height:1.25}.cliq span{display:block;font-size:15px;font-weight:700}
+.vis{font-size:13px;color:var(--ink2);margin-top:2px}.vis a{color:var(--azul)}
+.rot{margin:12px 0 4px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);font-weight:700}
+.disse{border-left:3px solid var(--linha);padding:2px 0 2px 10px;display:grid;gap:4px}
+.disse div{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:10px;font-size:13.5px}
+.disse div span{color:var(--ink2)}.disse div b{font-weight:700}
+.fazer{font-size:14px}
+.cx.alvo{outline:3px solid var(--azul);outline-offset:2px}
+@media(max-width:420px){.disse div{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
@@ -57,7 +68,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:va
 <footer>Este link é pessoal: mostra só as tratativas de quem recebeu. Não repasse.<br>Dúvida? Fale com o RTM do Comercial.</footer>
 <div id="toast" role="status"></div>
 <script>
-/* Página de resposta das tratativas (Band Desenvolvedores, portal 1.7.0).
+/* Página de resposta das tratativas (Band Desenvolvedores, portal 1.7.0; 01/12/2026: o que aconteceu em cada uma).
    Quem abre não tem usuário e senha: a chave pessoal vem depois do # no endereço e é a única
    coisa que identifica a pessoa. A página só chama duas funções do banco (arquivo r08):
    link_abrir (lista as tratativas daquela pessoa e registra a abertura) e link_responder
@@ -67,7 +78,48 @@ const PERFIL='rtm';
 const CHAVE=(location.hash||'').replace(/^#/,'').trim().toLowerCase();
 const GRAV={grave:'Grave',media:'Média',simples:'Simples'};
 const PAPEL={consultor:'consultor de vendas',supervisor:'supervisão',gerente:'gerência',area:'área de apoio'};
-const E={lista:[],pessoa:null,filtro:'fazer',aberta:null,fotos:{}};
+const E={lista:[],pessoa:null,filtro:'fazer',aberta:null,fotos:{},pesquisas:{}};
+/* 01/12 (item 69): o botao "Responder este" do e-mail manda o numero da tratativa em ?t= (antes do #).
+   O link antigo, sem o ?t=, continua abrindo igual. */
+const ALVO=(()=>{const m=/[?&]t=(\d{1,15})/.exec(location.search||'');return m?+m[1]:null})();
+/* As perguntas da pesquisa padrao: copia da lista PQ_Q do painel.html e do programa
+   ferramentas/tratativas-email.ps1 (mudou la, mudar aqui). */
+const PERG={"situacao":{"t":"Chegada ao cliente","tipo":"uma","ops":{"falou":"Falou com o responsável","funcionario":"Só tinha funcionário","ausente":"Responsável ausente","fechado":"Fechado no momento","noturno":"Só funciona à noite","novo_dono":"Trocou de dono","nao_existe":"Não existe mais neste endereço","recusou":"Não quis responder"}},"volta_quando":{"t":"Melhor período para voltar","tipo":"uma","ops":{"manha":"De manhã","tarde":"À tarde","noite":"À noite","nao_sei":"Não conseguiu saber"}},"cadastro_novo":{"t":"Novo dono quer se cadastrar","tipo":"uma","ops":{"enviado":"Sim, documentos já enviados","falta_doc":"Sim, mas falta documento","nao_quis":"Não quis"}},"vend_freq":{"t":"Frequência do consultor de vendas","tipo":"uma","ops":{"semanal":"Toda semana","quinzenal":"A cada 15 dias","mensal":"Uma vez por mês","quase_nunca":"Quase nunca","nao_conhece":"Não sabe quem é o consultor"}},"vend_cumpre":{"t":"Consultor cumpre o retorno que promete","tipo":"uma","ops":{"sempre":"Sempre","as_vezes":"Às vezes","raramente":"Raramente","nunca_prometeu":"Nunca prometeu nada"}},"vend_nota":{"t":"Nota para o consultor de vendas","tipo":"nota","ops":{}},"pedido_como":{"t":"Como o cliente faz os pedidos","tipo":"varias","ops":{"band_togo":"Pelo BAND TOGO (aplicativo B2B)","consultor":"Com o consultor de vendas (COKE TOGO)","telefone":"Por telefone ou WhatsApp","outro":"Outro jeito","nao_compra":"Não compra direto da BAND"}},"app_tem":{"t":"Tem o BAND TOGO no celular","tipo":"uma","ops":{"usa":"Tem e usa","nao_usa":"Tem, mas não usa","nao_tem":"Não tem"}},"app_motivo":{"t":"Por que não usa o BAND TOGO","tipo":"varias","ops":{"celular":"O celular não suporta ou está sem espaço","dificil":"Acha difícil de usar","prefere_vendedor":"Prefere pedir com o consultor de vendas","nao_conhecia":"Não conhecia","erro":"Já tentou e deu erro","pagamento":"Não confia em pagar pelo aplicativo","outro":"Outro motivo"}},"p24":{"t":"Projeto 24 Horas","tipo":"uma","ops":{"participa":"Já participa","conhece":"Conhece, mas não participa","nao_conhece":"Não conhece"}},"p24_motivo":{"t":"Por que não participa do 24 Horas","tipo":"varias","ops":{"uma_semana":"Um pedido por semana já basta","volume":"O volume é pequeno","estoque":"Não tem onde guardar estoque","recebimento":"Dificuldade para receber (estacionamento, horário)","sem_app":"Não usa o BAND TOGO","vantagem":"Não viu vantagem","outro":"Outro motivo"}},"p24_interesse":{"t":"Interesse no 24 Horas depois da explicação","tipo":"uma","ops":{"sim":"Sim, quer participar","talvez":"Talvez, quer pensar","nao":"Não tem interesse"}},"compra_freq":{"t":"Frequência de compra na BAND","tipo":"uma","ops":{"2x":"Duas vezes ou mais por semana","semanal":"Uma vez por semana","quinzenal":"A cada 15 dias","mensal":"Uma vez por mês","esporadico":"De vez em quando"}},"entrega":{"t":"Entrega no dia combinado","tipo":"uma","ops":{"sempre":"Sempre","quase":"Quase sempre","as_vezes":"Às vezes","raramente":"Raramente"}},"falta":{"t":"Falta de produto nos últimos 30 dias","tipo":"uma","ops":{"nao":"Não faltou","as_vezes":"Faltou às vezes","frequente":"Falta com frequência"}},"divergencia":{"t":"Veio produto que o cliente não pediu","tipo":"uma","ops":{"nao":"Nunca","uma":"Uma vez","mais":"Mais de uma vez"}},"nps":{"t":"Recomendaria a BAND (0 a 10)","tipo":"nota","ops":{}},"intencao":{"t":"O que pensa fazer com as compras","tipo":"uma","ops":{"mais":"Quer comprar mais","manter":"Manter como está","reduzir":"Pensa em reduzir","cancelar":"Quer cancelar o cadastro"}},"melhorar":{"t":"O que faria o cliente comprar mais","tipo":"varias","ops":{"visita":"Visita mais frequente do consultor de vendas","preco":"Preço e promoção","prazo":"Prazo de pagamento","equipamento":"Geladeira ou equipamento","mix":"Mais variedade de produtos","entrega":"Entrega melhor","app":"Ajuda com o BAND TOGO","outro":"Outra coisa"}},"acoes":{"t":"O que o desenvolvedor fez na visita","tipo":"varias","ops":{"instalei":"Instalou o BAND TOGO","cadastrei":"Cadastrou o cliente no BAND TOGO","pedido":"Fez pedido junto com o cliente","cv":"Encaminhou o pedido para a CV","so_pesquisa":"Só a pesquisa"}},"obs":{"t":"Comentários","tipo":"texto","ops":{}}};
+/* as perguntas que explicam cada tratativa e o que se espera de quem recebe (iguais ao e-mail) */
+const POR_REGRA={cancelar:['intencao','nps','melhorar'],reduzir:['intencao','nps','melhorar'],detrator:['nps','intencao','melhorar'],
+  vendedor:['vend_freq','vend_cumpre','vend_nota'],cv:['acoes'],divergencia:['divergencia'],entrega:['entrega'],falta:['falta'],
+  app_erro:['app_tem','app_motivo'],app_celular:['app_tem','app_motivo'],p24:['p24','p24_interesse'],equipamento:['melhorar'],
+  retorno:['situacao','volta_quando'],novo_dono:['situacao','cadastro_novo'],nao_existe:['situacao']};
+const FAZER={cancelar:'Falar com o cliente ainda hoje, entender o motivo e combinar a solução para ele não cancelar o cadastro.',
+  reduzir:'Conversar com o cliente, entender por que ele pensa em reduzir as compras e combinar o que a BAND pode fazer.',
+  detrator:'Ligar ou visitar o cliente, entender o que o deixou insatisfeito e combinar a solução.',
+  vendedor:'Acertar a frequência de visita e o retorno ao cliente. Se ele não conhece o consultor de vendas, apresentar.',
+  cv:'Conferir o pedido que o desenvolvedor encaminhou para a CV e garantir que foi faturado.',
+  divergencia:'Conferir os últimos pedidos do cliente e acertar o produto que veio sem ele pedir.',
+  entrega:'Ver por que a entrega está saindo fora do dia combinado e dar um retorno ao cliente.',
+  falta:'Ver o que está faltando nos pedidos do cliente e combinar a reposição.',
+  app_erro:'Ajudar o cliente com o erro no BAND TOGO.',
+  app_celular:'Atender o cliente pelo consultor de vendas: o celular dele não suporta o BAND TOGO.',
+  p24:'Procurar o cliente para incluir no Projeto 24 Horas.',
+  equipamento:'Avaliar o pedido de geladeira ou equipamento e dar um retorno ao cliente.',
+  novo_dono:'Fazer o cadastro do novo dono.',nao_existe:'Conferir o cadastro: o ponto não existe mais neste endereço.'};
+/* a resposta do cliente por extenso */
+function respTxt(q,v){
+  if(v==null||v==='')return '';
+  if(q.tipo==='nota')return v+' de 10';
+  const um=x=>(q.ops&&q.ops[x])||String(x);
+  return Array.isArray(v)?v.map(um).join('; '):um(v);
+}
+/* o que o cliente disse: as perguntas da regra (ou as do formulario proprio) e o comentario */
+function disseDe(t){
+  const r=t.visita&&t.visita.r;if(!r)return [];
+  const l=[],pq=E.pesquisas[t.pesquisa],proprias=pq&&Array.isArray(pq.perguntas)&&pq.perguntas.length;
+  if(proprias)pq.perguntas.forEach(q=>{const v=r['f_'+q.id];if(v==null||v==='')return;
+    const ops={};(q.ops||[]).forEach(o=>{if(o&&o.length>=2)ops[o[0]]=o[1]});const x=respTxt({tipo:q.tipo,ops},v);if(x)l.push([q.t,x])});
+  else (POR_REGRA[t.regra]||[]).forEach(id=>{const q=PERG[id];if(!q)return;const x=respTxt(q,r[id]);if(x)l.push([q.t,x])});
+  if(r.obs&&String(r.obs).trim())l.push(['Comentário anotado na visita',String(r.obs).trim()]);
+  return l;
+}
 const $=id=>document.getElementById(id);
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 let tToast=null;
@@ -93,10 +145,17 @@ const pendente=t=>(t.respostas||[]).some(r=>r.situacao==='pendente');
 const ultima=t=>(t.respostas||[]).slice(-1)[0]||null;
 function cartao(t){
   const pz=prazoTxt(t),esp=pendente(t),u=ultima(t),aberta=E.aberta===t.id,f=E.fotos[t.id];
-  let h='<article class="cx '+esc(t.grav)+'" data-id="'+esc(t.id)+'"><div class="top"><span class="selo '+esc(t.grav)+'">'+(GRAV[t.grav]||'')+'</span>'+
+  let h='<article class="cx '+esc(t.grav)+(ALVO===t.id?' alvo':'')+'" id="cx'+esc(t.id)+'" data-id="'+esc(t.id)+'"><div class="top"><span class="selo '+esc(t.grav)+'">'+(GRAV[t.grav]||'')+'</span>'+
     (esp?'<span class="selo esp">Respondida: aguardando o RTM</span>':'<span class="pz '+pz[1]+'">'+pz[0]+'</span>')+'</div>'+
-    '<h2>'+esc(t.titulo)+'</h2><div class="cli">'+esc(t.cliente)+' · '+esc(t.cod)+'</div>'+
-    '<div class="onde">'+esc(['Rota '+(t.rota||'—'),t.bairro,t.cidade].filter(Boolean).join(' · '))+'</div>';
+    '<div class="cliq"><b>'+esc(nomeBonito(t.cliente))+'</b><span>Código '+esc(t.cod)+'</span></div>'+
+    '<h2>'+esc(t.titulo)+'</h2>'+
+    '<div class="onde">'+esc(['Rota '+(t.rota||'—'),nomeBonito(t.bairro),nomeBonito(t.cidade),t.consultor?'Consultor: '+nomeBonito(t.consultor):''].filter(Boolean).join(' · '))+
+    (t.lat!=null&&t.lon!=null?' · <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(t.lat+','+t.lon)+'" target="_blank" rel="noopener" style="color:var(--azul)">ver no mapa</a>':'')+'</div>';
+  const v=t.visita;
+  if(v&&v.data)h+='<div class="vis">'+esc('Visitado em '+dm(v.data)+(v.hora?' às '+v.hora:'')+(v.dev?' por '+v.dev:'')+(v.distM!=null?' (a '+v.distM+' m do cliente)':''))+'</div>';
+  const ds=disseDe(t);
+  if(ds.length)h+='<div class="rot">O que o cliente disse</div><div class="disse">'+ds.map(p=>'<div><span>'+esc(p[0])+'</span><b>'+esc(p[1])+'</b></div>').join('')+'</div>';
+  if(t.regra||t.titulo)h+='<div class="rot">O que precisa ser feito</div><div class="fazer">'+esc(FAZER[t.regra]||'Tratar o ponto com o cliente e responder aqui o que foi feito.')+'</div>';
   (t.respostas||[]).forEach(r=>{h+='<div class="ant'+(r.situacao==='devolvida'?' dev':'')+'"><b>'+esc(nomeBonito(r.nome)||'Resposta')+' · '+qd(r.em)+(r.temFoto?' · com foto':'')+
     (r.situacao==='devolvida'?' · devolvida pelo RTM':'')+'</b><p>'+esc(r.texto)+'</p>'+(r.situacao==='devolvida'&&r.motivo?'<p><b>O que faltou:</b>'+esc(r.motivo)+'</p>':'')+'</div>'});
   if(!esp){
@@ -109,7 +168,9 @@ function cartao(t){
   return h+'</article>';
 }
 function pinta(){
-  const fazer=E.lista.filter(t=>!pendente(t)),esp=E.lista.filter(pendente),l=E.filtro==='esp'?esp:fazer;
+  const fazer=E.lista.filter(t=>!pendente(t)),esp=E.lista.filter(pendente),l0=E.filtro==='esp'?esp:fazer;
+  /* a tratativa do botao "Responder este" vem primeiro */
+  const l=ALVO?l0.filter(t=>t.id===ALVO).concat(l0.filter(t=>t.id!==ALVO)):l0;
   const n=g=>fazer.filter(t=>t.grav===g).length;
   $('quem').textContent=E.pessoa?'Olá, '+(nomeBonito(E.pessoa.nome).split(' ')[0]||'tudo bem')+' · '+(PAPEL[E.pessoa.papel]||''):'';
   let h='<div class="resumo"><button data-f="fazer" aria-pressed="'+(E.filtro==='fazer')+'">Para responder · '+fazer.length+'</button>'+
@@ -162,11 +223,18 @@ async function envia(id,b){
 }
 async function carrega(){
   const j=await chama('link_abrir',{p_chave:CHAVE});
-  E.lista=j.tratativas||[];E.pessoa=j.pessoa||null;pinta();
+  E.lista=j.tratativas||[];E.pessoa=j.pessoa||null;E.pesquisas=j.pesquisas||{};pinta();
 }
 (async()=>{
   if(!/^[0-9a-f]{32}$/.test(CHAVE)){$('main').innerHTML='<div class="msg"><b>Link incompleto.</b>Abra de novo pelo link que o RTM mandou para você.</div>';return}
-  try{await carrega()}
+  try{
+    await carrega();
+    /* veio do botao "Responder este" do e-mail: vai direto na tratativa, com a resposta aberta */
+    const t=ALVO&&E.lista.find(x=>x.id===ALVO);
+    if(t){E.filtro=pendente(t)?'esp':'fazer';if(!pendente(t))E.aberta=t.id;pinta();
+      window.scrollTo(0,0)}
+    else if(ALVO)toast('Esta tratativa já foi resolvida ou não é mais sua.');
+  }
   catch(e){$('main').innerHTML='<div class="msg"><b>Não deu para abrir.</b>'+esc(e.message)+'</div>'}
 })();
 </script>
