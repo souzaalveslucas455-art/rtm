@@ -323,6 +323,123 @@ svg.chegada .hj{fill:#1A1D21;font-weight:800}
 .accam button.v{background:var(--verde-bg)}.accam button.v b,.accam button.v span{color:var(--verde)}
 .acprog{display:grid;gap:3px;min-width:110px}.acprog .dztr{height:8px}.acprog .dztr i{background:var(--verde)}
 .acprog small{font-size:11.5px;color:var(--ink2)}
+/* ---------- Painel das tratativas (aba Acompanhamentos, visão Painel) ---------- */
+.acpvis{display:inline-flex;background:#E7E8EB;border-radius:11px;padding:3px;gap:2px;align-self:flex-start}
+.acpvis button{border:0;background:transparent;border-radius:9px;padding:7px 16px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink2);cursor:pointer}
+.acpvis button[aria-selected=true]{background:var(--papel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.acp{display:flex;flex-direction:column;gap:18px}
+.acp .kpgs{grid-auto-columns:minmax(0,1fr)}
+.acpg2{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.acpg2.meio{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:1150px){.acpg2,.acpg2.meio{grid-template-columns:minmax(0,1fr)}}
+.acp .cartao{display:flex;flex-direction:column}
+.acp .cartao>.cc{flex:1}
+.acp .cartao>.tt{flex-wrap:wrap}
+.acpleg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-left:auto}
+.acpleg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+/* barra empilhada: grave, média, simples (abertas) e resolvida */
+.acpst{display:flex;height:12px;border-radius:6px;background:#EEF0F3;overflow:hidden;min-width:0}
+.acpst i{display:block;height:100%}
+.acpst .g{background:#E4002B}.acpst .m{background:#F59E0B}.acpst .s{background:#60A5FA}.acpst .ok{background:#16A34A}
+.acparea{display:grid;grid-template-columns:minmax(150px,.9fr) minmax(0,2fr) 92px;gap:6px 14px;align-items:center;padding:11px 0;border-bottom:1px solid #F0F1F3}
+.acparea:last-child{border-bottom:0}
+.acparea .nm{display:flex;gap:9px;align-items:center;min-width:0}
+.acparea .nm b{font-size:14px}.acparea .nm small{display:block;color:var(--ink2);font-size:11.5px}
+.acparea .bol{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+.acparea .vl{text-align:right;font-variant-numeric:tabular-nums}.acparea .vl b{font-size:18px;display:block;line-height:1.1}.acparea .vl small{color:var(--ink2);font-size:11.5px}
+.acparea .ds{grid-column:2/4;font-size:12px;color:var(--ink2);margin-top:-2px}
+.acparea .ds b{color:var(--ink)}
+@media(max-width:700px){.acparea{grid-template-columns:minmax(0,1fr) 80px}.acparea .acpst{grid-column:1/3;grid-row:2}.acparea .ds{grid-column:1/3}}
+/* rosca da gravidade */
+.acpdon{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.acpdon .rs{width:168px;height:168px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative}
+.acpdon .rs::after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--papel)}
+.acpdon .rs div{position:relative;z-index:1;text-align:center}.acpdon .rs b{display:block;font-size:30px;font-weight:800;line-height:1}.acpdon .rs span{font-size:12px;color:var(--ink2)}
+.acpdon ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;flex:1;min-width:180px}
+.acpdon li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 9px;align-items:center;font-size:13px}
+.acpdon li i{width:12px;height:12px;border-radius:4px}.acpdon li b{font-variant-numeric:tabular-nums}
+.acpdon li small{grid-column:2/4;color:var(--ink2);font-size:11.5px}
+/* ranking dos motivos */
+.acpmot{border-bottom:1px solid #F0F1F3}
+.acpmot:last-child{border-bottom:0}
+.acpmot>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(0,1.3fr) 104px 22px;gap:4px 14px;align-items:center;padding:12px 18px}
+.acpmot>button:hover{background:#FAFAFB}
+.acpmot>button:focus-visible{outline:2px solid var(--azul);outline-offset:-2px}
+.acpmot .rk{width:28px;height:28px;border-radius:8px;background:#EEF0F3;display:grid;place-items:center;font-weight:800;font-size:13px;color:var(--ink2)}
+.acpmot:nth-child(-n+3) .rk{background:var(--ink);color:#fff}
+.acpmot .tx{min-width:0}.acpmot .tx b{font-size:14px;display:block}
+.acpmot .tx small{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:var(--ink2);font-size:11.5px;margin-top:3px}
+.acpmot .chip{display:inline-flex;align-items:center;gap:5px;font-weight:700}
+.acpmot .chip i{width:8px;height:8px;border-radius:50%}
+.acpmot .br{display:grid;gap:4px;min-width:0}
+.acpmot .br q{font-size:12px;color:var(--ink2);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;quotes:"“" "”"}
+.acpmot .vl{text-align:right;font-variant-numeric:tabular-nums}.acpmot .vl b{font-size:20px;display:block;line-height:1.1}.acpmot .vl small{font-size:11.5px;color:var(--ink2)}
+.acpmot .sx{color:var(--ink3);font-size:18px;transition:transform .15s;text-align:center}
+.acpmot.on .sx{transform:rotate(90deg)}
+.acpmot.on>button{background:#FAFAFB}
+.acpdet{padding:4px 18px 18px 62px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;background:#FAFAFB}
+@media(max-width:1000px){.acpdet{grid-template-columns:minmax(0,1fr);padding-left:18px}.acpmot>button{grid-template-columns:30px minmax(0,1fr) 80px 18px}.acpmot .br{grid-column:2/4;grid-row:2}}
+.acpdet h4{margin:10px 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}
+.acpvoz{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.acpvoz button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--papel);border:1px solid var(--linha);border-radius:12px;padding:12px 13px 11px;display:flex;flex-direction:column;gap:7px;position:relative}
+.acpvoz button:hover{border-color:#C9CDD4;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.acpvoz button:focus-visible{outline:2px solid var(--azul)}
+.acpvoz p{margin:0;font-size:13px;line-height:1.45;color:var(--ink)}
+.acpvoz p::before{content:"“";font-size:26px;line-height:0;vertical-align:-9px;color:var(--verm);margin-right:2px;font-family:Georgia,serif}
+.acpvoz small{font-size:11.5px;color:var(--ink2)}
+.acpvoz .nt{position:absolute;top:10px;right:10px}
+.acppal{display:flex;flex-wrap:wrap;gap:6px}
+.acppal span{background:var(--papel);border:1px solid var(--linha);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:600}
+.acppal span b{color:var(--verm-esc);margin-left:4px}
+.acplin{display:grid;gap:7px;font-size:12.5px}
+.acplin div{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(34px,auto);gap:8px;align-items:center}
+.acplin .dztr{height:8px}
+/* funil do comercial */
+.acpfun{display:grid;gap:9px}
+.acpfun div{display:grid;grid-template-columns:116px minmax(0,1fr) 150px;gap:12px;align-items:center;font-size:13px}
+.acpfun span.bx{display:block;height:30px;border-radius:8px;background:#EEF0F3;position:relative;overflow:hidden}
+.acpfun span.bx i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;display:flex;align-items:center;padding-left:10px;color:#fff;font-weight:800;font-size:13px;min-width:34px;box-sizing:border-box}
+.acpfun .vl{text-align:right;font-size:12px;color:var(--ink2)}.acpfun .vl b{color:var(--ink);font-size:13px}
+.acpfun>p{margin:6px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.45}
+/* quem está respondendo */
+.acppes{display:grid;gap:2px}
+.acppes div{display:grid;grid-template-columns:minmax(0,1fr) 112px 70px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #F0F1F3;font-size:13px}
+.acppes div:last-child{border-bottom:0}
+.acppes small{display:block;font-size:11.5px;color:var(--ink2)}
+.acppes .vl{text-align:right;font-variant-numeric:tabular-nums}
+.acppes .dztr{height:8px}.acppes .dztr i{background:var(--verde)}
+/* ritmo por dia */
+.acprit{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:190px;padding-top:16px}
+.acprit>div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;min-width:0}
+.acprit .cs{display:flex;gap:2px;align-items:flex-end;flex:1;min-height:0;width:100%;justify-content:center}
+.acprit .cs i{display:block;width:42%;max-width:16px;border-radius:4px 4px 0 0;position:relative}
+.acprit .cs i.n{background:#9CA3AF}.acprit .cs i.r{background:#16A34A}
+.acprit .cs i b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--ink2);margin-bottom:2px}
+.acprit small{font-size:10.5px;color:var(--ink2);white-space:nowrap}
+.acprit>div.hj small{color:var(--ink);font-weight:800}
+.acprit>div.fds{opacity:.55}
+/* onde se concentra */
+.acptop{display:grid;gap:0}
+.acptop>*{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1.1fr) 44px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #F0F1F3;font-size:13px;cursor:pointer}
+.acptop>*:last-child{border-bottom:0}
+.acptop>*:hover b{color:var(--azul)}
+.acptop>*:focus-visible{outline:2px solid var(--azul)}
+.acptop small{display:block;color:var(--ink2);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acptop .vl{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.acptop .mt{display:flex;gap:4px;flex-wrap:nowrap;overflow:hidden;min-width:0}.acptop .mt span{font-size:11px;background:#EEF0F3;border-radius:6px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.acptop .mt span.mais{flex:none}
+/* respostas do comercial */
+.acpres{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.acpres button{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;background:var(--papel)}
+.acpres button:hover{border-color:#C9CDD4}
+.acpres button:focus-visible{outline:2px solid var(--azul)}
+.acpres .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12.5px}
+.acpres p{margin:0;font-size:13px;line-height:1.45}
+.acpres small{color:var(--ink2);font-size:11.5px}
+.acpdestaque{background:linear-gradient(135deg,#1A1D21 0%,#2B2C30 100%);color:#fff;border-radius:16px;padding:18px 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center}
+.acpdestaque b{font-size:17px;line-height:1.35}.acpdestaque span{color:#C7C7CF;font-size:13px;line-height:1.45;grid-column:1}
+.acpdestaque .bt{grid-column:2;grid-row:1/3;background:#fff;border-color:#fff;color:var(--ink)}
+@media(max-width:800px){.acpdestaque{grid-template-columns:minmax(0,1fr)}.acpdestaque .bt{grid-column:1;grid-row:auto;justify-self:start}}
 @media(max-width:900px){.chg3{grid-template-columns:1fr}.dzr{grid-template-columns:1fr}.dzr .vl{text-align:left}.accam{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .dzplacar{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
 .dzc{text-align:left;background:var(--papel);border:1px solid var(--linha);border-top:5px solid var(--cd,var(--ink3));border-radius:16px;padding:16px 18px;cursor:pointer;display:flex;flex-direction:column;gap:9px;min-width:0}
@@ -634,7 +751,7 @@ body.teste .cab{top:0}
    o que protege os dados é o login do coordenador e as regras do banco.
    Tudo o que este painel guarda no navegador usa chaves com o prefixo rtm_painel_.
    ============================================================================ */
-const VERSAO='1.11.0';
+const VERSAO='1.12.0';
 const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
 const K_SESSAO='rtm_painel_sessao',K_EMAIL='rtm_painel_email';
 /* Portal de teste: o mesmo painel aberto com "?teste" no endereço. Lê e grava na pasta "rtm_teste"
@@ -3642,9 +3759,222 @@ function pqCartaoAc(a){
       :a.enviadoEm?'<span class="selo b env">Enviada em '+new Date(a.enviadoEm).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+(a.enviadoCanal==='whatsapp'?' · WhatsApp':a.enviadoCanal==='email'?' · e-mail':'')+'</span>':'')+
     (a.nota?'<span>'+esc(a.nota.length>90?a.nota.slice(0,90)+'…':a.nota)+'</span>':'')+'</button>';
 }
+/* ---------- Painel das tratativas: a visão geral da aba Acompanhamentos (portal 1.12.0) ----------
+   Tudo é calculado aqui, com o que a tela já tem: as tratativas (PQD.ac), o que o cliente disse na visita
+   (PQD.resp) e as respostas do comercial pelo link. Nada novo no banco. Respeita os filtros de cima.
+   As canceladas ficam de fora. */
+const ACP_AREAS=[['Comercial','#E4002B','supervisor, gerente e consultor'],['Logística','#D97706','entrega e falta de produto'],
+  ['Cadastro','#6D4BC4','troca de dono e ponto que não existe'],['Suporte do BAND TOGO','#2F7F86','erro no aplicativo'],['Desenvolvedor','#1E6FD9','voltar ao cliente: ele vê no app']];
+const acpArea=a=>{const p=String(a.para||'').trim();return /^desenvolvedor/i.test(p)?'Desenvolvedor':/^(supervisor|gerente|consultor)/i.test(p)?'Comercial':p||'Sem área'};
+const acpAreaInfo=n=>ACP_AREAS.find(x=>x[0]===n)||[n,'#64748B',''];
+const acpDe=n=>(n==='Logística'?'da ':'do ')+n;
+const acpTema=a=>String(a.titulo||'').replace(/\s*\(.*\)\s*$/,'').trim()||'Sem título';
+const acpDia=t=>{if(!t)return '';const d=new Date(t);if(isNaN(d))return '';return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const acpObs=a=>{const r=PQD.resp[a.cod],o=r&&r.r&&r.r.obs;return typeof o==='string'?o.trim():''};
+const acpEnviada=a=>!!a.enviadoEm||(a.pessoas||[]).some(p=>p.enviadoEm);
+const acpSemAc=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const ACP_PARADA=new Set(acpSemAc('a o e é de da do das dos que em no na nos nas um uma uns umas para pra pro por com não se ele ela eles elas mais muito muita pouco já tem ter teve tinha '+
+  'foi ser são está estão estava isso este esta essa esse aquele aqui ali lá mas como quando onde sobre também só ao aos à às as os meu minha seu sua seus suas nós vai vem ou porque pois '+
+  'cliente clientes disse falou fala falando quer queria dia dias vez vezes sempre nunca até cada outro outra outros mesmo bem bom boa ainda depois antes agora hoje então assim '+
+  'pelo pela pelos pelas fazer faz feito tudo nada nem lhe dele dela estar sendo vou tava fica ficou ficar quase toda todo todos todas ficam vezes desde').split(' '));
+/* as palavras que mais se repetem nos comentários (cada comentário conta uma vez por palavra) */
+function acpPalavras(textos,max){
+  const n={},forma={};
+  textos.forEach(t=>{const vistas=new Set();
+    String(t).toLowerCase().split(/[^0-9a-zà-öø-ÿ]+/).forEach(w=>{const k=acpSemAc(w);
+      if(k.length<4||ACP_PARADA.has(k)||/^\d+$/.test(k)||vistas.has(k))return;vistas.add(k);n[k]=(n[k]||0)+1;if(!forma[k])forma[k]=w})});
+  return Object.keys(n).filter(k=>n[k]>1).sort((a,b)=>n[b]-n[a]||a.localeCompare(b)).slice(0,max||10).map(k=>[forma[k],n[k]]);
+}
+/* barra empilhada: graves, médias e simples abertas e as resolvidas; o tamanho é relativo ao maior da lista */
+function acpBarra(xs,max){
+  const ct=f=>xs.filter(f).length,g=ct(a=>pqAberto(a)&&acGrav(a)==='grave'),m=ct(a=>pqAberto(a)&&acGrav(a)==='media'),s=ct(a=>pqAberto(a)&&acGrav(a)==='simples'),
+    ok=ct(a=>a.status==='resolvido'),w=v=>(max?v*100/max:0).toFixed(2)+'%';
+  return '<span class="acpst" title="'+fmt(g)+' graves, '+fmt(m)+' médias e '+fmt(s)+' simples abertas · '+fmt(ok)+' resolvidas">'+
+    '<i class="g" style="width:'+w(g)+'"></i><i class="m" style="width:'+w(m)+'"></i><i class="s" style="width:'+w(s)+'"></i><i class="ok" style="width:'+w(ok)+'"></i></span>';
+}
+const ACP_LEG='<span class="acpleg"><span><i style="background:#E4002B"></i>Grave</span><span><i style="background:#F59E0B"></i>Média</span>'+
+  '<span><i style="background:#60A5FA"></i>Simples</span><span><i style="background:#16A34A"></i>Resolvida</span></span>';
+/* cada pessoa do comercial e das áreas: quanto recebeu, quanto foi enviado, se abriu o link e quanto já tratou */
+function acpPessoas(fora){
+  const g={};
+  fora.forEach(a=>acDest(a).forEach(d=>{const k=d.papel+'|'+d.chave,x=g[k]=g[k]||{d,n:0,env:0,viu:0,tr:0,venc:0},p=acPes(a,d);
+    x.n++;if(p.enviadoEm)x.env++;if(p.vistoEm)x.viu++;if(pqVencido(a))x.venc++;
+    if(a.status==='resolvido'||acResp(a).some(r=>r.papel===d.papel&&r.chave===d.chave))x.tr++}));
+  return Object.values(g).sort((a,b)=>b.n-a.n);
+}
+/* o detalhe de um motivo: a voz do cliente, as palavras que mais aparecem, onde aparece e o andamento */
+function acpDetalhe(x){
+  const voz=x.voz.slice(0,6),pal=acpPalavras(x.voz.map(v=>v.t),12),dev=x.area==='Desenvolvedor';
+  const rot={};x.acs.forEach(a=>{const c=PQD.porCod[a.cod]||{},r=c.rota||'—';(rot[r]=rot[r]||{r,cons:c.consultor||'',n:0}).n++});
+  const rl=Object.values(rot).sort((a,b)=>b.n-a.n).slice(0,5),rmax=rl.length?rl[0].n:1;
+  const nResp=x.acs.reduce((s,a)=>s+acResp(a).length,0),nEnv=x.acs.filter(acpEnviada).length;
+  const lin=(t,v)=>'<div><span>'+t+'</span><span></span><b style="text-align:right">'+v+'</b></div>';
+  return '<div class="acpdet"><div><h4>O que os clientes disseram na visita'+(x.voz.length>voz.length?' · '+voz.length+' de '+fmt(x.voz.length)+' comentários':'')+'</h4>'+
+    (voz.length?'<div class="acpvoz">'+voz.map(v=>{const c=PQD.porCod[v.a.cod]||{},r=PQD.resp[v.a.cod]||{},nps=r.r&&typeof r.r.nps==='number'?r.r.nps:null;
+      return '<button data-cod="'+esc(v.a.cod)+'" data-ac="'+esc(v.a.id)+'" title="Abrir a ficha do cliente">'+
+        (nps!=null?'<span class="selo '+(nps>=9?'v':nps>=7?'c':'r')+' nt">nota '+nps+'</span>':'')+
+        '<p'+(nps!=null?' style="padding-right:54px"':'')+'>'+esc(v.t.length>280?v.t.slice(0,280)+'…':v.t)+'</p>'+
+        '<small><b>'+esc(c.nome||'Cliente')+'</b> · '+esc(v.a.cod)+' · rota '+esc(c.rota||'—')+(r.data?' · '+esc(String(r.data).slice(0,5)):'')+'</small></button>'}).join('')+'</div>'
+      :'<div class="info">Os clientes deste motivo não deixaram comentário na visita.</div>')+'</div>'+
+    '<div>'+(pal.length?'<h4>Palavras que mais aparecem</h4><div class="acppal">'+pal.map(p=>'<span>'+esc(p[0])+'<b>'+p[1]+'</b></span>').join('')+'</div>':'')+
+    '<h4>Onde mais aparece</h4><div class="acplin">'+rl.map(r=>'<div><span>Rota <b>'+esc(r.r)+'</b>'+(r.cons?' · '+esc(acNomeBonito(r.cons).split(' ')[0]):'')+'</span>'+
+      '<span class="dztr"><i style="width:'+(r.n*100/rmax)+'%"></i></span><b style="text-align:right">'+fmt(r.n)+'</b></div>').join('')+'</div>'+
+    '<h4>Andamento</h4><div class="acplin">'+(dev?'':lin('Enviadas',fmt(nEnv)+' de '+fmt(x.acs.length))+lin('Respostas pelo link',fmt(nResp)))+
+      lin('Resolvidas',fmt(x.ok)+' de '+fmt(x.acs.length))+(x.venc?lin('<span style="color:var(--verm-esc)">Vencidas</span>','<span style="color:var(--verm-esc)">'+fmt(x.venc)+'</span>'):'')+'</div></div></div>';
+}
+function acpPainel(){
+  const todas=pqAcF().filter(a=>a.status!=='cancelado');
+  if(!todas.length)return '<div class="info">Nenhuma tratativa com estes filtros. Mude os filtros de cima para ver o painel.</div>';
+  const ab=todas.filter(pqAberto),res=todas.filter(a=>a.status==='resolvido'),venc=ab.filter(pqVencido);
+  const grN=k=>ab.filter(a=>acGrav(a)===k).length,gr=grN('grave'),md=grN('media'),sp=grN('simples');
+  /* o que vai para o comercial e as áreas (o do desenvolvedor ele vê no app) */
+  const fora=todas.filter(a=>acGrupo(a)!=='dev'),foraAb=fora.filter(pqAberto),dev=todas.filter(a=>acGrupo(a)==='dev');
+  const env=fora.filter(acpEnviada),viu=env.filter(a=>acVista(a)),resp=fora.filter(a=>acResp(a).length),okF=fora.filter(a=>a.status==='resolvido');
+  const durs=res.filter(a=>a.abertoEm&&a.resolvidoEm).map(a=>Math.max(0,(new Date(a.resolvidoEm)-new Date(a.abertoEm))/864e5));
+  const dm=durs.length?pqMedia(durs):null;
+  const nd=v=>{if(v<1)return 'menos de 1 dia';const r=Math.round(v*10)/10;return r.toLocaleString('pt-BR')+(r===1?' dia':' dias')};
+  const pEnv=pct(env.length,fora.length),pViu=pct(viu.length,env.length),pRes=pct(res.length,todas.length);
+
+  /* motivos: pela regra que abriu a tratativa; o nome é o título mais comum, sem o detalhe entre parênteses */
+  const mots={};todas.forEach(a=>{const k=a.regra||acpTema(a),x=mots[k]=mots[k]||{k,acs:[],temas:{}};x.acs.push(a);const t=acpTema(a);x.temas[t]=(x.temas[t]||0)+1});
+  const mais=o=>Object.keys(o).sort((p,q)=>o[q]-o[p])[0];
+  /* quantos motivos diferentes cada cliente tem (sem contar o voltar ao cliente, do desenvolvedor) */
+  const motCli={};todas.forEach(a=>{if(acGrupo(a)==='dev')return;(motCli[a.cod]=motCli[a.cod]||new Set()).add(a.regra||acpTema(a))});
+  const ml=Object.values(mots).map(x=>{
+    const ar={},gv={};x.acs.forEach(a=>{const n=acpArea(a),g=acGrav(a);ar[n]=(ar[n]||0)+1;gv[g]=(gv[g]||0)+1});
+    x.nome=mais(x.temas);x.area=mais(ar);x.grav=Object.keys(gv).sort((p,q)=>gv[q]-gv[p]||AC_GRAV[p][2]-AC_GRAV[q][2])[0];
+    x.venc=x.acs.filter(pqVencido).length;x.ok=x.acs.filter(a=>a.status==='resolvido').length;
+    /* a voz do cliente: um comentário por cliente. O comentário é da visita inteira; por isso vem primeiro
+       o cliente que só tem este motivo (o comentário fala dele), e depois os mais completos */
+    const vistos=new Set(),textos=new Set();x.voz=[];
+    x.acs.forEach(a=>{const t=acpObs(a),tk=acpSemAc(t).replace(/\W+/g,'');if(t.length<8||vistos.has(a.cod)||textos.has(tk))return;vistos.add(a.cod);textos.add(tk);x.voz.push({a,t,o:(motCli[a.cod]||new Set()).size})});
+    x.voz.sort((p,q)=>p.o-q.o||q.t.length-p.t.length||String(q.a.abertoEm).localeCompare(String(p.a.abertoEm)));
+    return x}).sort((p,q)=>q.acs.length-p.acs.length);
+  const maxM=ml.length?ml[0].acs.length:1,verTodos=!!FPQ.acpTodos,mostra=verTodos?ml:ml.slice(0,8);
+  if(FPQ.acpMot&&!mots[FPQ.acpMot])FPQ.acpMot='';
+  const linhaMot=(x,i)=>{const ai=acpAreaInfo(x.area),gv=AC_GRAV[x.grav],on=FPQ.acpMot===x.k,v0=x.voz[0];
+    return '<div class="acpmot'+(on?' on':'')+'"><button data-acpmot="'+esc(x.k)+'" aria-expanded="'+on+'">'+
+      '<span class="rk">'+(i+1)+'</span>'+
+      '<span class="tx"><b>'+esc(x.nome)+'</b><small><span class="chip" style="color:'+ai[1]+'"><i style="background:'+ai[1]+'"></i>'+esc(x.area)+'</span>'+
+        '<span class="selo '+gv[1]+'" style="font-size:11px;padding:1px 7px">'+gv[0]+'</span>'+
+        (x.venc?'<span style="color:var(--verm-esc);font-weight:700">'+fmt(x.venc)+(x.venc===1?' vencida':' vencidas')+'</span>':'')+
+        (x.voz.length?'<span>'+fmt(x.voz.length)+(x.voz.length===1?' comentário':' comentários')+'</span>':'')+'</small></span>'+
+      '<span class="br">'+acpBarra(x.acs,maxM)+(v0?'<q>'+esc(v0.t)+'</q>':'<q style="font-style:normal;quotes:none">sem comentário do cliente</q>')+'</span>'+
+      '<span class="vl"><b>'+fmt(x.acs.length)+'</b><small>'+fpct(pct(x.acs.length,todas.length))+' do total</small></span>'+
+      '<span class="sx" aria-hidden="true">›</span></button>'+(on?acpDetalhe(x):'')+'</div>'};
+
+  /* áreas: quem trata o quê */
+  const ars={};todas.forEach(a=>{const n=acpArea(a);(ars[n]=ars[n]||[]).push(a)});
+  const ordA=n=>{const k=ACP_AREAS.findIndex(x=>x[0]===n);return k<0?99:k};
+  const al=Object.keys(ars).sort((p,q)=>ars[q].length-ars[p].length||ordA(p)-ordA(q)),amax=Math.max(...al.map(n=>ars[n].length));
+  const linhaArea=n=>{const xs=ars[n],ai=acpAreaInfo(n),nAb=xs.filter(pqAberto).length,ok=xs.filter(a=>a.status==='resolvido').length,v=xs.filter(pqVencido).length;
+    const tm={};xs.forEach(a=>{const t=acpTema(a);tm[t]=(tm[t]||0)+1});const t1=mais(tm);
+    return '<div class="acparea"><span class="nm"><span class="bol" style="background:'+ai[1]+'">'+esc(n.charAt(0))+'</span><span><b>'+esc(n)+'</b><small>'+esc(ai[2])+'</small></span></span>'+
+      acpBarra(xs,amax)+'<span class="vl"><b>'+fmt(xs.length)+'</b><small>'+fpct(pct(xs.length,todas.length))+' do total</small></span>'+
+      '<span class="ds"><b>'+fmt(nAb)+'</b> abertas · <b>'+fmt(ok)+'</b> resolvidas ('+fpct(pct(ok,xs.length))+')'+
+        (v?' · <b style="color:var(--verm-esc)">'+fmt(v)+(v===1?' vencida':' vencidas')+'</b>':'')+' · mais comum: <b>'+esc(t1)+'</b> ('+fmt(tm[t1])+')</span></div>'};
+
+  /* gravidade das abertas, numa rosca */
+  const tot=ab.length,g1=tot?gr*360/tot:0,g2=tot?(gr+md)*360/tot:0;
+  const rosca='<div class="acpdon"><div class="rs" style="background:'+(tot?'conic-gradient(#E4002B 0 '+g1+'deg,#F59E0B '+g1+'deg '+g2+'deg,#60A5FA '+g2+'deg 360deg)':'#EEF0F3')+'">'+
+      '<div><b>'+fmt(tot)+'</b><span>'+(tot===1?'aberta':'abertas')+'</span></div></div><ul>'+
+    [['grave','#E4002B',gr,'vão até o gerente'],['media','#F59E0B',md,'consultor e supervisor'],['simples','#60A5FA',sp,'só o consultor']].map(g=>
+      '<li><i style="background:'+g[1]+'"></i><span>'+AC_GRAV[g[0]][0]+'</span><b>'+fmt(g[2])+'</b><small>'+fpct(pct(g[2],tot))+' das abertas · '+g[3]+'</small></li>').join('')+
+    '<li><i style="background:var(--verm-esc)"></i><span>Vencidas</span><b>'+fmt(venc.length)+'</b><small>passaram do prazo e ninguém resolveu</small></li></ul></div>';
+
+  /* o funil do comercial e das áreas */
+  const fz=[['Nasceram',fora.length,'#1A1D21','do comercial e das áreas'],['Enviadas',env.length,'#1E6FD9',fpct(pEnv)+' das que nasceram'],
+    ['Abriram o link',viu.length,'#6D4BC4',fpct(pViu)+' das enviadas'],['Responderam',resp.length,'#D97706',fpct(pct(resp.length,viu.length))+' de quem abriu'],
+    ['Resolvidas',okF.length,'#16A34A',fpct(pct(okF.length,fora.length))+' do total']];
+  const funil='<div class="acpfun">'+fz.map(f=>'<div><span>'+f[0]+'</span><span class="bx"><i style="width:'+pct(f[1],fora.length||1)+'%;background:'+f[2]+'">'+fmt(f[1])+'</i></span>'+
+      '<span class="vl">'+f[3]+'</span></div>').join('')+
+    (dev.length?'<p>Do desenvolvedor (voltar ao cliente): <b>'+fmt(dev.length)+'</b>, '+fmt(dev.filter(a=>a.status==='resolvido').length)+' já resolvidas no app ('+
+      fpct(pct(dev.filter(a=>a.status==='resolvido').length,dev.length))+'). Ele vê na tela do cliente, sem envio.</p>':'')+'</div>';
+
+  /* quem está tratando */
+  const ps=acpPessoas(fora).slice(0,8);
+  const pessoas=ps.length?'<div class="acppes">'+ps.map(x=>{const p=pct(x.tr,x.n);
+    return '<div><span><b>'+esc(acNomePessoa(x.d))+'</b><small>'+esc(acRotulo(x.d))+' · '+(x.viu?'abriu o link':x.env?'ainda não abriu o link':'nada enviado ainda')+'</small></span>'+
+      '<span><span class="dztr"><i style="width:'+p+'%"></i></span><small>'+fpct(p)+' tratado</small></span>'+
+      '<span class="vl"><b>'+fmt(x.n)+'</b>'+(x.venc?'<small style="color:var(--verm-esc)">'+fmt(x.venc)+' vencidas</small>':'<small>tratativas</small>')+'</span></div>'}).join('')+'</div>'
+    :'<div class="vazio" style="padding:20px">Nada do comercial nem das áreas com estes filtros.</div>';
+
+  /* o ritmo: quantas nasceram e quantas foram resolvidas em cada um dos últimos 14 dias */
+  const dias=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);dias.push(d)}
+  const nasc={},rsl={};todas.forEach(a=>{const d=acpDia(a.abertoEm);if(d)nasc[d]=(nasc[d]||0)+1;const r=a.status==='resolvido'?acpDia(a.resolvidoEm):'';if(r)rsl[r]=(rsl[r]||0)+1});
+  const dk=dias.map(acpDia),sN=dk.reduce((s,k)=>s+(nasc[k]||0),0),sR=dk.reduce((s,k)=>s+(rsl[k]||0),0);
+  const rmax=Math.max(1,...dk.map(k=>Math.max(nasc[k]||0,rsl[k]||0))),SEM='DSTQQSS',hoje=pqHoje();
+  const ritmo='<div class="acprit">'+dias.map((d,i)=>{const k=dk[i],n=nasc[k]||0,r=rsl[k]||0,h=v=>v?Math.max(3,v*100/rmax):0;
+    return '<div class="'+(k===hoje?'hj':'')+(d.getDay()===0?' fds':'')+'" title="'+d.toLocaleDateString('pt-BR')+': '+n+(n===1?' nasceu':' nasceram')+', '+r+(r===1?' resolvida':' resolvidas')+'">'+
+      '<span class="cs"><i class="n" style="height:'+h(n)+'%">'+(n?'<b>'+n+'</b>':'')+'</i><i class="r" style="height:'+h(r)+'%">'+(r?'<b>'+r+'</b>':'')+'</i></span>'+
+      '<small>'+(k===hoje?'hoje':String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0'))+'</small><small>'+SEM[d.getDay()]+'</small></div>'}).join('')+'</div>';
+  const resumoRitmo=fmt(sN)+(sN===1?' nasceu':' nasceram')+' e '+fmt(sR)+(sR===1?' foi resolvida':' foram resolvidas')+' · média de '+(Math.round(sN/14*10)/10).toLocaleString('pt-BR')+' novas por dia';
+
+  /* onde se concentra: rotas e clientes */
+  const porRota={};ab.forEach(a=>{const c=PQD.porCod[a.cod]||{},r=c.rota||'—';(porRota[r]=porRota[r]||{r,cons:c.consultor||'',acs:[]}).acs.push(a)});
+  const rotas=Object.values(porRota).sort((a,b)=>b.acs.length-a.acs.length).slice(0,8),rmx=rotas.length?rotas[0].acs.length:1;
+  const htmRotas=rotas.length?'<div class="acptop">'+rotas.map(r=>'<button data-acprota="'+esc(r.r)+'" title="'+(FPQ.rota===r.r?'Tirar o filtro da rota':'Filtrar esta rota')+'">'+
+      '<span><b>Rota '+esc(r.r)+(FPQ.rota===r.r?' · filtrada':'')+'</b><small>'+esc(r.cons?acNomeBonito(r.cons):'sem consultor')+'</small></span>'+acpBarra(r.acs,rmx)+'<span class="vl">'+fmt(r.acs.length)+'</span></button>').join('')+'</div>'
+    :'<div class="vazio" style="padding:20px">Nenhuma tratativa aberta.</div>';
+  const porCli={};ab.forEach(a=>{(porCli[a.cod]=porCli[a.cod]||[]).push(a)});
+  const repet=Object.keys(porCli).filter(k=>porCli[k].length>1).sort((a,b)=>porCli[b].length-porCli[a].length||
+    porCli[b].filter(x=>acGrav(x)==='grave').length-porCli[a].filter(x=>acGrav(x)==='grave').length);
+  const htmCli=repet.length?'<div class="acptop">'+repet.slice(0,8).map(k=>{const c=PQD.porCod[k]||{},xs=porCli[k].slice().sort((p,q)=>AC_GRAV[acGrav(p)][2]-AC_GRAV[acGrav(q)][2]);
+      return '<button data-cod="'+esc(k)+'" data-ac="'+esc(xs[0].id)+'" title="Abrir a ficha do cliente"><span><b>'+esc(c.nome||'Cliente')+'</b><small>'+esc(k)+' · rota '+esc(c.rota||'—')+'</small></span>'+
+        '<span class="mt" title="'+esc(xs.map(acpTema).join(' · '))+'">'+xs.slice(0,2).map(a=>'<span'+(acGrav(a)==='grave'?' style="background:var(--verm-bg);color:var(--verm-esc)"':'')+'>'+esc(acpTema(a))+'</span>').join('')+
+        (xs.length>2?'<span class="mais">+'+(xs.length-2)+'</span>':'')+'</span><span class="vl">'+fmt(xs.length)+'</span></button>'}).join('')+'</div>'
+    :'<div class="vazio" style="padding:20px">Nenhum cliente com mais de uma tratativa aberta.</div>';
+
+  /* as últimas respostas do comercial pelo link */
+  const rs=[];todas.forEach(a=>acResp(a).forEach(r=>rs.push({a,r})));rs.sort((x,y)=>String(y.r.em).localeCompare(String(x.r.em)));
+  const RS={pendente:['Para conferir','a'],aceita:['Aceita','v'],devolvida:['Devolvida','r']};
+  const htmResp=rs.length?'<div class="acpres">'+rs.slice(0,6).map(x=>{const c=PQD.porCod[x.a.cod]||{},st=RS[x.r.situacao]||['Resposta','c'],t=String(x.r.texto||'');
+      return '<button data-cod="'+esc(x.a.cod)+'" data-ac="'+esc(x.a.id)+'" title="Abrir a ficha e conferir"><span class="top"><b>'+esc(acNomeBonito(x.r.nome)||x.r.chave)+'</b><span class="selo '+st[1]+'">'+st[0]+'</span></span>'+
+        '<p>'+esc(t.length>220?t.slice(0,220)+'…':t)+'</p><small>'+esc(acpTema(x.a))+' · '+esc(c.nome||x.a.cod)+' · '+acQd(x.r.em)+(x.r.temFoto?' · com foto':'')+'</small></button>'}).join('')+'</div>'+
+      (rs.length>6?'<p style="margin:10px 0 0;font-size:12.5px;color:var(--ink2)">e mais '+fmt(rs.length-6)+(rs.length-6===1?' resposta':' respostas')+'. Todas estão na ficha de cada cliente.</p>':'')
+    :'<div class="info">Ninguém do comercial respondeu pelo link ainda. Quando responderem, as respostas e as fotos aparecem aqui, as mais novas primeiro.</div>';
+
+  /* a frase de cima: o que mais chama atenção */
+  const m1=ml[0],a1=al[0],naoEnv=foraAb.filter(a=>!acpEnviada(a)).length;
+  const destaque='<div class="acpdestaque"><b>'+(m1?'O motivo que mais aparece é “'+esc(m1.nome)+'”: '+fmt(m1.acs.length)+(m1.acs.length===1?' tratativa':' tratativas')+', '+
+      fpct(pct(m1.acs.length,todas.length))+' do total, '+esc(acpDe(m1.area))+'.':'')+'</b>'+
+    '<span>'+(a1?'Quem mais tem tratativa é '+(a1==='Logística'?'a ':'o ')+esc(a1)+' ('+fmt(ars[a1].length)+', '+fpct(pct(ars[a1].length,todas.length))+'). ':'')+
+      (fora.length?(naoEnv?fmt(naoEnv)+(naoEnv===1?' tratativa aberta do comercial e das áreas ainda não foi enviada.':' tratativas abertas do comercial e das áreas ainda não foram enviadas.')
+        :'Tudo o que está aberto no comercial e nas áreas já foi enviado.'):'')+
+      (venc.length?' '+fmt(venc.length)+(venc.length===1?' já passou do prazo.':' já passaram do prazo.'):'')+'</span>'+
+    (naoEnv?'<button class="bt peq" data-acv="trab">Enviar agora</button>':'')+'</div>';
+
+  const kpis=pqKpiG('Tratativas',fmt(todas.length),fmt(ab.length)+' abertas · '+fmt(res.length)+' resolvidas','escuro')+
+    pqKpiG('Graves abertas',fmt(gr),gr?'vão até o gerente':'nenhuma grave aberta',gr?'v':'')+
+    pqKpiG('Vencidas',fmt(venc.length),fpct(pct(venc.length,ab.length))+' das abertas',venc.length?'a':'',pqBarrinha(pct(venc.length,ab.length)))+
+    pqKpiG('Enviadas',fpct(pEnv),fmt(env.length)+' de '+fmt(fora.length)+' do comercial e das áreas','',pqBarrinha(pEnv))+
+    pqKpiG('Abriram o link',fpct(pViu),fmt(viu.length)+' das '+fmt(env.length)+' enviadas','',pqBarrinha(pViu))+
+    pqKpiG('Resolvidas',fmt(res.length)+'<small> de '+fmt(todas.length)+'</small>',dm!=null?'em média '+nd(dm)+' para resolver':'nenhuma resolvida ainda','g',pqBarrinha(pRes));
+
+  const cart=(tit,sub,miolo,extra,cc)=>'<div class="cartao"><div class="tt"><h2>'+tit+'</h2>'+(sub?'<span>'+sub+'</span>':'')+(extra||'')+'</div>'+
+    (cc===false?miolo:'<div class="cc"'+(cc?' style="'+cc+'"':'')+'>'+miolo+'</div>')+'</div>';
+  return '<div class="acp">'+destaque+'<div class="kpgs">'+kpis+'</div>'+
+    '<div class="acpg2">'+cart('Quem trata o quê','por área, pela gravidade',al.map(linhaArea).join(''),ACP_LEG,'padding-top:4px;padding-bottom:6px')+
+      cart('Gravidade das abertas','',rosca,'','display:flex;align-items:center')+'</div>'+
+    cart('Maiores motivos','clique num motivo para ver o que os clientes disseram',mostra.map(linhaMot).join('')+
+      (ml.length>8?'<div style="padding:10px 18px;border-top:1px solid #F0F1F3"><button class="bt peq" data-acptodos>'+(verTodos?'Mostrar só os 8 maiores':'Ver todos os '+ml.length+' motivos')+'</button></div>':''),ACP_LEG,false)+
+    '<div class="acpg2 meio">'+cart('Andamento do comercial e das áreas','do nascimento até a prova conferida',funil)+
+      cart('Quem está tratando','quem mais recebe e quanto já tratou',pessoas,'','padding-top:6px;padding-bottom:6px')+'</div>'+
+    cart('Ritmo dos últimos 14 dias',resumoRitmo,ritmo,'<span class="acpleg"><span><i style="background:#9CA3AF"></i>Nasceram</span><span><i style="background:#16A34A"></i>Resolvidas</span></span>')+
+    '<div class="acpg2 meio">'+cart('Rotas com mais tratativas abertas','clique para filtrar a rota',htmRotas,'','padding-top:4px;padding-bottom:4px')+
+      cart('Clientes com mais de uma tratativa',repet.length?fmt(repet.length)+(repet.length===1?' cliente':' clientes')+' com duas ou mais abertas':'',htmCli,'','padding-top:4px;padding-bottom:4px')+'</div>'+
+    cart('Últimas respostas do comercial','pelo link, com a prova',htmResp)+'</div>';
+}
+/* a aba Acompanhamentos tem duas visões: o Painel (os números) e Enviar e acompanhar (o envio e o quadro) */
 function pqAcTab(){
-  const l0=pqAcF(),l=FPQ.etapa?l0.filter(a=>acEtapa(a)===FPQ.etapa):l0,ab=l.filter(pqAberto),venc=ab.filter(pqVencido);
   if(!pqAcs().length)return '<div class="info">Nenhum acompanhamento ainda. Eles nascem sozinhos quando uma resposta pede ação: cliente que quer cancelar, consultor que não aparece, entrega atrasada, pedido para conferir.</div>';
+  const v=FPQ.acv==='trab'?'trab':'painel';
+  return '<div class="acpvis" role="tablist" aria-label="Como ver as tratativas">'+[['painel','Painel'],['trab','Enviar e acompanhar']].map(x=>
+      '<button role="tab" data-acv="'+x[0]+'" aria-selected="'+(v===x[0])+'">'+x[1]+'</button>').join('')+'</div>'+
+    (v==='painel'?acpPainel():pqAcTrab());
+}
+function pqAcTrab(){
+  const l0=pqAcF(),l=FPQ.etapa?l0.filter(a=>acEtapa(a)===FPQ.etapa):l0,ab=l.filter(pqAberto),venc=ab.filter(pqVencido);
   const peso=a=>AC_GRAV[acGrav(a)][2]*10+(pqVencido(a)?0:1);
   /* cinco colunas: Nova (ninguém recebeu ainda), Enviada, Em tratativa, Respondida (falta conferir a prova) e Resolvida */
   const col=(et,tit,dica)=>{const x=l.filter(a=>acEtapa(a)===et);
@@ -4026,6 +4356,11 @@ liga.pesquisa=()=>{
   m.querySelectorAll('[data-acgrav]').forEach(b=>b.onclick=()=>{FPQ.grav=b.dataset.acgrav;pintaMain()});
   m.querySelectorAll('[data-acetapa]').forEach(b=>b.onclick=()=>{FPQ.etapa=FPQ.etapa===b.dataset.acetapa?'':b.dataset.acetapa;pintaMain()});
   m.querySelectorAll('[data-acabre]').forEach(b=>b.onclick=()=>ir(b.dataset.acabre));
+  /* o Painel das tratativas */
+  m.querySelectorAll('[data-acv]').forEach(b=>b.onclick=()=>{FPQ.acv=b.dataset.acv;pintaMain();m.scrollTop=0});
+  m.querySelectorAll('[data-acpmot]').forEach(b=>b.onclick=()=>{FPQ.acpMot=FPQ.acpMot===b.dataset.acpmot?'':b.dataset.acpmot;pintaMain()});
+  m.querySelectorAll('[data-acptodos]').forEach(b=>b.onclick=()=>{FPQ.acpTodos=!FPQ.acpTodos;pintaMain()});
+  m.querySelectorAll('[data-acprota]').forEach(b=>b.onclick=()=>{FPQ.rota=FPQ.rota===b.dataset.acprota?'':b.dataset.acprota;pintaMain()});
   m.querySelectorAll('tr[data-ack] [data-acenv]').forEach(b=>b.onclick=()=>acEnvia(b.closest('tr').dataset.ack,b.dataset.acenv));
   if($('pqcsvresp'))$('pqcsvresp').onclick=pqBaixaRespostas;
   if($('pqcsvac'))$('pqcsvac').onclick=pqBaixaAcomp;
