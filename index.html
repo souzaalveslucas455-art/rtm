@@ -643,7 +643,7 @@ textarea.pqou{min-height:58px;margin:-1px 0 9px;border-color:var(--blue)}
    A base vem embutida e funciona sem internet. As respostas ficam no aparelho
    e sobem para a planilha assim que houver sinal.
    =========================================================================== */
-const VERSAO='2.8.1';
+const VERSAO='2.9.0';
 
 /* ---------------- auditoria: erros do app e "estou vivo" ----------------
    Guarda no aparelho os erros que acontecem e manda para o painel de auditoria,
@@ -3762,13 +3762,29 @@ const PQ_QUEST=[
   ops:[['falou','Falei com o responsável','p'],['funcionario','Só tinha funcionário','w'],
        ['ausente','Responsável ausente','w'],['fechado','Fechado no momento','w'],
        ['noturno','Só funciona à noite','w'],['novo_dono','Trocou de dono','w'],
-       ['nao_existe','Não existe mais neste endereço','n'],['recusou','Não quis responder','n']]},
+       ['nao_existe','Não existe mais neste endereço','n'],['recusou','Não quis responder','n'],
+       ['encerrar','Quer encerrar com a Coca-Cola','n']]},
  {id:'volta_quando',bloco:'Retorno',c:'Melhor período para voltar',t:'Qual o melhor período para voltar?',tipo:'uma',
   se:{situacao:PQ_VOLTAR},
   ops:[['manha','De manhã'],['tarde','À tarde'],['noite','À noite'],['nao_sei','Não consegui saber']]},
  {id:'cadastro_novo',bloco:'Troca de dono',c:'Novo cadastro',t:'O novo dono quer fazer o cadastro na BAND?',tipo:'uma',
   se:{situacao:['novo_dono']},
   ops:[['enviado','Sim, documentos já enviados','p'],['falta_doc','Sim, mas falta documento','w'],['nao_quis','Não quis','n']]},
+ /* o cliente quer encerrar com a Coca-Cola: três perguntas curtas e o comentário, e a pesquisa
+    termina ali (pedido do time em 04/12/2026, item 72 do backlog) */
+ {id:'enc_tipo',bloco:'Encerrar',c:'O que o cliente quer',t:'O que o cliente quer?',tipo:'uma',
+  se:{situacao:['encerrar']},
+  ops:[['cancelar','Cancelar o cadastro (parar de comprar)','n'],['quebra','Romper o contrato (devolver a geladeira ou sair da exclusividade)','n']]},
+ {id:'enc_motivo',c:'Motivo para encerrar',t:'Por que o cliente quer encerrar?',tipo:'varias',
+  se:{situacao:['encerrar']},
+  ops:[['preco','Preço'],['consultor','Atendimento do consultor de vendas'],['entrega','Entrega'],['falta','Falta de produto'],
+       ['concorrencia','Foi para a concorrência'],['fechar','Vai fechar ou vender o negócio'],['geladeira','Problema com a geladeira'],['outro','Outro motivo']]},
+ {id:'enc_quem',c:'Quem informou',t:'Quem passou essa informação?',tipo:'uma',
+  se:{situacao:['encerrar']},
+  ops:[['responsavel','O responsável'],['funcionario','Um funcionário']]},
+ {id:'enc_obs',c:'Comentário e justificativa',t:'Comentário e justificativa',tipo:'texto',opc:true,
+  se:{situacao:['encerrar']},
+  ph:'Opcional. O que o cliente disse, com as palavras dele.'},
 
  {id:'vend_freq',bloco:'Consultor de vendas',c:'Frequência do consultor',t:'O consultor de vendas da BAND passa ou liga com que frequência?',tipo:'uma',se:PQ_F,
   ops:[['semanal','Toda semana','p'],['quinzenal','A cada 15 dias'],['mensal','Uma vez por mês','w'],
@@ -3831,6 +3847,7 @@ const PQ_QUEST=[
        ['pedido','Fiz pedido junto com o cliente'],['cv','Encaminhei o pedido para a CV'],
        ['so_pesquisa','Só a pesquisa',null,true]]},
  {id:'obs',bloco:'Observação',c:'Observação',t:'Quer registrar algum comentário?',tipo:'texto',opc:true,
+  nao:{situacao:['encerrar']},
   ph:'Opcional. O que o cliente disse, com as palavras dele.'}
 ];
 /* pergunta sem bloco herda o da anterior */
@@ -3841,7 +3858,8 @@ PQ_QUEST.forEach((q,i)=>{if(!q.bloco)q.bloco=PQ_QUEST[i-1].bloco});
    retorno e troca de dono) valem para qualquer pesquisa: é por elas que o app sabe se o
    cliente foi atendido ou se é para voltar. As perguntas próprias aparecem quando o
    desenvolvedor falou com o responsável. */
-const PQ_PADRAO=PQ_QUEST.slice(),PQ_CHEGADA=PQ_QUEST.slice(0,3);
+const PQ_PADRAO=PQ_QUEST.slice(),
+      PQ_CHEGADA=PQ_QUEST.filter(q=>['situacao','volta_quando','cadastro_novo','enc_tipo','enc_motivo','enc_quem','enc_obs'].indexOf(q.id)>=0);
 let PQ_PROPRIO=false;
 function pqUsaPerguntas(lista){
   let novas=PQ_PADRAO,proprio=false;
@@ -3870,7 +3888,12 @@ pqUsaPerguntas(PESQ&&PESQ.perguntas);   /* a pesquisa guardada no aparelho pode 
 const pqTemItem=(v,x)=>Array.isArray(v)&&v.indexOf(x)>=0;
 const PQ_PERIODO={manha:'de manhã',tarde:'à tarde',noite:'à noite'};
 const PQ_ACOMP=[
- {id:'cancelar',n:'urgente',dias:2,para:'Gerente',t:'Cliente quer cancelar o cadastro',se:r=>r.intencao==='cancelar'},
+ /* o mesmo caminho para o cancelamento do fim da pesquisa e para o "Quer encerrar com a Coca-Cola" da chegada */
+ {id:'cancelar',n:'urgente',dias:2,para:'Gerente',
+  t:r=>{if(r.situacao!=='encerrar')return 'Cliente quer cancelar o cadastro';
+    const q=PQ_PADRAO.find(x=>x.id==='enc_motivo'),m=pqTem(r.enc_motivo)?pqTexto(q,r.enc_motivo,r):'';
+    return ((r.enc_tipo==='quebra'?'Cliente quer romper o contrato com a Coca-Cola':'Cliente quer cancelar o cadastro')+(m?': '+m:'')).slice(0,160)},
+  se:r=>r.intencao==='cancelar'||r.situacao==='encerrar'},
  {id:'reduzir',n:'alto',dias:5,para:'Supervisor',t:'Cliente pensa em reduzir as compras',se:r=>r.intencao==='reduzir'},
  {id:'vendedor',n:'alto',dias:7,para:'Supervisor',
   t:r=>r.vend_freq==='nao_conhece'?'Cliente não sabe quem é o consultor de vendas':
@@ -3895,7 +3918,7 @@ const PQ_ACOMP=[
 /* com perguntas próprias, das regras acima só valem as da chegada (voltar, troca de dono,
    ponto que não existe); as outras nascem das opções que o coordenador marcou como
    "abre acompanhamento" ao montar o formulário */
-const PQ_ACOMP_CHEGADA=['retorno','novo_dono','nao_existe'];
+const PQ_ACOMP_CHEGADA=['retorno','novo_dono','nao_existe','cancelar'];
 function pqAcomp(r){
   const l=PQ_ACOMP.filter(a=>!PQ_PROPRIO||PQ_ACOMP_CHEGADA.indexOf(a.id)>=0)
     .filter(a=>{try{return a.se(r)}catch(e){return false}})
