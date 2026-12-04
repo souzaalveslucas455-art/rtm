@@ -751,7 +751,7 @@ body.teste .cab{top:0}
    o que protege os dados é o login do coordenador e as regras do banco.
    Tudo o que este painel guarda no navegador usa chaves com o prefixo rtm_painel_.
    ============================================================================ */
-const VERSAO='1.13.0';
+const VERSAO='1.13.1';
 const SUPA={url:'https://kqpdledhaghuzuwjkvrf.supabase.co',chave:'sb_publishable_dMdB5b_G5X5TnXemexGIXQ_GWXS6cid'};
 const K_SESSAO='rtm_painel_sessao',K_EMAIL='rtm_painel_email';
 /* Portal de teste: o mesmo painel aberto com "?teste" no endereço. Lê e grava na pasta "rtm_teste"
@@ -2993,13 +2993,13 @@ const PQ_VOLTAR=['funcionario','ausente','fechado','noturno'];
 /* As perguntas são as do app (rtm/index.html, lista PQ_QUEST). Aqui servem para dar nome às
    respostas: [id, rótulo, tipo, opções [valor, texto, tom]]. Mudou lá, muda aqui também. */
 const PQ_Q=[
- ['situacao','Chegada ao cliente','uma',[['falou','Falou com o responsável','p'],['funcionario','Só tinha funcionário','w'],['ausente','Responsável ausente','w'],['fechado','Fechado no momento','w'],['noturno','Só funciona à noite','w'],['novo_dono','Trocou de dono','w'],['nao_existe','Não existe mais neste endereço','n'],['recusou','Não quis responder','n'],['encerrar','Quer encerrar com a Coca-Cola','n']]],
+ ['situacao','Chegada ao cliente','uma',[['falou','Falou com o responsável','p'],['funcionario','Só tinha funcionário','w'],['ausente','Responsável ausente','w'],['fechado','Fechado no momento','w'],['noturno','Só funciona à noite','w'],['novo_dono','Trocou de dono','w'],['nao_existe','Não existe mais neste endereço','n'],['recusou','Não quis responder','n'],['encerrar','Cancelamento de contrato','n']]],
  ['volta_quando','Melhor período para voltar','uma',[['manha','De manhã'],['tarde','À tarde'],['noite','À noite'],['nao_sei','Não conseguiu saber']]],
  ['cadastro_novo','Novo dono quer se cadastrar','uma',[['enviado','Sim, documentos já enviados','p'],['falta_doc','Sim, mas falta documento','w'],['nao_quis','Não quis','n']]],
- ['enc_tipo','O que o cliente quer (encerrar)','uma',[['cancelar','Cancelar o cadastro','n'],['quebra','Romper o contrato','n']]],
- ['enc_motivo','Motivo para encerrar','varias',[['preco','Preço'],['consultor','Atendimento do consultor de vendas'],['entrega','Entrega'],['falta','Falta de produto'],['concorrencia','Foi para a concorrência'],['fechar','Vai fechar ou vender o negócio'],['geladeira','Problema com a geladeira'],['outro','Outro motivo']]],
- ['enc_quem','Quem informou (encerrar)','uma',[['responsavel','O responsável'],['funcionario','Um funcionário']]],
- ['enc_obs','Comentário e justificativa (encerrar)','texto'],
+ ['enc_tipo','O que o cliente quer','uma',[['cancelar','Cancelar o cadastro','n'],['quebra','Romper o contrato','n']]],
+ ['enc_motivo','Motivo do cancelamento','varias',[['beneficio','Não vê benefício no contrato'],['concorrencia','A concorrência está mais forte'],['fechar','Vai fechar ou vender o negócio'],['lucro','Não tem lucro com os produtos'],['preco','Preço'],['consultor','Atendimento do consultor de vendas'],['entrega','Entrega'],['falta','Falta de produto'],['geladeira','Problema com a geladeira'],['outro','Outro motivo']]],
+ ['enc_quem','Quem informou o cancelamento','uma',[['responsavel','O responsável'],['funcionario','Um funcionário']]],
+ ['enc_obs','Observação do cancelamento','texto'],
  ['vend_freq','Frequência do consultor de vendas','uma',[['semanal','Toda semana','p'],['quinzenal','A cada 15 dias'],['mensal','Uma vez por mês','w'],['quase_nunca','Quase nunca','n'],['nao_conhece','Não sabe quem é o consultor','n']]],
  ['vend_cumpre','Consultor cumpre o retorno que promete','uma',[['sempre','Sempre','p'],['as_vezes','Às vezes','w'],['raramente','Raramente','n'],['nunca_prometeu','Nunca prometeu nada']]],
  ['vend_nota','Nota para o consultor de vendas','nota'],
@@ -3181,7 +3181,7 @@ function pqKpisBase(cl,N,feitas,voltar){
 const pqKpiAcomp=(ab,venc)=>pqKpiG('Acompanhamentos abertos',fmt(ab.length),venc.length?venc.length+(venc.length===1?' vencido':' vencidos'):(ab.length?'nenhum vencido':'nada pendente'),
   venc.length?'v':'',ab.length?pqBarrinha(pct(venc.length,ab.length)):'');
 /* os assuntos do questionário padrão, para os quadros das perguntas ficarem agrupados */
-const PQ_SECAO=[['Chegada ao cliente',['situacao','volta_quando','cadastro_novo']],['Quer encerrar com a Coca-Cola',['enc_tipo','enc_motivo','enc_quem','enc_obs']],['Consultor de vendas',['vend_freq','vend_cumpre','vend_nota']],
+const PQ_SECAO=[['Chegada ao cliente',['situacao','volta_quando','cadastro_novo']],['Cancelamento de contrato',['enc_tipo','enc_motivo','enc_quem','enc_obs']],['Consultor de vendas',['vend_freq','vend_cumpre','vend_nota']],
   ['Pedidos e BAND TOGO',['pedido_como','app_tem','app_motivo']],['Projeto 24 Horas',['p24','p24_motivo','p24_interesse']],
   ['Compras e entrega',['compra_freq','entrega','falta','divergencia']],['Relacionamento',['nps','intencao','melhorar']],['Na visita',['acoes','obs']]];
 function pqBarra2(nm,sub,a,b,tot){
@@ -3337,7 +3337,9 @@ function pqResTab(){
   /* pergunta a pergunta, em blocos por assunto: os cartões de cada bloco ficam lado a lado, com a mesma altura */
   const feito={},doId=id=>{const q=pqQ(id);if(!q)return '';feito[id]=1;
     return pqCartaoPerg(q,(id==='situacao'||id==='volta_quando'||id==='cadastro_novo'||id==='obs'||id.indexOf('enc_')===0)?rs:fal)};
-  const blocos=PQ_SECAO.map(s=>[s[0],s[1].map(doId).filter(Boolean)]);
+  /* o bloco do cancelamento de contrato diz no título quantos clientes são */
+  const nCanc=rs.filter(r=>r.situacao==='encerrar').length;
+  const blocos=PQ_SECAO.map(s=>[s[0]+(s[0]==='Cancelamento de contrato'&&nCanc?' · '+nCanc+(nCanc===1?' cliente':' clientes'):''),s[1].map(doId).filter(Boolean)]);
   blocos.push(['Outras perguntas',PQ_Q.filter(q=>!feito[q[0]]).map(q=>pqCartaoPerg(q,fal)).filter(Boolean)]);
   /* quatro quadros num bloco ficam em duas linhas de dois, em vez de três e um sozinho */
   blocos.forEach(b=>{if(b[1].length)h+='<h3 class="pqh">'+b[0]+'</h3><div class="pqgr'+(b[1].length===4?' q4':'')+'">'+b[1].join('')+'</div>'});

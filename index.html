@@ -372,6 +372,10 @@ textarea{min-height:70px;resize:vertical}
 .opt.on.p{border-color:var(--ok);background:var(--ok-bg)}.opt.on.p .d{border-color:var(--ok);background:var(--ok)}
 .opt.on.n{border-color:var(--no);background:var(--no-bg)}.opt.on.n .d{border-color:var(--no);background:var(--no)}
 .opt.on.w{border-color:var(--wa);background:var(--wa-bg)}.opt.on.w .d{border-color:var(--wa);background:var(--wa)}
+/* opção com o sinal de proibido no lugar da bolinha (Cancelamento de contrato) */
+.opt .d.stop{width:24px;height:24px;border:3px solid var(--no);position:relative;margin:-3px -3px -3px -3px}
+.opt .d.stop::after{content:"";position:absolute;left:50%;top:50%;width:3px;height:18px;background:var(--no);border-radius:2px;transform:translate(-50%,-50%) rotate(-45deg)}
+.opt.on.n .d.stop{background:#fff;box-shadow:none}
 /* escolha múltipla: caixa quadrada em vez de bolinha */
 .opt.multi .cx{width:19px;height:19px;border-radius:5px;border:2px solid var(--line);
  flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:12px;
@@ -533,7 +537,12 @@ body.teste #titulo::after{content:"TESTE";display:inline-block;margin-left:8px;p
   background:#F5A524;color:#1A1D21;font-size:11px;font-weight:800;letter-spacing:.06em;vertical-align:middle}
 /* ---- pesquisa com clientes BAND ---- */
 .pqst{border-radius:7px;padding:2px 7px;font-size:11.5px;font-weight:700}
-.pqst.p{background:var(--ok-bg);color:var(--ok)}.pqst.w{background:var(--wa-bg);color:var(--wa)}
+.pqst.p{background:var(--ok-bg);color:var(--ok)}.pqst.w{background:var(--wa-bg);color:var(--wa)}.pqst.n{background:var(--no-bg);color:var(--no)}
+/* quantos clientes cancelaram o contrato, no alto da lista da pesquisa */
+.phcan{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;background:#fff;color:var(--no);border-radius:10px;padding:9px 11px;font-size:13.5px;font-weight:700;text-align:left}
+.phcan i{width:16px;height:16px;border:2.5px solid var(--no);border-radius:50%;position:relative;flex:0 0 auto}
+.phcan i::after{content:"";position:absolute;left:50%;top:50%;width:2.5px;height:11px;background:var(--no);transform:translate(-50%,-50%) rotate(-45deg)}
+.phcan span{margin-left:auto;font-weight:600;font-size:12px;opacity:.85}
 .pqbt{margin-top:9px;background:var(--red);color:#fff;border-radius:10px;padding:10px 13px;font-size:13.5px;font-weight:700;min-height:40px}
 .pqbt.o{background:#fff;color:var(--ink2);border:1.5px solid var(--line)}
 .pqcab{background:#fff;border-radius:13px;box-shadow:var(--sh);padding:11px 14px;margin-top:10px}
@@ -643,7 +652,7 @@ textarea.pqou{min-height:58px;margin:-1px 0 9px;border-color:var(--blue)}
    A base vem embutida e funciona sem internet. As respostas ficam no aparelho
    e sobem para a planilha assim que houver sinal.
    =========================================================================== */
-const VERSAO='2.9.0';
+const VERSAO='2.9.1';
 
 /* ---------------- auditoria: erros do app e "estou vivo" ----------------
    Guarda no aparelho os erros que acontecem e manda para o painel de auditoria,
@@ -3763,28 +3772,31 @@ const PQ_QUEST=[
        ['ausente','Responsável ausente','w'],['fechado','Fechado no momento','w'],
        ['noturno','Só funciona à noite','w'],['novo_dono','Trocou de dono','w'],
        ['nao_existe','Não existe mais neste endereço','n'],['recusou','Não quis responder','n'],
-       ['encerrar','Quer encerrar com a Coca-Cola','n']]},
+       /* 5º item: desenho no lugar da bolinha ("stop" = proibido, em vermelho) */
+       ['encerrar','Cancelamento de contrato','n',false,'stop']]},
  {id:'volta_quando',bloco:'Retorno',c:'Melhor período para voltar',t:'Qual o melhor período para voltar?',tipo:'uma',
   se:{situacao:PQ_VOLTAR},
   ops:[['manha','De manhã'],['tarde','À tarde'],['noite','À noite'],['nao_sei','Não consegui saber']]},
  {id:'cadastro_novo',bloco:'Troca de dono',c:'Novo cadastro',t:'O novo dono quer fazer o cadastro na BAND?',tipo:'uma',
   se:{situacao:['novo_dono']},
   ops:[['enviado','Sim, documentos já enviados','p'],['falta_doc','Sim, mas falta documento','w'],['nao_quis','Não quis','n']]},
- /* o cliente quer encerrar com a Coca-Cola: três perguntas curtas e o comentário, e a pesquisa
+ /* cancelamento de contrato (o cliente quer encerrar com a Coca-Cola): três perguntas curtas e a observação, e a pesquisa
     termina ali (pedido do time em 04/12/2026, item 72 do backlog) */
- {id:'enc_tipo',bloco:'Encerrar',c:'O que o cliente quer',t:'O que o cliente quer?',tipo:'uma',
+ {id:'enc_tipo',bloco:'Cancelamento de contrato',c:'O que o cliente quer',t:'O que o cliente quer?',tipo:'uma',
   se:{situacao:['encerrar']},
   ops:[['cancelar','Cancelar o cadastro (parar de comprar)','n'],['quebra','Romper o contrato (devolver a geladeira ou sair da exclusividade)','n']]},
- {id:'enc_motivo',c:'Motivo para encerrar',t:'Por que o cliente quer encerrar?',tipo:'varias',
+ /* os quatro primeiros motivos são os que o time mais ouve (pedido de 04/12/2026) */
+ {id:'enc_motivo',c:'Motivo do cancelamento',t:'Por que o cliente está cancelando?',tipo:'varias',
   se:{situacao:['encerrar']},
-  ops:[['preco','Preço'],['consultor','Atendimento do consultor de vendas'],['entrega','Entrega'],['falta','Falta de produto'],
-       ['concorrencia','Foi para a concorrência'],['fechar','Vai fechar ou vender o negócio'],['geladeira','Problema com a geladeira'],['outro','Outro motivo']]},
+  ops:[['beneficio','Não vê benefício no contrato'],['concorrencia','A concorrência está mais forte'],['fechar','Vai fechar ou vender o negócio'],
+       ['lucro','Não tem lucro com os produtos'],['preco','Preço'],['consultor','Atendimento do consultor de vendas'],['entrega','Entrega'],
+       ['falta','Falta de produto'],['geladeira','Problema com a geladeira'],['outro','Outro motivo']]},
  {id:'enc_quem',c:'Quem informou',t:'Quem passou essa informação?',tipo:'uma',
   se:{situacao:['encerrar']},
   ops:[['responsavel','O responsável'],['funcionario','Um funcionário']]},
- {id:'enc_obs',c:'Comentário e justificativa',t:'Comentário e justificativa',tipo:'texto',opc:true,
+ {id:'enc_obs',c:'Observação do cancelamento',t:'Observação: por que está cancelando com a gente?',tipo:'texto',opc:true,
   se:{situacao:['encerrar']},
-  ph:'Opcional. O que o cliente disse, com as palavras dele.'},
+  ph:'Opcional. O motivo, com as palavras do cliente.'},
 
  {id:'vend_freq',bloco:'Consultor de vendas',c:'Frequência do consultor',t:'O consultor de vendas da BAND passa ou liga com que frequência?',tipo:'uma',se:PQ_F,
   ops:[['semanal','Toda semana','p'],['quinzenal','A cada 15 dias'],['mensal','Uma vez por mês','w'],
@@ -3888,7 +3900,7 @@ pqUsaPerguntas(PESQ&&PESQ.perguntas);   /* a pesquisa guardada no aparelho pode 
 const pqTemItem=(v,x)=>Array.isArray(v)&&v.indexOf(x)>=0;
 const PQ_PERIODO={manha:'de manhã',tarde:'à tarde',noite:'à noite'};
 const PQ_ACOMP=[
- /* o mesmo caminho para o cancelamento do fim da pesquisa e para o "Quer encerrar com a Coca-Cola" da chegada */
+ /* o mesmo caminho para o cancelamento do fim da pesquisa e para o "Cancelamento de contrato" da chegada */
  {id:'cancelar',n:'urgente',dias:2,para:'Gerente',
   t:r=>{if(r.situacao!=='encerrar')return 'Cliente quer cancelar o cadastro';
     const q=PQ_PADRAO.find(x=>x.id==='enc_motivo'),m=pqTem(r.enc_motivo)?pqTexto(q,r.enc_motivo,r):'';
@@ -3938,6 +3950,8 @@ const pqAcha=cod=>pqCli().find(x=>String(x.cod)===String(cod));
 const pqReg=cod=>PESQ?pqMapa(PESQ.id)[String(cod)]:undefined;
 const pqVoltar=c=>{const g=pqReg(c.cod);return !!g&&PQ_VOLTAR.indexOf(g.situacao)>=0};
 const pqFeita=c=>{const g=pqReg(c.cod);return !!g&&PQ_VOLTAR.indexOf(g.situacao)<0};
+/* cliente que disse que vai cancelar: pela opção da chegada ou pela pergunta do fim da pesquisa */
+const pqCancelou=c=>{const g=pqReg(c.cod);return !!g&&(g.situacao==='encerrar'||(!!g.r&&g.r.intencao==='cancelar'))};
 /* as mesmas contas para uma pesquisa qualquer, que não é a aberta (usadas na tela inicial e no menu) */
 const pqVoltarEm=(p,c)=>{const g=pqMapa(p.id)[String(c.cod)];return !!g&&PQ_VOLTAR.indexOf(g.situacao)>=0};
 const pqFeitaEm=(p,c)=>{const g=pqMapa(p.id)[String(c.cod)];return !!g&&PQ_VOLTAR.indexOf(g.situacao)<0};
@@ -4082,7 +4096,8 @@ function pqCartao(c){
   const g=pqReg(c.cod),volta=pqVoltar(c),temGps=GPSPERTO&&c.dGps!=null,cod=esc(String(c.cod));
   const seta=temGps?'<span class="pdir" style="transform:rotate('+Math.round(c.rumo)+'deg)"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg></span>':'';
   const quando=g&&g.r&&PQ_PERIODO[g.r.volta_quando];
-  const selo=!g?'':volta?'<span class="pqst w">Voltar'+(quando?' '+quando:'')+'</span>':'<span class="pqst p">Respondida</span>';
+  const selo=!g?'':volta?'<span class="pqst w">Voltar'+(quando?' '+quando:'')+'</span>':
+    pqCancelou(c)?'<span class="pqst n">Cancelamento de contrato</span>':'<span class="pqst p">Respondida</span>';
   return '<div class="pc" data-cod="'+cod+'">'+
     '<div class="pd">'+(temGps
       ?'<b>'+fmtKm(c.dGps)+'</b><span>de você</span><small>'+seta+PONTOS[Math.round(c.rumo/45)%8]+' · '+tempoAte(c.dGps)+'</small>'
@@ -4101,7 +4116,8 @@ function vPesquisa(){
   if(!todos.length)
     return '<div class="vazio"><b>Nenhuma pesquisa para você agora.</b><br><br>Quando o coordenador publicar uma pesquisa, os clientes aparecem aqui.</div>'+
       '<button class="cta o" onclick="sincroniza(false)">Sincronizar agora</button>';
-  const feitas=todos.filter(pqFeita).length,voltar=todos.filter(pqVoltar).length,env=pqPend().length;
+  const feitas=todos.filter(pqFeita).length,voltar=todos.filter(pqVoltar).length,env=pqPend().length,cancel=todos.filter(pqCancelou).length;
+  if(PQF.st==='cancel'&&!cancel)PQF.st='fazer';
   const fazer=todos.length-feitas-voltar,pct=Math.round(feitas/todos.length*100);
   const rotas={};todos.forEach(c=>{const k=String(c.rota||'—');rotas[k]=(rotas[k]||0)+1});
   const rs=Object.keys(rotas).sort((a,b)=>a.localeCompare(b,'pt-BR',{numeric:true}));
@@ -4110,6 +4126,7 @@ function vPesquisa(){
     if(PQF.st==='fazer'&&pqReg(c.cod))return false;
     if(PQF.st==='voltar'&&!pqVoltar(c))return false;
     if(PQF.st==='feitas'&&!pqFeita(c))return false;
+    if(PQF.st==='cancel'&&!pqCancelou(c))return false;
     if(PQF.rota&&String(c.rota||'—')!==PQF.rota)return false;
     if(q&&!((c.nome||'')+' '+c.cod+' '+(c.bairro||'')).toLowerCase().includes(q))return false;
     return true;
@@ -4123,12 +4140,15 @@ function vPesquisa(){
      '<div class="prog" style="background:rgba(255,255,255,.28)"><i style="width:'+pct+'%;background:#fff"></i></div>'+
      '<div class="phk"><div><b>'+fmt(fazer)+'</b><span>a fazer</span></div>'+
        '<div><b>'+fmt(voltar)+'</b><span>para voltar</span></div>'+
-       '<div><b>'+fmt(env)+'</b><span>'+(env?'a enviar':'tudo enviado')+'</span></div></div></div>'+
+       '<div><b>'+fmt(env)+'</b><span>'+(env?'a enviar':'tudo enviado')+'</span></div></div>'+
+     /* quantos clientes cancelaram o contrato nesta pesquisa; o toque mostra quem são */
+     (cancel?'<button class="phcan" onclick="PQF.st=\'cancel\';PQF.n=40;render()"><i></i>'+fmt(cancel)+(cancel>1?' cancelamentos':' cancelamento')+' de contrato<span>ver quem</span></button>':'')+'</div>'+
    (andam?'<div class="aviso" style="display:flex;gap:10px;align-items:center"><span style="flex:1">Pesquisa começada em <b>'+esc(andam.nome)+'</b> e ainda não salva.</span>'+
       '<button class="pqbt" style="margin:0" onclick="pqAbre(\''+esc(String(andam.cod))+'\')">Continuar</button></div>':'')+
    '<div class="pfil"><div class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+IC.busca+'</svg>'+
      '<input id="pqq" placeholder="Nome, código ou bairro" value="'+esc(PQF.q)+'"></div></div>'+
    '<div class="chips">'+[['fazer','A fazer · '+fmt(fazer)],['voltar','Voltar · '+fmt(voltar)],['feitas','Feitas · '+fmt(feitas)],['todas','Todas']]
+      .concat(cancel?[['cancel','Cancelamentos · '+fmt(cancel)]]:[])
       .map(([k,t])=>'<button class="'+(PQF.st===k?'on':'')+'" onclick="PQF.st=\''+k+'\';PQF.n=40;render()">'+t+'</button>').join('')+
      (rs.length>1?'<i></i><button class="'+(!PQF.rota?'on':'')+'" onclick="PQF.rota=\'\';PQF.n=40;render()">Todas as rotas</button>'+
        rs.map(r=>'<button class="'+(PQF.rota===r?'on':'')+'" onclick="PQF.rota='+JSON.stringify(r).replace(/"/g,'&quot;')+';PQF.n=40;render()">Rota '+esc(r)+' · '+rotas[r]+'</button>').join(''):'')+
@@ -4195,7 +4215,7 @@ function vPesqForm(){
   const qual=o=>o[0]==='outro'?'<textarea id="pqou" class="pqou" maxlength="200" rows="2" placeholder="Escreva qual" '+
     'oninput="pqTxt(\''+id+'_outro\',this.value)">'+esc(PQ.r[id+'_outro']||'')+'</textarea>':'';
   if(q.tipo==='uma')
-    h+=q.ops.map(o=>'<button class="opt'+(v===o[0]?' on '+(o[2]||''):'')+'" onclick="pqResp(\''+id+'\',\''+o[0]+'\')"><span class="d"></span>'+esc(o[1])+'</button>'+
+    h+=q.ops.map(o=>'<button class="opt'+(v===o[0]?' on '+(o[2]||''):'')+'" onclick="pqResp(\''+id+'\',\''+o[0]+'\')"><span class="d'+(o[4]==='stop'?' stop':'')+'"></span>'+esc(o[1])+'</button>'+
       (v===o[0]?qual(o):'')).join('');
   else if(q.tipo==='varias'){
     const s=v||[];
